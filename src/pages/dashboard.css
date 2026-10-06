@@ -1,0 +1,111 @@
+.dash {
+  padding: 2rem 0 3.5rem;
+}
+.dash__head {
+  margin-bottom: 1.6rem;
+}
+.dash__lead {
+  color: var(--ink-soft);
+  max-width: 66ch;
+}
+.dash__totaux {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+.dash-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 1rem 1.1rem;
+  background: var(--vert-clair);
+  border-radius: var(--r-md);
+  text-decoration: none;
+  color: var(--vert-fonce);
+}
+.dash-stat:hover {
+  filter: brightness(0.97);
+}
+.dash-stat__v {
+  font-family: var(--font-title);
+  font-size: 1.9rem;
+}
+.dash-stat__l {
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.dash__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+}
+.chartfig {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 1.2rem;
+  box-shadow: var(--shadow-1);
+  display: flex;
+  flex-direction: column;
+}
+.chartfig__q {
+  font-size: 1.15rem;
+  margin-bottom: 0.7rem;
+}
+.chartfig__canvas {
+  position: relative;
+  width: 100%;
+}
+.chartfig__cap {
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+.chartfig__action {
+  margin: 0.6rem 0 0;
+  font-size: 0.95rem;
+  color: var(--vert-fonce);
+  background: var(--surface-2);
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--r-sm);
+}
+.chartfig__action a {
+  color: var(--bleu);
+}
+
+/* La première figure (familles) prend toute la largeur */
+.dash__grid > .chartfig:first-child {
+  grid-column: 1 / -1;
+}
+
+.dash__sources {
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+.dash__sources p {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+.dash__sources ul {
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.35rem;
+}
+.dash__sources li {
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .dash__grid {
+    grid-template-columns: 1fr;
+  }
+  .dash__totaux {
+    grid-template-columns: 1fr;
+  }
+}

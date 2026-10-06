@@ -1,0 +1,54 @@
+[
+  {
+    "key": "installations-sportives",
+    "categorie": "bouger",
+    "dataset_id": "installations-sportives-de-la-ville-de-toulouse",
+    "url": "https://data.toulouse-metropole.fr/explore/dataset/installations-sportives-de-la-ville-de-toulouse/",
+    "title": "Installations sportives de la ville de Toulouse",
+    "license": "Licence Ouverte v2.0 (Etalab)",
+    "modified": "2026-11-04T23:03:23+00:00",
+    "publisher": "Mairie de Toulouse",
+    "records_source": 1396,
+    "records_geolocalises": 1396,
+    "retrieved": "2026-11-08"
+  },
+  {
+    "key": "espaces-verts",
+    "categorie": "souffler",
+    "dataset_id": "espaces-verts",
+    "url": "https://data.toulouse-metropole.fr/explore/dataset/espaces-verts/",
+    "title": "Espaces verts - Toulouse",
+    "license": "Licence Ouverte v2.0 (Etalab)",
+    "modified": "2026-11-06T08:02:30+00:00",
+    "publisher": "Mairie de Toulouse",
+    "records_source": 4301,
+    "records_geolocalises": 4301,
+    "retrieved": "2026-11-08"
+  },
+  {
+    "key": "fitness",
+    "categorie": "bouger",
+    "dataset_id": "site-communal-dimplantation-de-fitness",
+    "url": "https://data.toulouse-metropole.fr/explore/dataset/site-communal-dimplantation-de-fitness/",
+    "title": "Implantation des modules communaux de fitness",
+    "license": "Licence Ouverte v2.0 (Etalab)",
+    "modified": "2022-10-14T12:25:42+00:00",
+    "publisher": "Mairie de Toulouse",
+    "records_source": 18,
+    "records_geolocalises": 18,
+    "retrieved": "2026-11-08"
+  },
+  {
+    "key": "marches",
+    "categorie": "manger",
+    "dataset_id": "marches-couverts-et-de-plein-vent",
+    "url": "https://data.toulouse-metropole.fr/explore/dataset/marches-couverts-et-de-plein-vent/",
+    "title": "Marchés couverts et de plein-vent - Toulouse",
+    "license": "Licence Ouverte v2.0 (Etalab)",
+    "modified": "2026-11-06T23:01:18+00:00",
+    "publisher": "Mairie de Toulouse",
+    "records_source": 58,
+    "records_geolocalises": 58,
+    "retrieved": "2026-11-08"
+  }
+]

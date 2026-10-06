@@ -1,0 +1,87 @@
+# Données BLOOM — sources, transformations et limites
+
+Ce dossier contient **toutes les données réellement exploitées** par le site, physiquement
+présentes (pas seulement référencées par une URL). Tout est régénérable avec :
+
+```bash
+npm run build:data
+```
+
+## Organisation
+
+| Dossier | Contenu | Versionné ? |
+|---|---|---|
+| `data/sources/` | Originaux téléchargés tels quels (GeoJSON bruts des portails). | Oui |
+| `data/processed/` | Fichiers transformés par le pipeline : points légers + statistiques calculées. | Oui |
+| `public/data/` | Copie de `processed/` servie au navigateur par Vite. | Non (généré, voir `.gitignore`) |
+
+Le pipeline est `scripts/build-data.mjs`. Il télécharge, conserve l'original, puis produit
+une version légère (points seulement) pour la carte et des statistiques **calculées** à
+partir des données (jamais écrites à la main) pour le tableau de bord.
+
+## Jeux de données
+
+Tous proviennent du portail **data.toulouse-metropole.fr**, éditeur **Mairie de Toulouse**,
+sous **Licence Ouverte v2.0 (Etalab)** (réutilisation libre avec mention de la source).
+Récupérés le **2026-11-08**.
+
+> Toulouse est le **territoire test** de ces données, pas une couverture nationale.
+
+### 1. Installations sportives de la ville de Toulouse — entrée « Bouger »
+- URL : https://data.toulouse-metropole.fr/explore/dataset/installations-sportives-de-la-ville-de-toulouse/
+- Enregistrements : **1396** (tous géolocalisés). Mise à jour source : 2026-11-04.
+- Champs utilisés : `geo_point_2d`, `famille_equipement`, `nom_installation`, `nom_equipement`,
+  `type_equipement`, `adresse`, `quartier`, `acces_libre` (T/F), `accessibilite_psh` (oui/non),
+  `nom_gestionnaire`.
+- Alimente : carte (catégorie Bouger), filtres (famille, accès libre, accessibilité PSH, quartier),
+  et les visualisations « équipements par famille », « accès libre vs réservé », « accessibilité PSH ».
+
+### 2. Espaces verts — Toulouse — entrée « Souffler »
+- URL : https://data.toulouse-metropole.fr/explore/dataset/espaces-verts/
+- Enregistrements : **4301** (tous géolocalisés). Mise à jour source : 2026-11-06.
+- Champs utilisés : `geo_point_2d`, `nom`, `adresse`, `quartier`, `commune`, `date_maj`.
+- Alimente : carte (catégorie Souffler), filtre par quartier, visualisation « espaces verts par quartier ».
+- **Note d'honnêteté** : la donnée ne dit rien du calme, de la fréquentation ni des horaires d'un
+  espace vert. Le site ne les invente pas.
+
+### 3. Implantation des modules communaux de fitness — entrée « Bouger »
+- URL : https://data.toulouse-metropole.fr/explore/dataset/site-communal-dimplantation-de-fitness/
+- Enregistrements : **18** (tous géolocalisés). Mise à jour source : 2022-10-14 (donnée ancienne, signalée dans l'app).
+- Champs utilisés : `geo_point_2d`, `ins_nom`, `ins_adresse`, `quartier`, `acces_libre`,
+  `ins_nb_equ`, `ins_detail_equ`, `acces_public_horaires`.
+- Alimente : carte (fitness / street workout), compte « accès libre ».
+
+### 4. Marchés couverts et de plein-vent — Toulouse — entrée « Mieux manger »
+- URL : https://data.toulouse-metropole.fr/explore/dataset/marches-couverts-et-de-plein-vent/
+- Enregistrements : **58** (tous géolocalisés). Mise à jour source : 2026-11-06.
+- Champs utilisés : `geo_point_2d`, `nom`, `type`, `adresse`, `code_postal`, `jours_de_tenue`,
+  et les champs jour `lundi`…`dimanche` (qui contiennent l'**horaire réel** du jour, vide sinon).
+- Transformation : les jours de tenue sont **déduits** des champs jour non vides ; les horaires
+  affichés sont ceux de la source. Alimente : carte (catégorie Mieux manger), filtre par jour,
+  visualisation « marchés par jour de tenue ».
+
+## Transformations appliquées (pipeline)
+
+1. **Téléchargement** de l'export GeoJSON officiel de chaque jeu → `data/sources/`.
+2. **Normalisation** en « lieux » homogènes : un point (`geo_point_2d`, pas les polygones
+   `geo_shape` lourds), une catégorie (bouger / souffler / manger), et seulement les champs
+   réellement présents. Résultat léger : `data/processed/lieux.geojson` (points uniquement).
+3. **Statistiques calculées** → `data/processed/stats.json` (comptages par famille, par quartier,
+   par jour, accès libre, accessibilité PSH). Aucune valeur n'est saisie à la main.
+4. **Métadonnées de source** → `data/processed/sources-meta.json` (URL, licence, date de mise à
+   jour, date de récupération, volumes), affichées dans l'app pour la transparence.
+
+## Limites importantes (ne pas survendre)
+
+- **Accès libre ≠ gratuité.** Le champ `acces_libre` indique un accès sans réservation/club, pas
+  un tarif. Le site n'affiche jamais « gratuit ».
+- **Pas d'horaires d'ouverture** pour les espaces verts et la plupart des équipements : non fournis,
+  donc non affichés. Seuls les marchés ont des horaires réels (affichés tels quels).
+- **Pas de qualité nutritionnelle, de calme, de fréquentation** : non présents dans les données.
+- **Pas de moteur d'itinéraires** : les données ne permettent pas de calculer un trajet. Le site ne
+  simule aucune route (fonction reportée à un lot ultérieur à valider).
+- **Fraîcheur variable** : le jeu « fitness » date de 2022 ; les trois autres de 2026. Les dates de
+  mise à jour sont affichées dans l'app.
+- Les comptages réels **diffèrent** des chiffres ronds cités dans le rapport de conception
+  (ex. 4301 enregistrements d'espaces verts contre « 173 » dans le rapport) : le site s'appuie sur
+  les données, pas sur le rapport.

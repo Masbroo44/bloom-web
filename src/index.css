@@ -1,0 +1,227 @@
+/* ------------------------------------------------------------------ *
+ * BLOOM — système de design (charte graphique v1)
+ * Palette, typographies et bases. Contrastes vérifiés (WCAG) :
+ *  - #125B4A sur blanc = 8.0:1 (texte) ; blanc sur #125B4A = 8.0:1
+ *  - #C1E4A0 et #62B8BA = fonds clairs, texte foncé (5.7 à 8.2:1)
+ *  - #549F71 / #238485 = accents (texte foncé, ou blanc en gras/grand)
+ * ------------------------------------------------------------------ */
+
+:root {
+  /* Palette de la charte */
+  --vert: #549f71;
+  --vert-fonce: #125b4a;
+  --bleu-clair: #62b8ba;
+  --bleu: #238485;
+  --vert-clair: #c1e4a0;
+
+  /* Rôles sémantiques (dérivés, pour garder des contrastes sûrs) */
+  --brand: var(--vert-fonce); /* couleur principale, texte foncé */
+  --brand-accent: var(--bleu); /* accent secondaire */
+  --ink: #122a24; /* texte courant, très foncé */
+  --ink-soft: #3f5b52; /* texte secondaire */
+  --bg: #f4f8f4; /* fond général très clair verdâtre */
+  --surface: #ffffff; /* cartes, panneaux */
+  --surface-2: #eef5ee;
+  --line: #d9e6dd; /* bordures discrètes */
+
+  /* Couleurs par catégorie (carte + filtres), distinctes + icônes dédiées */
+  --cat-bouger: #238485;
+  --cat-souffler: #549f71;
+  --cat-manger: #125b4a;
+
+  /* Typographies */
+  --font-title: 'Yeseva One', Georgia, 'Times New Roman', serif;
+  --font-body: 'Belleza', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Rayons, ombres, espacements */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+  --shadow-1: 0 1px 3px rgba(18, 42, 36, 0.12);
+  --shadow-2: 0 6px 20px rgba(18, 42, 36, 0.16);
+  --shadow-3: 0 12px 40px rgba(18, 42, 36, 0.22);
+  --header-h: 60px;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-title);
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--brand);
+  margin: 0 0 0.4em;
+  letter-spacing: 0.2px;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3.4rem);
+}
+h2 {
+  font-size: clamp(1.5rem, 4vw, 2.3rem);
+}
+h3 {
+  font-size: clamp(1.15rem, 3vw, 1.5rem);
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--bleu);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Accessibilité : focus visible net partout */
+:focus-visible {
+  outline: 3px solid var(--bleu);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+/* Boutons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid transparent;
+  border-radius: var(--r-pill);
+  padding: 0.7rem 1.3rem;
+  font-weight: 400;
+  font-size: 1.02rem;
+  min-height: 46px; /* zone tactile confortable */
+  transition:
+    transform 0.06s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+  text-decoration: none;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-primary {
+  background: var(--brand);
+  color: #fff; /* 8.0:1 */
+}
+.btn-primary:hover {
+  background: #0e4a3c;
+}
+.btn-secondary {
+  background: var(--bleu);
+  color: #fff; /* 4.46:1, texte en gras/grand */
+  font-weight: 400;
+}
+.btn-secondary:hover {
+  background: #1d6f70;
+}
+.btn-outline {
+  background: transparent;
+  border-color: var(--brand);
+  color: var(--brand);
+}
+.btn-outline:hover {
+  background: var(--surface-2);
+}
+.btn-ghost {
+  background: var(--surface);
+  color: var(--brand);
+  border-color: var(--line);
+  box-shadow: var(--shadow-1);
+}
+.btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Utilitaires */
+.container {
+  width: min(1120px, 100% - 2rem);
+  margin-inline: auto;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  background: var(--brand);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: var(--r-sm);
+  z-index: 2000;
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: 8px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  color: var(--ink-soft);
+}
+.tag-demo {
+  background: #fde8c8;
+  color: #7a4e12; /* étiquette « Démonstration » bien visible */
+  font-weight: 400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

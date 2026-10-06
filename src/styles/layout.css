@@ -1,0 +1,135 @@
+/* Structure générale, en-tête et navigation. Mobile-first, s'adapte au device
+   sans bouton de bascule : la navigation passe en barre d'onglets basse sur petit
+   écran, en liens horizontaux sur grand écran. */
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+/* En-tête collant */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.app-header__inner {
+  width: min(1200px, 100% - 1.5rem);
+  margin-inline: auto;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.app-header__brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.app-header__nav {
+  display: flex;
+  gap: 0.25rem;
+  margin-inline: auto 0;
+}
+.app-header__link {
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--r-pill);
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 1.02rem;
+  white-space: nowrap;
+}
+.app-header__link:hover {
+  background: var(--surface-2);
+  color: var(--brand);
+}
+.app-header__link.is-active {
+  background: var(--vert-clair);
+  color: var(--vert-fonce); /* 5.67:1 */
+}
+.app-header__auth {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+.app-header__who {
+  font-size: 0.95rem;
+  color: var(--ink);
+  max-width: 10ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.btn--sm {
+  min-height: 38px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.95rem;
+}
+
+.app-main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.route-loading {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+  padding: 3rem 0;
+}
+
+/* Barre d'onglets basse — masquée par défaut (desktop) */
+.bottom-nav {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  /* Sur mobile : liens du header cachés, onglets en bas */
+  .app-header__nav {
+    display: none;
+  }
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+    box-shadow: 0 -2px 12px rgba(18, 42, 36, 0.08);
+  }
+  .bottom-nav__tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 0.5rem 0.25rem;
+    min-height: 58px;
+    justify-content: center;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.74rem;
+  }
+  .bottom-nav__tab.is-active {
+    color: var(--brand);
+    font-weight: 400;
+  }
+  .bottom-nav__tab.is-active svg {
+    stroke: var(--brand);
+  }
+  /* Laisse la place à la barre basse */
+  .app-main {
+    padding-bottom: 64px;
+  }
+}

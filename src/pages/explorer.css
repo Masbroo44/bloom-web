@@ -1,0 +1,391 @@
+/* Exploration : la carte occupe tout l'arrière-plan ; la recherche, les filtres,
+   la liste des résultats et la fiche flottent AU-DESSUS. Pas de gros bloc de texte
+   sur la carte. S'adapte au device sans bascule manuelle. */
+
+.explorer {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.map-canvas,
+.explorer__maploading,
+.explorer__mapfail {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.explorer__maploading {
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  color: var(--ink-soft);
+}
+.explorer__mapfail {
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(45deg, #eef5ee, #eef5ee 12px, #e7f0e7 12px, #e7f0e7 24px);
+  padding: 1.5rem;
+  text-align: center;
+}
+.explorer__mapfail h2 {
+  margin-bottom: 0.3rem;
+}
+.explorer__mapfail p {
+  color: var(--ink-soft);
+  max-width: 40ch;
+}
+
+/* Barre haute : recherche + filtres */
+.explorer__top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  padding: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none; /* laisse la carte cliquable entre les éléments */
+}
+.explorer__top > * {
+  pointer-events: auto;
+}
+.explorer__geomsg {
+  margin: 0;
+  align-self: flex-start;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.88rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-1);
+}
+
+/* Recherche */
+.searchbar {
+  display: flex;
+  gap: 0.5rem;
+  width: min(560px, 100%);
+}
+.searchbar__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  background: var(--surface);
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-2);
+  padding: 0 0.5rem 0 0.7rem;
+  min-height: 50px;
+}
+.searchbar__b {
+  flex-shrink: 0;
+  margin-right: 0.5rem;
+}
+.searchbar__input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 1.05rem;
+  color: var(--ink);
+  min-width: 0;
+  padding: 0.5rem 0;
+}
+.searchbar__clear {
+  border: none;
+  background: var(--surface-2);
+  color: var(--ink);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.searchbar__locate {
+  flex-shrink: 0;
+  width: 50px;
+  border: none;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--brand);
+  box-shadow: var(--shadow-2);
+  display: grid;
+  place-items: center;
+}
+.searchbar__locate:disabled {
+  opacity: 0.6;
+}
+
+/* Filtres compacts sur une seule ligne défilable */
+.filterbar {
+  width: 100%;
+  max-width: 100%;
+}
+.filterbar__row {
+  display: flex;
+  gap: 0.45rem;
+  overflow-x: auto;
+  padding: 0.15rem 0.1rem 0.35rem;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+.filterbar__row::-webkit-scrollbar {
+  height: 5px;
+}
+.chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--r-pill);
+  padding: 0.45rem 0.85rem;
+  font-size: 0.95rem;
+  min-height: 40px;
+  box-shadow: var(--shadow-1);
+}
+.chip--on {
+  color: #fff;
+  border-color: var(--brand);
+}
+.chip--teal {
+  background: var(--bleu);
+  border-color: var(--bleu);
+}
+.filterbar__sep {
+  width: 1px;
+  align-self: stretch;
+  background: var(--line);
+  margin: 0.2rem 0.15rem;
+  flex-shrink: 0;
+}
+
+/* Panneau résultats / fiche */
+.explorer__panel {
+  position: absolute;
+  z-index: 15;
+  background: var(--surface);
+  box-shadow: var(--shadow-3);
+  display: flex;
+  flex-direction: column;
+}
+.explorer__handle {
+  display: none;
+}
+.explorer__panel-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Desktop : panneau docké en bas à gauche, au-dessus de la carte */
+@media (min-width: 761px) {
+  .explorer__panel {
+    left: 0.7rem;
+    bottom: 0.7rem;
+    width: 370px;
+    max-height: min(62%, 560px);
+    border-radius: var(--r-lg);
+    top: auto;
+  }
+  .explorer__panel-scroll {
+    padding: 0.2rem;
+  }
+}
+
+/* Mobile : feuille basse avec poignée */
+@media (max-width: 760px) {
+  .explorer__top {
+    padding: 0.6rem;
+  }
+  .explorer__panel {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+    max-height: 62%;
+    transform: translateY(calc(100% - 54px));
+    transition: transform 0.25s ease;
+  }
+  .explorer__panel.is-open {
+    transform: translateY(0);
+  }
+  .explorer__handle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    border: none;
+    padding: 0.6rem;
+    width: 100%;
+  }
+  .explorer__handle span {
+    width: 44px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--line);
+    display: block;
+  }
+}
+
+/* Résultats */
+.results__head {
+  padding: 0.5rem 0.8rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.results__empty {
+  padding: 1rem 0.9rem;
+  color: var(--ink-soft);
+}
+.results__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.results__list li {
+  border-bottom: 1px solid var(--surface-2);
+}
+.result {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 0.7rem 0.8rem;
+  min-height: 56px;
+}
+.result:hover {
+  background: var(--surface-2);
+}
+.result--on {
+  background: var(--vert-clair);
+}
+.result__dot {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.result__text {
+  flex: 1;
+  min-width: 0;
+}
+.result__name {
+  display: block;
+  color: var(--ink);
+  font-size: 1rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.result__meta {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.result__dist {
+  flex-shrink: 0;
+  font-size: 0.82rem;
+  color: var(--bleu);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fiche d'un lieu */
+.placecard {
+  display: flex;
+  flex-direction: column;
+}
+.placecard__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.8rem;
+  color: #fff;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+.placecard__cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+}
+.placecard__close {
+  border: none;
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+.placecard__body {
+  padding: 0.9rem 1rem 1.1rem;
+}
+.placecard__title {
+  margin-bottom: 0.1rem;
+  font-size: 1.4rem;
+}
+.placecard__type {
+  color: var(--ink-soft);
+  margin-bottom: 0.8rem;
+}
+.placecard__list {
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.placecard__row {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.5rem;
+}
+.placecard__row dt {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+.placecard__row dd {
+  margin: 0;
+  color: var(--ink);
+}
+.placecard__days {
+  margin: 0;
+  padding-left: 1rem;
+}
+.placecard__note {
+  margin: 0.9rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  background: var(--surface-2);
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--r-sm);
+}
+.placecard__source {
+  margin: 0.9rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.explorer-error {
+  padding: 3rem 0;
+}

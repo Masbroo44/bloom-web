@@ -1,0 +1,174 @@
+import { Link } from 'react-router-dom';
+import { useData } from '../data/DataContext.jsx';
+import ChartFigure from '../components/ChartFigure.jsx';
+import './dashboard.css';
+
+const C = {
+  vert: '#549f71',
+  vertFonce: '#125b4a',
+  bleu: '#238485',
+  bleuClair: '#62b8ba',
+  vertClair: '#c1e4a0',
+  gris: '#c7d6cc',
+};
+
+const noLegend = { plugins: { legend: { display: false } } };
+
+export default function Dashboard() {
+  const { status, stats, sources } = useData();
+
+  if (status !== 'ready' || !stats) {
+    return (
+      <div className="container dash">
+        <h1>Tableau de bord</h1>
+        <p>{status === 'error' ? 'Données indisponibles.' : 'Chargement des données…'}</p>
+      </div>
+    );
+  }
+
+  const fmt = (n) => n.toLocaleString('fr-FR');
+  const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+
+  return (
+    <div className="container dash">
+      <header className="dash__head">
+        <h1>Tableau de bord</h1>
+        <p className="dash__lead">
+          Chaque visualisation est <strong>calculée à partir des données publiques</strong> de
+          Toulouse (territoire test), jamais saisie à la main. Pour chacune : une question
+          concrète et une action possible.
+        </p>
+        <div className="dash__totaux">
+          <Stat value={fmt(stats.totaux.bouger)} label="lieux pour bouger" to="/explorer?cat=bouger" />
+          <Stat value={fmt(stats.totaux.souffler)} label="espaces pour souffler" to="/explorer?cat=souffler" />
+          <Stat value={fmt(stats.totaux.manger)} label="marchés pour mieux manger" to="/explorer?cat=manger" />
+        </div>
+      </header>
+
+      <div className="dash__grid">
+        {/* 1. Équipements par famille */}
+        <ChartFigure
+          question="Quels types d’équipements sportifs trouve-t-on dans la ville ?"
+          caption={`${fmt(stats.totaux.bouger)} lieux pour bouger. Top ${stats.equipements_par_famille.labels.length} des familles d’équipements.`}
+          action={<>Choisissez une discipline, puis <Link to="/explorer?cat=bouger">filtrez la carte</Link>.</>}
+          type="bar"
+          height={360}
+          data={{
+            labels: stats.equipements_par_famille.labels,
+            datasets: [
+              {
+                label: 'Équipements',
+                data: stats.equipements_par_famille.values,
+                backgroundColor: C.bleu,
+                borderRadius: 4,
+              },
+            ],
+          }}
+          options={{ indexAxis: 'y', ...noLegend }}
+        />
+
+        {/* 2. Accès libre vs réservé */}
+        <ChartFigure
+          question="Combien d’équipements sont accessibles sans réservation ?"
+          caption={`${fmt(stats.acces_libre.libre)} en accès libre sur ${fmt(stats.acces_libre.total)} renseignés (${pct(stats.acces_libre.libre, stats.acces_libre.total)} %). « Accès libre » ne veut pas dire gratuit : le tarif n’est pas fourni.`}
+          action={<>Sur la carte, catégorie Bouger, activez le filtre <Link to="/explorer?cat=bouger">« Accès libre »</Link>.</>}
+          type="doughnut"
+          data={{
+            labels: ['Accès libre', 'Accès réglementé / réservation'],
+            datasets: [
+              {
+                data: [stats.acces_libre.libre, stats.acces_libre.reserve],
+                backgroundColor: [C.vert, C.gris],
+              },
+            ],
+          }}
+          options={{ plugins: { legend: { position: 'bottom' } }, cutout: '58%' }}
+        />
+
+        {/* 3. Espaces verts par quartier */}
+        <ChartFigure
+          question="Où respirer ? Quels quartiers offrent le plus d’espaces verts ?"
+          caption={`${fmt(stats.totaux.souffler)} espaces verts recensés. Top ${stats.verts_par_quartier.labels.length} des quartiers (codes de secteur de la ville).`}
+          action={<>Cherchez votre quartier dans <Link to="/explorer?cat=souffler">la carte « Souffler »</Link>.</>}
+          type="bar"
+          height={320}
+          data={{
+            labels: stats.verts_par_quartier.labels.map((q) => `Secteur ${q}`),
+            datasets: [
+              {
+                label: 'Espaces verts',
+                data: stats.verts_par_quartier.values,
+                backgroundColor: C.vert,
+                borderRadius: 4,
+              },
+            ],
+          }}
+          options={{ indexAxis: 'y', ...noLegend }}
+        />
+
+        {/* 4. Marchés par jour */}
+        <ChartFigure
+          question="Quel jour trouver un marché près de chez soi ?"
+          caption={`${fmt(stats.totaux.manger)} marchés. Nombre de marchés tenus chaque jour (jours réels issus de la source).`}
+          action={<>Choisissez un jour dans <Link to="/explorer?cat=manger">la carte « Mieux manger »</Link>.</>}
+          type="bar"
+          height={280}
+          data={{
+            labels: stats.marches_par_jour.labels,
+            datasets: [
+              {
+                label: 'Marchés',
+                data: stats.marches_par_jour.values,
+                backgroundColor: C.vertFonce,
+                borderRadius: 4,
+              },
+            ],
+          }}
+          options={noLegend}
+        />
+
+        {/* 5. Accessibilité PSH */}
+        <ChartFigure
+          question="Les équipements sportifs sont-ils accessibles aux personnes à mobilité réduite ?"
+          caption={`Seulement ${fmt(stats.accessibilite_psh.oui)} équipements sur ${fmt(stats.accessibilite_psh.total)} sont signalés accessibles (${pct(stats.accessibilite_psh.oui, stats.accessibilite_psh.total)} %).`}
+          action="Un repère pour la ville : un enjeu d’inclusion encore large."
+          type="doughnut"
+          data={{
+            labels: ['Accessible PMR', 'Non signalé accessible'],
+            datasets: [
+              {
+                data: [stats.accessibilite_psh.oui, stats.accessibilite_psh.non],
+                backgroundColor: [C.bleuClair, C.gris],
+              },
+            ],
+          }}
+          options={{ plugins: { legend: { position: 'bottom' } }, cutout: '58%' }}
+        />
+      </div>
+
+      <section className="dash__sources">
+        <h2>Sources des données</h2>
+        <p>Données générées le {stats.generated_at}. Toutes sous Licence Ouverte v2.0 (Etalab), éditeur Mairie de Toulouse.</p>
+        <ul>
+          {sources.map((s) => (
+            <li key={s.key}>
+              <a href={s.url} target="_blank" rel="noreferrer">
+                {s.title}
+              </a>{' '}
+              — {fmt(s.records_geolocalises)} lieux · mise à jour source {s.modified?.slice(0, 10)} · récupéré le {s.retrieved}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
+}
+
+function Stat({ value, label, to }) {
+  return (
+    <Link className="dash-stat" to={to}>
+      <span className="dash-stat__v">{value}</span>
+      <span className="dash-stat__l">{label}</span>
+    </Link>
+  );
+}

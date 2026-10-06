@@ -1,0 +1,94 @@
+{
+  "generated_at": "2026-11-08",
+  "totaux": {
+    "bouger": 1414,
+    "souffler": 4301,
+    "manger": 58
+  },
+  "equipements_par_famille": {
+    "labels": [
+      "Equipement d'activités de forme et de santé",
+      "Salle non spécialisée",
+      "Terrain de grands jeux",
+      "Multisports/City-stades",
+      "Terrain extérieur de petits jeux collectifs",
+      "Boulodrome",
+      "Equipement d'athlétisme",
+      "Salle multisports",
+      "Court de tennis",
+      "Salle ou terrain spécialisé"
+    ],
+    "values": [
+      266,
+      216,
+      173,
+      170,
+      95,
+      94,
+      71,
+      57,
+      46,
+      44
+    ]
+  },
+  "acces_libre": {
+    "libre": 548,
+    "reserve": 866,
+    "total": 1414
+  },
+  "verts_par_quartier": {
+    "labels": [
+      "7",
+      "14",
+      "9",
+      "12",
+      "18",
+      "17",
+      "13",
+      "5",
+      "10",
+      "16",
+      "20",
+      "8"
+    ],
+    "values": [
+      534,
+      408,
+      251,
+      230,
+      203,
+      184,
+      169,
+      143,
+      135,
+      127,
+      125,
+      121
+    ]
+  },
+  "marches_par_jour": {
+    "labels": [
+      "Lundi",
+      "Mardi",
+      "Mercredi",
+      "Jeudi",
+      "Vendredi",
+      "Samedi",
+      "Dimanche"
+    ],
+    "values": [
+      1,
+      12,
+      18,
+      12,
+      18,
+      24,
+      13
+    ]
+  },
+  "accessibilite_psh": {
+    "oui": 93,
+    "non": 1303,
+    "total": 1396
+  }
+}
