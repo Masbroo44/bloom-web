@@ -46,10 +46,18 @@ Récupérés le **2026-11-08**.
 
 ### 3. Implantation des modules communaux de fitness — entrée « Bouger »
 - URL : https://data.toulouse-metropole.fr/explore/dataset/site-communal-dimplantation-de-fitness/
-- Enregistrements : **18** (tous géolocalisés). Mise à jour source : 2022-10-14 (donnée ancienne, signalée dans l'app).
+- Enregistrements source : **18** (tous géolocalisés). Mise à jour source : 2022-10-14 (donnée ancienne).
 - Champs utilisés : `geo_point_2d`, `ins_nom`, `ins_adresse`, `quartier`, `acces_libre`,
   `ins_nb_equ`, `ins_detail_equ`, `acces_public_horaires`.
-- Alimente : carte (fitness / street workout), compte « accès libre ».
+- **Dédoublonnage (contrôle)** : ce jeu de 2022 recoupe largement les « stations fitness »
+  déjà présentes dans les installations sportives de 2026 (famille
+  « Equipement d'activités de forme et de santé »). Le pipeline exclut tout site fitness
+  situé à moins de **150 m** d'une station fitness des installations : **15 doublons exclus**,
+  **3 sites uniques conservés** (Prairie des Filtres, Bazacle, Coulée Verte des Amidonniers).
+  L'original complet (18) reste dans `data/sources/`. Les totaux et la carte n'affichent donc
+  **pas** 1396 + 18 = 1414 comme des lieux distincts, mais **1399** (1396 + 3). Voir
+  `stats.json` → `dedup` pour la traçabilité.
+- Alimente : carte (fitness / street workout, sites uniques), compte « accès libre ».
 
 ### 4. Marchés couverts et de plein-vent — Toulouse — entrée « Mieux manger »
 - URL : https://data.toulouse-metropole.fr/explore/dataset/marches-couverts-et-de-plein-vent/
@@ -82,6 +90,8 @@ Récupérés le **2026-11-08**.
   simule aucune route (fonction reportée à un lot ultérieur à valider).
 - **Fraîcheur variable** : le jeu « fitness » date de 2022 ; les trois autres de 2026. Les dates de
   mise à jour sont affichées dans l'app.
+- **Doublons contrôlés** : le jeu « fitness » (2022) étant redondant à ≈83 % avec les installations
+  (2026), ses doublons sont exclus (voir ci-dessus). On ne somme pas aveuglément les deux jeux.
 - Les comptages réels **diffèrent** des chiffres ronds cités dans le rapport de conception
   (ex. 4301 enregistrements d'espaces verts contre « 173 » dans le rapport) : le site s'appuie sur
   les données, pas sur le rapport.

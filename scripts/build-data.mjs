@@ -44,6 +44,18 @@ const DATASETS = [
 
 const DAYS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
 
+// Famille des « stations fitness » dans le jeu des installations sportives (2026).
+// Sert à détecter les doublons avec le jeu « fitness » (2022), plus ancien.
+const FITNESS_FAMILY = "Equipement d'activités de forme et de santé";
+const DEDUP_DISTANCE_M = 150;
+
+// Distance en mètres (équirectangulaire, suffisante à l'échelle d'une ville).
+function distanceM(aLon, aLat, bLon, bLat) {
+  const x = ((bLon - aLon) * Math.PI) / 180 * Math.cos(((aLat + bLat) / 2 * Math.PI) / 180);
+  const y = ((bLat - aLat) * Math.PI) / 180;
+  return Math.sqrt(x * x + y * y) * 6371000;
+}
+
 async function fetchJson(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`HTTP ${res.status} sur ${url}`);
@@ -178,7 +190,7 @@ function topEntries(map, n) {
   return [...map.entries()].sort((a, b) => b[1] - a[1]).slice(0, n);
 }
 
-function buildStats(byKey) {
+function buildStats(byKey, dedup) {
   const sport = byKey['installations-sportives'];
   const verts = byKey['espaces-verts'];
   const marches = byKey['marches'];
@@ -208,8 +220,9 @@ function buildStats(byKey) {
 
   return {
     generated_at: RETRIEVED,
+    dedup, // traçabilité du dédoublonnage fitness/installations
     totaux: {
-      bouger: sport.length + fitness.length,
+      bouger: sport.length + fitness.length, // fitness déjà dédoublonné
       souffler: verts.length,
       manger: marches.length,
     },
@@ -270,6 +283,43 @@ async function main() {
     console.log(`${items.length} lieux géolocalisés (sur ${geo.features.length})`);
   }
 
+  // --- Déduplication fitness vs installations sportives ---
+  // Le jeu « fitness » (2022) recoupe largement les « stations fitness » déjà présentes
+  // dans les installations sportives (2026). On exclut de la carte et des comptes tout
+  // site fitness situé à moins de 150 m d'une station fitness des installations, pour ne
+  // pas compter deux fois le même équipement. Les sites fitness réellement distincts sont
+  // conservés. L'original complet reste dans data/sources/.
+  const stationsFitness = byKey['installations-sportives'].filter(
+    (x) => x.type === FITNESS_FAMILY,
+  );
+  const fitnessUnique = [];
+  let fitnessDoublons = 0;
+  for (const f of byKey['fitness']) {
+    const [lon, lat] = f.coord;
+    const estDoublon = stationsFitness.some(
+      (s) => distanceM(lon, lat, s.coord[0], s.coord[1]) < DEDUP_DISTANCE_M,
+    );
+    if (estDoublon) fitnessDoublons += 1;
+    else fitnessUnique.push(f);
+  }
+  byKey['fitness'] = fitnessUnique;
+  const dedup = {
+    fitness_source: fitnessDoublons + fitnessUnique.length,
+    fitness_doublons_exclus: fitnessDoublons,
+    fitness_uniques_conserves: fitnessUnique.length,
+    seuil_m: DEDUP_DISTANCE_M,
+  };
+  console.log(
+    `→ dédoublonnage fitness : ${fitnessDoublons} doublon(s) exclu(s), ${fitnessUnique.length} unique(s) conservé(s)`,
+  );
+
+  // Met à jour le compte géolocalisé du jeu fitness dans les métadonnées (après dédoublonnage).
+  const metaFitness = sourcesMeta.find((m) => m.key === 'fitness');
+  if (metaFitness) {
+    metaFitness.records_geolocalises = fitnessUnique.length;
+    metaFitness.doublons_exclus = fitnessDoublons;
+  }
+
   // GeoJSON léger combiné (points uniquement) pour la carte et les listes.
   const all = Object.values(byKey).flat();
   const lieux = {
@@ -281,7 +331,7 @@ async function main() {
     })),
   };
 
-  const stats = buildStats(byKey);
+  const stats = buildStats(byKey, dedup);
 
   await writeFile(join(PROCESSED, 'lieux.geojson'), JSON.stringify(lieux));
   await writeFile(join(PROCESSED, 'stats.json'), JSON.stringify(stats, null, 2));

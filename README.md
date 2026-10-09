@@ -106,6 +106,9 @@ Testées en navigateur (desktop) pendant le développement :
   réellement présents sont affichés. « Accès libre » ≠ gratuit.
 - **Activités fictives** : toutes étiquetées « Démonstration », aucun partenaire ni événement
   réel.
+- **Doublons de données contrôlés** : le jeu « fitness » (2022) recoupe les installations
+  sportives (2026). Les 15 doublons sont exclus, 3 sites fitness uniques conservés. L'entrée
+  « Bouger » compte **1399** lieux distincts (pas 1414). Voir `data/README.md` et `stats.json` → `dedup`.
 - **Comptes de démonstration** : la connexion actuelle est locale et **non sécurisée** (aucun
   mot de passe stocké). La vraie authentification relève de la Phase 4 (voir Cybersécurité).
 - **Première version réservée aux majeurs** ; aucun paiement utilisateur.
@@ -132,8 +135,8 @@ requis pour tout service exposé ; `localhost` n'en tient pas lieu.
 
 ## Parcours de démonstration (pour les coachs)
 
-1. **Accueil** (`/`) : lire la promesse et les trois entrées ; les compteurs (1414 / 4301 / 58)
-   viennent des données réelles.
+1. **Accueil** (`/`) : lire la promesse et les trois entrées ; les compteurs (1399 / 4301 / 58)
+   viennent des données réelles (voir le contrôle de doublons ci-dessous).
 2. **Explorer** (`/explorer`) : la carte de Toulouse se charge avec les clusters. Cliquer
    **Mieux manger**, choisir un jour (ex. **Samedi**), cliquer un marché dans la liste → la
    fiche s'ouvre avec les **jours et horaires réels** et la source.

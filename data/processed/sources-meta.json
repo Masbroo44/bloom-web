@@ -35,8 +35,9 @@
     "modified": "2022-10-14T12:25:42+00:00",
     "publisher": "Mairie de Toulouse",
     "records_source": 18,
-    "records_geolocalises": 18,
-    "retrieved": "2026-11-08"
+    "records_geolocalises": 3,
+    "retrieved": "2026-11-08",
+    "doublons_exclus": 15
   },
   {
     "key": "marches",

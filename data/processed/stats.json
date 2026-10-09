@@ -1,7 +1,13 @@
 {
   "generated_at": "2026-11-08",
+  "dedup": {
+    "fitness_source": 18,
+    "fitness_doublons_exclus": 15,
+    "fitness_uniques_conserves": 3,
+    "seuil_m": 150
+  },
   "totaux": {
-    "bouger": 1414,
+    "bouger": 1399,
     "souffler": 4301,
     "manger": 58
   },
@@ -32,9 +38,9 @@
     ]
   },
   "acces_libre": {
-    "libre": 548,
-    "reserve": 866,
-    "total": 1414
+    "libre": 534,
+    "reserve": 865,
+    "total": 1399
   },
   "verts_par_quartier": {
     "labels": [

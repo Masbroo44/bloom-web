@@ -149,6 +149,14 @@ export default function Dashboard() {
       <section className="dash__sources">
         <h2>Sources des données</h2>
         <p>Données générées le {stats.generated_at}. Toutes sous Licence Ouverte v2.0 (Etalab), éditeur Mairie de Toulouse.</p>
+        {stats.dedup ? (
+          <p className="dash__dedup">
+            Contrôle des doublons : le jeu « fitness » (2022) recoupant les installations
+            sportives (2026), {stats.dedup.fitness_doublons_exclus} doublons ont été exclus et{' '}
+            {stats.dedup.fitness_uniques_conserves} sites uniques conservés. L’entrée « Bouger »
+            compte donc {fmt(stats.totaux.bouger)} lieux distincts (et non 1 414).
+          </p>
+        ) : null}
         <ul>
           {sources.map((s) => (
             <li key={s.key}>
