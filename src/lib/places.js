@@ -5,15 +5,24 @@
 
 export const DAYS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
 
+// Normalise pour une recherche insensible à la casse ET aux accents (noms français).
+function norm(s) {
+  return (s ?? '')
+    .toString()
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase();
+}
+
 export function filterPlaces(places, { cat, q, accesLibre, accessiblePsh, jour }) {
-  const needle = q?.trim().toLowerCase();
+  const needle = norm(q?.trim());
   return places.filter((p) => {
     if (cat && p.cat !== cat) return false;
     if (accesLibre && p.acces_libre !== true) return false;
     if (accessiblePsh && p.accessible_psh !== true) return false;
     if (jour && !(Array.isArray(p.jours) && p.jours.includes(jour))) return false;
     if (needle) {
-      const hay = `${p.name ?? ''} ${p.address ?? ''} ${p.quartier ?? ''} ${p.type ?? ''}`.toLowerCase();
+      const hay = norm(`${p.name ?? ''} ${p.address ?? ''} ${p.quartier ?? ''} ${p.type ?? ''}`);
       if (!hay.includes(needle)) return false;
     }
     return true;

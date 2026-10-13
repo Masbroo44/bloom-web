@@ -63,6 +63,16 @@
   border-radius: var(--r-pill);
   box-shadow: var(--shadow-1);
 }
+.explorer__banner {
+  margin: 0;
+  align-self: stretch;
+  background: #fbe6e6;
+  color: #7a1f1f;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-1);
+}
 
 /* Recherche */
 .searchbar {

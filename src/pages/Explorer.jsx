@@ -116,6 +116,11 @@ export default function Explorer() {
           locating={geoMsg === 'Localisation en cours…'}
         />
         <FilterBar filters={filters} setFilters={setFilters} />
+        {mapError ? (
+          <p className="explorer__banner" role="alert">
+            Carte indisponible — utilisez la liste des lieux ci-dessous.
+          </p>
+        ) : null}
         {geoMsg ? (
           <p className="explorer__geomsg" role="status">
             {geoMsg}
