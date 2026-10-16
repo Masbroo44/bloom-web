@@ -38,6 +38,9 @@ export default function MapView({
   onError,
   userLocation,
   onMoveEnd,
+  interactive = true, // false = aperçu statique (vitrine)
+  showNav = true,
+  initialZoom,
 }) {
   const containerRef = useRef(null);
   const mapRef = useRef(null);
@@ -52,8 +55,9 @@ export default function MapView({
         container: containerRef.current,
         style: STYLE_URL,
         center: TOULOUSE.center,
-        zoom: TOULOUSE.zoom,
+        zoom: initialZoom ?? TOULOUSE.zoom,
         attributionControl: false,
+        interactive,
       });
     } catch (err) {
       onError?.(err?.message ?? 'Carte indisponible');
@@ -70,7 +74,9 @@ export default function MapView({
       }),
       'bottom-right',
     );
-    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
+    if (showNav) {
+      map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
+    }
 
     // Repli si le fond de carte ne se charge pas (fournisseur non garanti).
     timeout = setTimeout(() => {
@@ -80,6 +86,9 @@ export default function MapView({
     map.on('load', () => {
       readyRef.current = true;
       clearTimeout(timeout);
+      // Recalage de taille : le conteneur peut n'avoir ses dimensions qu'après
+      // la mise en page (aperçu chargé en lazy), sinon la carte s'initialise à 0.
+      map.resize();
 
       map.addSource('lieux', {
         type: 'geojson',

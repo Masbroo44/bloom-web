@@ -2,10 +2,13 @@ import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { Wordmark } from './Logo.jsx';
 import { useAuth } from '../auth/AuthContext.jsx';
 
+// En-tête conforme à la maquette finale : barre arrondie claire, logo à gauche,
+// onglets en pastilles (Projet actif = pastille vert foncé), compte à droite.
 const links = [
+  { to: '/', label: 'Projet', end: true },
   { to: '/explorer', label: 'Explorer' },
-  { to: '/tableau-de-bord', label: 'Tableau de bord' },
   { to: '/activites', label: 'Activités' },
+  { to: '/tableau-de-bord', label: 'Données' },
 ];
 
 export default function Header() {
@@ -13,42 +16,37 @@ export default function Header() {
   const navigate = useNavigate();
 
   return (
-    <header className="app-header">
-      <div className="app-header__inner">
-        <Link to="/" className="app-header__brand" aria-label="Bloom — accueil">
-          <Wordmark height={26} />
+    <header className="topbar">
+      <div className="topbar__inner">
+        <Link to="/" className="topbar__brand" aria-label="Bloom — accueil">
+          <Wordmark height={30} />
         </Link>
 
-        <nav className="app-header__nav" aria-label="Navigation principale">
+        <nav className="topbar__nav" aria-label="Navigation principale">
           {links.map((l) => (
             <NavLink
               key={l.to}
               to={l.to}
-              className={({ isActive }) =>
-                'app-header__link' + (isActive ? ' is-active' : '')
-              }
+              end={l.end}
+              className={({ isActive }) => 'navpill' + (isActive ? ' navpill--on' : '')}
             >
               {l.label}
             </NavLink>
           ))}
         </nav>
 
-        <div className="app-header__auth">
+        <div className="topbar__account">
           {isAuth ? (
-            <>
-              <span className="app-header__who" title={user.email}>
-                {user.name}
-              </span>
-              <button className="btn btn-outline btn--sm" onClick={signOut}>
-                Quitter
-              </button>
-            </>
-          ) : (
             <button
-              className="btn btn-outline btn--sm"
-              onClick={() => navigate('/connexion')}
+              className="navpill navpill--account"
+              onClick={signOut}
+              title={`${user.name} — quitter la démo`}
             >
-              Connexion
+              {user.name} · Quitter
+            </button>
+          ) : (
+            <button className="navpill navpill--account" onClick={() => navigate('/connexion')}>
+              Compte démo
             </button>
           )}
         </div>

@@ -17,12 +17,15 @@
   /* Rôles sémantiques (dérivés, pour garder des contrastes sûrs) */
   --brand: var(--vert-fonce); /* couleur principale, texte foncé */
   --brand-accent: var(--bleu); /* accent secondaire */
-  --ink: #122a24; /* texte courant, très foncé */
-  --ink-soft: #3f5b52; /* texte secondaire */
-  --bg: #f4f8f4; /* fond général très clair verdâtre */
+  --ink: #1b1b17; /* texte courant, quasi noir (maquette) */
+  --ink-soft: #5a6b61; /* texte secondaire */
+  --bg: #fafaf7; /* fond général très clair, presque blanc */
   --surface: #ffffff; /* cartes, panneaux */
   --surface-2: #eef5ee;
-  --line: #d9e6dd; /* bordures discrètes */
+  --line: #e2e8dd; /* bordures discrètes */
+  --bar: #f1f4ec; /* barre d'en-tête claire */
+  --bar-line: #e2e8dd;
+  --teaser: #f1f3ec; /* cartes teaser plates */
 
   /* Couleurs par catégorie (carte + filtres), distinctes + icônes dédiées */
   --cat-bouger: #238485;

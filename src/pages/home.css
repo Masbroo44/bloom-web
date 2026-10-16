@@ -1,201 +1,152 @@
+/* Accueil (« Projet ») — calqué sur la maquette finale : titre, accroche verte,
+   carte réelle, trois teasers plats. Pas de halo, pas de bandeau, pas d'ombres. */
+
 .home {
-  width: 100%;
+  padding: 1.6rem 0 3rem;
 }
 
-/* HERO */
-.hero {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(160deg, var(--vert-clair) 0%, #eaf6ee 55%, var(--bg) 100%);
-}
-.hero__blob {
-  position: absolute;
-  inset: auto -10% -40% auto;
-  width: 60vw;
-  height: 60vw;
-  max-width: 640px;
-  max-height: 640px;
-  background: radial-gradient(circle at 30% 30%, var(--bleu-clair), var(--vert) 60%, transparent 72%);
-  opacity: 0.35;
-  filter: blur(8px);
-  border-radius: 50%;
-  pointer-events: none;
-}
-.hero__inner {
-  position: relative;
-  padding: 3rem 0 3.4rem;
-  max-width: 760px;
-}
-.hero__word {
-  margin-bottom: 1rem;
-}
-.hero__title {
-  color: var(--vert-fonce);
-  margin-bottom: 0.6rem;
-}
-.hero__lead {
-  font-size: 1.2rem;
+.home__title {
   color: var(--ink);
-  max-width: 60ch;
+  font-size: clamp(2.1rem, 5.2vw, 3.4rem);
+  line-height: 1.08;
+  margin: 0.4rem 0 0.6rem;
 }
-.hero__cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin: 1.4rem 0 0.8rem;
-}
-.hero__note {
-  font-size: 0.95rem;
+.home__kicker {
   color: var(--ink-soft);
-  margin: 0;
+  font-size: 1.02rem;
+  margin: 0 0 1.8rem;
 }
 
-/* Sections */
-.section {
-  padding: 3rem 0;
-}
-.section--soft {
-  background: var(--surface-2);
-}
-.section__lead {
-  color: var(--ink-soft);
-  max-width: 62ch;
-  margin-top: -0.2rem;
-}
-
-/* Trois entrées */
-.entries {
+/* Bande à deux colonnes */
+.home__band {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  margin-top: 1.4rem;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 1.6rem;
+  align-items: stretch;
 }
-.entry {
+
+/* Accroche verte */
+.pitch {
+  background: var(--vert-clair);
+  border-radius: 26px;
+  padding: clamp(1.6rem, 3vw, 2.6rem);
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  padding: 1.3rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  text-decoration: none;
+}
+.pitch__head {
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  line-height: 1.12;
   color: var(--ink);
-  box-shadow: var(--shadow-1);
-  transition: transform 0.1s ease, box-shadow 0.15s ease;
-  border-top: 4px solid var(--c);
+  margin: 0 0 1rem;
 }
-.entry:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-2);
-}
-.entry__icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  margin-bottom: 0.3rem;
-}
-.entry__label {
-  font-family: var(--font-title);
-  font-size: 1.4rem;
+.pitch__accent {
   color: var(--vert-fonce);
 }
-.entry__sub {
-  font-size: 0.95rem;
-  color: var(--ink-soft);
-}
-.entry__count {
-  margin-top: 0.5rem;
-  font-size: 1.6rem;
-  font-family: var(--font-title);
-  color: var(--c);
-}
-.entry__count small {
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  color: var(--ink-soft);
-}
-
-/* Personas */
-.personas {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.2rem;
-  margin-top: 1.2rem;
-}
-.persona {
-  background: var(--surface);
-  border-radius: var(--r-lg);
-  padding: 1.4rem;
-  border: 1px solid var(--line);
-}
-.persona__nom {
-  margin-bottom: 0.4rem;
-}
-.persona__phrase {
-  font-size: 1.08rem;
+.pitch__text {
+  font-size: 1.1rem;
   color: var(--ink);
+  margin: 0 0 1.4rem;
+  max-width: 46ch;
 }
-.persona__besoin {
-  font-size: 0.97rem;
-  color: var(--ink-soft);
-  margin: 0;
+.pitch__cta {
+  width: 100%;
+  margin-bottom: 0.7rem;
 }
-
-/* Confiance */
-.trust {
+.pitch__link {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  align-items: flex-start;
-  margin-top: 1.2rem;
-}
-.trust__list {
-  margin: 0;
-  padding-left: 1.1rem;
-  max-width: 60ch;
-  display: grid;
-  gap: 0.5rem;
-}
-.trust__list li {
-  color: var(--ink);
-}
-
-/* Pied de page */
-.home-foot {
-  background: var(--vert-fonce);
-  color: #eaf6ee;
-  padding: 2rem 0;
-}
-.home-foot__inner {
-  display: flex;
-  gap: 1rem;
   align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: #fff;
+  border: 1.5px solid var(--vert-fonce);
+  color: var(--vert-fonce);
+  border-radius: var(--r-pill);
+  padding: 0.8rem 1.3rem;
+  min-height: 48px;
+  text-decoration: none;
+  font-size: 1.02rem;
 }
-.home-foot a {
-  color: var(--vert-clair);
+.pitch__link:hover {
+  background: #f1f7ee;
 }
-.home-foot p {
-  margin: 0;
-  font-size: 0.9rem;
+.pitch__link span {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.pitch__fine {
+  margin: 1.1rem 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
   line-height: 1.5;
 }
-.home-foot .app-header__brand,
-.home-foot img {
-  background: #fff;
-  border-radius: 10px;
-  padding: 4px;
+
+/* Carte réelle */
+.home__mapwrap {
+  display: flex;
+  flex-direction: column;
+}
+.home__map {
+  position: relative;
+  flex: 1;
+  min-height: 420px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.home__map .map-canvas {
+  position: absolute;
+  inset: 0;
+}
+.home__map-skel {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(45deg, #eef5ee, #eef5ee 12px, #e7f0e7 12px, #e7f0e7 24px);
+}
+.home__mapcap {
+  margin: 0.7rem 0 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Teasers plats */
+.teasers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.3rem;
+  margin-top: 2.2rem;
+}
+.teaser {
+  background: var(--teaser);
+  border-radius: 20px;
+  padding: 1.7rem 1.8rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+.teaser:hover {
+  background: #e9ede2;
+}
+.teaser__title {
+  font-size: 1.55rem;
+  color: var(--ink);
+  margin: 0 0 0.35rem;
+}
+.teaser__desc {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
 }
 
 @media (max-width: 760px) {
-  .entries {
+  .home__band {
     grid-template-columns: 1fr;
   }
-  .personas {
-    grid-template-columns: 1fr;
+  .home__map {
+    min-height: 300px;
   }
-  .hero__lead {
-    font-size: 1.08rem;
+  .teasers {
+    grid-template-columns: 1fr;
+    gap: 1rem;
   }
 }
