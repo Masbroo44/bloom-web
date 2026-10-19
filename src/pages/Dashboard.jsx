@@ -34,9 +34,8 @@ export default function Dashboard() {
       <header className="dash__head">
         <h1>Tableau de bord</h1>
         <p className="dash__lead">
-          Chaque visualisation est <strong>calculée à partir des données publiques</strong> de
-          Toulouse (territoire test), jamais saisie à la main. Pour chacune : une question
-          concrète et une action possible.
+          Chaque visualisation s’appuie sur les <strong>données publiques</strong> de Toulouse.
+          Pour chacune : une question concrète et une action possible.
         </p>
         <div className="dash__totaux">
           <Stat value={fmt(stats.totaux.bouger)} label="lieux pour bouger" to="/explorer?cat=bouger" />

@@ -1,38 +1,42 @@
-import { createContext, useCallback, useContext, useMemo, useState } from 'react';
-import { readInscriptions, writeInscriptions, getActivity, isFull } from '../lib/activities.js';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import {
+  fetchMyInscriptions,
+  registerInscription,
+  cancelInscription,
+} from '../services/activitiesService.js';
 
-// État partagé des inscriptions (démo locale). Permet à la liste et à la fiche de
-// rester synchronisées. Persisté en localStorage via lib/activities.
+// État partagé et réactif des inscriptions. Toute la persistance passe par le
+// service d'accès aux données (aujourd'hui local, demain des endpoints), jamais
+// directement depuis les composants.
 
 const InscriptionsContext = createContext(null);
 
 export function InscriptionsProvider({ children }) {
-  const [ids, setIds] = useState(() => readInscriptions());
+  const [ids, setIds] = useState([]);
 
-  const persist = useCallback((next) => {
-    setIds(next);
-    writeInscriptions(next);
+  // Chargement initial via le service (état « chargement » implicite : liste vide).
+  useEffect(() => {
+    let alive = true;
+    fetchMyInscriptions().then((list) => alive && setIds(list));
+    return () => {
+      alive = false;
+    };
   }, []);
 
   const isRegistered = useCallback((id) => ids.includes(id), [ids]);
 
-  // Renvoie { ok, reason }. On refuse si complet (hors inscrit) — garde-fou réel.
-  const register = useCallback(
-    (id) => {
-      if (ids.includes(id)) return { ok: true };
-      const a = getActivity(id);
-      if (!a) return { ok: false, reason: 'introuvable' };
-      if (isFull(a, false)) return { ok: false, reason: 'complet' };
-      persist([...ids, id]);
-      return { ok: true };
-    },
-    [ids, persist],
-  );
+  // Renvoie { ok, reason } ; le garde-fou « complet » est appliqué dans le service.
+  const register = useCallback(async (id) => {
+    const res = await registerInscription(id);
+    if (res.ids) setIds(res.ids);
+    return res;
+  }, []);
 
-  const unregister = useCallback(
-    (id) => persist(ids.filter((x) => x !== id)),
-    [ids, persist],
-  );
+  const unregister = useCallback(async (id) => {
+    const res = await cancelInscription(id);
+    if (res.ids) setIds(res.ids);
+    return res;
+  }, []);
 
   const value = useMemo(
     () => ({ ids, isRegistered, register, unregister }),

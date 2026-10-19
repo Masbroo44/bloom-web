@@ -1,5 +1,6 @@
 import { useParams, Link } from 'react-router-dom';
-import { getActivity, occupancy, isFull } from '../lib/activities.js';
+import { occupancy, isFull } from '../lib/activities.js';
+import { useActivity } from '../services/useActivities.js';
 import { useInscriptions } from '../activities/InscriptionsContext.jsx';
 import { categoryOf } from '../lib/categories.js';
 import CategoryIcon from '../components/CategoryIcon.jsx';
@@ -8,10 +9,29 @@ import './activities.css';
 
 export default function ActivityDetail() {
   const { id } = useParams();
-  const activity = getActivity(id);
+  const { status, data: activity, error } = useActivity(id);
   const { isRegistered } = useInscriptions();
 
-  if (!activity) {
+  if (status === 'loading') {
+    return (
+      <div className="container acts">
+        <p className="acts__state">Chargement de l’activité…</p>
+      </div>
+    );
+  }
+  if (status === 'error') {
+    return (
+      <div className="container acts">
+        <p className="acts__state acts__state--error" role="alert">
+          Impossible de charger l’activité{error ? ` (${error})` : ''}.
+        </p>
+        <Link className="btn btn-primary" to="/activites">
+          Retour aux activités
+        </Link>
+      </div>
+    );
+  }
+  if (status === 'notfound' || !activity) {
     return (
       <div className="container acts">
         <h1>Activité introuvable</h1>
@@ -40,7 +60,7 @@ export default function ActivityDetail() {
             <CategoryIcon cat={activity.cat} size={18} color="#fff" />
             {meta.label}
           </span>
-          <span className="tag tag-demo">Démonstration</span>
+          <span className="tag tag-demo">Données d’exemple</span>
         </div>
 
         <div className="actdetail__body">
@@ -86,8 +106,8 @@ export default function ActivityDetail() {
           <InscriptionButton activity={activity} returnTo={`/activites/${activity.id}`} />
 
           <p className="actdetail__note">
-            Le lieu exact et le point de rendez-vous sont indicatifs. Le site ne calcule pas
-            d’itinéraire. Activité de démonstration, sans partenaire réel.
+            Lieu et point de rendez-vous indicatifs. Le site ne calcule pas d’itinéraire.
+            Activité fictive (données d’exemple), sans partenaire réel.
           </p>
         </div>
       </div>

@@ -27,7 +27,7 @@ export default function InscriptionButton({ activity, returnTo, showSpots = true
       navigate('/connexion', { state: { from: returnTo ?? location.pathname } });
       return;
     }
-    register(activity.id); // le garde-fou « complet » est dans le contexte
+    register(activity.id); // le garde-fou « complet » est appliqué dans le service
   }
 
   let label = "M'inscrire";

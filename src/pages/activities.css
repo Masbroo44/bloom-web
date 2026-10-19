@@ -16,6 +16,14 @@
   border-radius: var(--r-md);
   max-width: 70ch;
 }
+.acts__state {
+  padding: 2rem 0;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+}
+.acts__state--error {
+  color: #9a2a2a;
+}
 .acts__back {
   margin-bottom: 1rem;
 }

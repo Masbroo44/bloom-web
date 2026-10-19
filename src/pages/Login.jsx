@@ -30,10 +30,9 @@ export default function Login() {
       <div className="login-card">
         <h1>Connexion</h1>
         <p className="login-demo-note">
-          <span className="tag tag-demo">Démonstration</span> Profil local, non sécurisé.
-          Les comptes réels (serveur, mot de passe haché, session protégée) relèvent d’une
-          phase ultérieure, à valider avec l’équipe cybersécurité. Aucun mot de passe n’est
-          demandé ici.
+          <span className="tag tag-demo">Démonstration</span> Connexion de démonstration : le
+          profil reste sur cet appareil. Ce n’est pas une connexion sécurisée, et aucun mot de
+          passe n’est demandé.
         </p>
 
         <form onSubmit={submit} noValidate>

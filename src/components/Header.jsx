@@ -40,9 +40,10 @@ export default function Header() {
             <button
               className="navpill navpill--account"
               onClick={signOut}
-              title={`${user.name} — quitter la démo`}
+              title={`${user.name} — se déconnecter de la démo`}
             >
-              {user.name} · Quitter
+              {/* Prénom seul pour garder la pastille à la même taille que les autres */}
+              {user.name.split(' ')[0].slice(0, 11)}
             </button>
           ) : (
             <button className="navpill navpill--account" onClick={() => navigate('/connexion')}>

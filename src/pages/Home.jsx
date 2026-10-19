@@ -41,7 +41,7 @@ export default function Home() {
           <p className="pitch__fine">
             Application Android + site web.
             <br />
-            Prototype gratuit · réservé aux adultes de 18 ans et plus.
+            Réservé aux adultes de 18 ans et plus.
           </p>
         </div>
 
