@@ -7,8 +7,6 @@
 
 .home__title {
   color: var(--ink);
-  font-size: clamp(2.1rem, 5.2vw, 3.4rem);
-  line-height: 1.08;
   margin: 0.4rem 0 0.6rem;
 }
 .home__kicker {
@@ -34,8 +32,6 @@
   flex-direction: column;
 }
 .pitch__head {
-  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
-  line-height: 1.12;
   color: var(--ink);
   margin: 0 0 1rem;
 }
@@ -128,7 +124,6 @@
   background: #e9ede2;
 }
 .teaser__title {
-  font-size: 1.55rem;
   color: var(--ink);
   margin: 0 0 0.35rem;
 }

@@ -3,7 +3,6 @@ import { occupancy, isFull } from '../lib/activities.js';
 import { useActivity } from '../services/useActivities.js';
 import { useInscriptions } from '../activities/InscriptionsContext.jsx';
 import { categoryOf } from '../lib/categories.js';
-import CategoryIcon from '../components/CategoryIcon.jsx';
 import InscriptionButton from '../components/InscriptionButton.jsx';
 import './activities.css';
 
@@ -55,16 +54,16 @@ export default function ActivityDetail() {
       </p>
 
       <div className="actdetail">
-        <div className="actdetail__top" style={{ background: meta.color }}>
+        <div className="actdetail__header">
           <span className="actcard__cat">
-            <CategoryIcon cat={activity.cat} size={18} color="#fff" />
+            <span className="actcard__dot" style={{ background: meta.color }} />
             {meta.label}
           </span>
           <span className="tag tag-demo">Données d’exemple</span>
         </div>
 
         <div className="actdetail__body">
-          <h1>{activity.titre}</h1>
+          <h1 className="actdetail__title">{activity.titre}</h1>
           <p className="actdetail__resume">{activity.resume}</p>
 
           <dl className="actdetail__meta">

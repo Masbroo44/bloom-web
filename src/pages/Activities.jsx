@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { occupancy, isFull, spotsLeft } from '../lib/activities.js';
+import { isFull, spotsLeft } from '../lib/activities.js';
 import { useActivities } from '../services/useActivities.js';
 import { useInscriptions } from '../activities/InscriptionsContext.jsx';
 import { categoryOf } from '../lib/categories.js';
@@ -48,7 +48,6 @@ export default function Activities() {
           {activities.map((a) => {
             const meta = categoryOf(a.cat);
             const registered = isRegistered(a.id);
-            const occ = occupancy(a, registered);
             const full = isFull(a, registered);
             const left = spotsLeft(a, registered);
             return (

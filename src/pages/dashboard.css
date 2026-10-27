@@ -27,9 +27,11 @@
 .dash-stat:hover {
   filter: brightness(0.97);
 }
+/* Chiffre-clé = information, en police de lecture (Belleza), pas en Yeseva */
 .dash-stat__v {
-  font-family: var(--font-title);
-  font-size: 1.9rem;
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.1;
 }
 .dash-stat__l {
   font-size: 0.92rem;
@@ -52,7 +54,6 @@
   flex-direction: column;
 }
 .chartfig__q {
-  font-size: 1.15rem;
   margin-bottom: 0.7rem;
 }
 .chartfig__canvas {

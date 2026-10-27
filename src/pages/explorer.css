@@ -354,7 +354,6 @@
 }
 .placecard__title {
   margin-bottom: 0.1rem;
-  font-size: 1.4rem;
 }
 .placecard__type {
   color: var(--ink-soft);

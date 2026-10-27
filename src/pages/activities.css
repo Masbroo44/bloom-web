@@ -4,9 +4,8 @@
 .acts__head {
   margin-bottom: 0.4rem;
 }
-/* Titre principal nettement réduit (Yeseva via le h1) */
+/* Titre principal (Yeseva via le h1, taille centralisée) */
 .acts__title {
-  font-size: 1.7rem;
   margin: 0 0 0.3rem;
 }
 .acts__lead {
@@ -74,8 +73,6 @@
   flex-shrink: 0;
 }
 .actcard__title {
-  font-size: 1.3rem;
-  line-height: 1.15;
   margin: 0;
 }
 .actcard__title a {
@@ -128,30 +125,23 @@
   font-weight: 400;
 }
 
-/* ---- Détail : inchangé ---- */
+/* ---- Fiche détail : même style plat que la liste ---- */
 .actdetail {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-1);
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
 }
-.actdetail__top {
+.actdetail__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.55rem 0.9rem;
-  color: #fff;
+  gap: 0.8rem;
+  padding: 1.1rem 1.3rem 0;
 }
-/* La fiche détail réutilise .actcard__cat sur un bandeau coloré : on préserve son
-   rendu d'origine (texte blanc, pas de capitalisation) sans toucher au composant. */
-.actdetail__top .actcard__cat {
-  color: #fff;
-  text-transform: none;
-  letter-spacing: normal;
-  font-size: 0.95rem;
+.actdetail__title {
+  margin: 0;
 }
 .actdetail__meta {
   display: grid;
@@ -172,10 +162,10 @@
   text-transform: capitalize;
 }
 .actdetail__body {
-  padding: 1.3rem;
+  padding: 0.7rem 1.3rem 1.3rem;
 }
 .actdetail__resume {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--ink);
 }
 .actdetail__details {
@@ -206,9 +196,9 @@
   margin-top: 1.2rem;
   font-size: 0.88rem;
   color: var(--ink-soft);
-  background: var(--surface-2);
+  border: 1px solid var(--line);
   padding: 0.6rem 0.8rem;
-  border-radius: var(--r-sm);
+  border-radius: 8px;
 }
 
 @media (max-width: 760px) {
