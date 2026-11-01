@@ -4,7 +4,8 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import { CATEGORIES } from '../lib/categories.js';
 
 const STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
-const TOULOUSE = { center: [1.4442, 43.6045], zoom: 11 };
+// Zoom initial centré sur un secteur utile de Toulouse (centre-ville), sans géolocalisation.
+const TOULOUSE = { center: [1.4442, 43.6045], zoom: 12.5 };
 const LOAD_TIMEOUT_MS = 9000;
 
 function toFeatureCollection(places) {
@@ -65,15 +66,9 @@ export default function MapView({
     }
     mapRef.current = map;
 
-    // Attribution obligatoire, visible en permanence.
-    map.addControl(
-      new maplibregl.AttributionControl({
-        compact: false,
-        customAttribution:
-          'OpenFreeMap © OpenMapTiles — Données OpenStreetMap',
-      }),
-      'bottom-right',
-    );
+    // Attribution obligatoire, fournie par le style (OpenFreeMap © OpenMapTiles,
+    // données OpenStreetMap). Pas de customAttribution : évite le doublon de crédit.
+    map.addControl(new maplibregl.AttributionControl({ compact: false }), 'bottom-right');
     if (showNav) {
       map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
     }
@@ -114,10 +109,11 @@ export default function MapView({
         filter: ['has', 'point_count'],
         paint: {
           'circle-color': '#238485',
-          'circle-opacity': 0.85,
+          'circle-opacity': 0.9,
           'circle-stroke-color': '#fff',
           'circle-stroke-width': 2,
-          'circle-radius': ['step', ['get', 'point_count'], 16, 25, 22, 100, 30, 500, 38],
+          // Diamètre réduit (max 50 px) tout en gardant les nombres lisibles.
+          'circle-radius': ['step', ['get', 'point_count'], 14, 25, 18, 100, 21, 500, 25],
         },
       });
       map.addLayer({
@@ -128,7 +124,7 @@ export default function MapView({
         layout: {
           'text-field': ['get', 'point_count_abbreviated'],
           'text-font': ['Noto Sans Regular'],
-          'text-size': 13,
+          'text-size': 12,
         },
         paint: { 'text-color': '#fff' },
       });

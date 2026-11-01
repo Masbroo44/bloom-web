@@ -38,9 +38,9 @@ export default function Dashboard() {
           Pour chacune : une question concrète et une action possible.
         </p>
         <div className="dash__totaux">
-          <Stat value={fmt(stats.totaux.bouger)} label="lieux pour bouger" to="/explorer?cat=bouger" />
-          <Stat value={fmt(stats.totaux.souffler)} label="espaces pour souffler" to="/explorer?cat=souffler" />
-          <Stat value={fmt(stats.totaux.manger)} label="marchés pour mieux manger" to="/explorer?cat=manger" />
+          <Stat value={fmt(stats.totaux.bouger)} label="équipements sportifs" to="/explorer?cat=bouger" />
+          <Stat value={fmt(stats.totaux.souffler)} label="espaces verts recensés" to="/explorer?cat=souffler" />
+          <Stat value={fmt(stats.totaux.manger)} label="marchés de quartier" to="/explorer?cat=manger" />
         </div>
       </header>
 
@@ -48,7 +48,7 @@ export default function Dashboard() {
         {/* 1. Équipements par famille */}
         <ChartFigure
           question="Quels types d’équipements sportifs trouve-t-on dans la ville ?"
-          caption={`${fmt(stats.totaux.bouger)} lieux pour bouger. Top ${stats.equipements_par_famille.labels.length} des familles d’équipements.`}
+          caption={`${fmt(stats.sport_perimetre.equipements)} équipements répartis sur ${fmt(stats.sport_perimetre.installations_distinctes)} installations distinctes (un site peut regrouper plusieurs équipements). Top ${stats.equipements_par_famille.labels.length} des familles.`}
           action={<>Choisissez une discipline, puis <Link to="/explorer?cat=bouger">filtrez la carte</Link>.</>}
           type="bar"
           height={360}
@@ -68,12 +68,12 @@ export default function Dashboard() {
 
         {/* 2. Accès libre vs réservé */}
         <ChartFigure
-          question="Combien d’équipements sont accessibles sans réservation ?"
-          caption={`${fmt(stats.acces_libre.libre)} en accès libre sur ${fmt(stats.acces_libre.total)} renseignés (${pct(stats.acces_libre.libre, stats.acces_libre.total)} %). « Accès libre » ne veut pas dire gratuit : le tarif n’est pas fourni.`}
+          question="Combien d’équipements sont en « accès libre » ?"
+          caption={`${fmt(stats.acces_libre.libre)} en accès libre sur ${fmt(stats.acces_libre.total)} équipements renseignés (${pct(stats.acces_libre.libre, stats.acces_libre.total)} %). « Accès libre » est un champ de la source : cela ne veut dire ni gratuit, ni sans réservation.`}
           action={<>Sur la carte, catégorie Bouger, activez le filtre <Link to="/explorer?cat=bouger">« Accès libre »</Link>.</>}
           type="doughnut"
           data={{
-            labels: ['Accès libre', 'Accès réglementé / réservation'],
+            labels: ['Accès libre', 'Accès non libre'],
             datasets: [
               {
                 data: [stats.acces_libre.libre, stats.acces_libre.reserve],
@@ -128,9 +128,9 @@ export default function Dashboard() {
 
         {/* 5. Accessibilité PSH */}
         <ChartFigure
-          question="Les équipements sportifs sont-ils accessibles aux personnes à mobilité réduite ?"
-          caption={`Seulement ${fmt(stats.accessibilite_psh.oui)} équipements sur ${fmt(stats.accessibilite_psh.total)} sont signalés accessibles (${pct(stats.accessibilite_psh.oui, stats.accessibilite_psh.total)} %).`}
-          action="Un repère pour la ville : un enjeu d’inclusion encore large."
+          question="Combien d’équipements sportifs sont signalés accessibles (mobilité réduite) ?"
+          caption={`Parmi les ${fmt(stats.accessibilite_psh.total)} équipements renseignés, ${fmt(stats.accessibilite_psh.oui)} sont signalés accessibles (${pct(stats.accessibilite_psh.oui, stats.accessibilite_psh.total)} %). Pour les autres, la source n’indique pas l’accessibilité — ce n’est pas la même chose qu’une inaccessibilité avérée.`}
+          action="Un repère pour la ville : l’information d’accessibilité reste très partielle."
           type="doughnut"
           data={{
             labels: ['Accessible PMR', 'Non signalé accessible'],
@@ -153,7 +153,7 @@ export default function Dashboard() {
             Contrôle des doublons : le jeu « fitness » (2022) recoupant les installations
             sportives (2026), {stats.dedup.fitness_doublons_exclus} doublons ont été exclus et{' '}
             {stats.dedup.fitness_uniques_conserves} sites uniques conservés. L’entrée « Bouger »
-            compte donc {fmt(stats.totaux.bouger)} lieux distincts (et non 1 414).
+            compte donc {fmt(stats.totaux.bouger)} équipements (et non 1 414).
           </p>
         ) : null}
         <ul>

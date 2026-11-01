@@ -1,0 +1,53 @@
+.infos {
+  padding: 2rem 0 3rem;
+  max-width: 760px;
+}
+.infos__title {
+  margin-bottom: 1.2rem;
+}
+.infos__sec {
+  margin-bottom: 1.8rem;
+  scroll-margin-top: 90px; /* pour les ancres sous l'en-tête collant */
+}
+.infos__sec h2 {
+  margin-bottom: 0.5rem;
+}
+.infos p {
+  color: var(--ink);
+  line-height: 1.55;
+}
+.infos__list,
+.infos__sources {
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.6rem 0 1rem;
+}
+.infos__list li,
+.infos__sources li {
+  color: var(--ink);
+  line-height: 1.5;
+}
+.infos__muted {
+  color: var(--ink-soft);
+}
+.infos code {
+  background: var(--surface-2);
+  padding: 0.05rem 0.35rem;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+.infos__todo {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+.infos__back {
+  margin-top: 1.5rem;
+}
+.infos__back a {
+  color: var(--bleu);
+  text-decoration: none;
+}

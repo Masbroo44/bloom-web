@@ -5,6 +5,7 @@ import SearchBar from '../components/SearchBar.jsx';
 import FilterBar from '../components/FilterBar.jsx';
 import ResultsPanel from '../components/ResultsPanel.jsx';
 import PlaceCard from '../components/PlaceCard.jsx';
+import InfoCredits from '../components/InfoCredits.jsx';
 import { useData } from '../data/DataContext.jsx';
 import { filterPlaces, rankPlaces } from '../lib/places.js';
 import './explorer.css';
@@ -29,6 +30,7 @@ export default function Explorer() {
   const [mapError, setMapError] = useState(null);
   const [geoMsg, setGeoMsg] = useState('');
   const [sheetOpen, setSheetOpen] = useState(true); // panneau (mobile)
+  const [infoOpen, setInfoOpen] = useState(false); // fenêtre informations et crédits
 
   // Garde l'URL ?cat= en phase avec le filtre catégorie (liens entrants depuis l'accueil).
   useEffect(() => {
@@ -114,6 +116,7 @@ export default function Explorer() {
           onChange={(q) => setFilters((f) => ({ ...f, q }))}
           onLocate={locate}
           locating={geoMsg === 'Localisation en cours…'}
+          onInfo={() => setInfoOpen(true)}
         />
         <FilterBar filters={filters} setFilters={setFilters} />
         {mapError ? (
@@ -151,6 +154,8 @@ export default function Explorer() {
           )}
         </div>
       </div>
+
+      {infoOpen ? <InfoCredits onClose={() => setInfoOpen(false)} /> : null}
     </div>
   );
 }

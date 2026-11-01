@@ -106,7 +106,8 @@ export default function ActivityDetail() {
 
           <p className="actdetail__note">
             Lieu et point de rendez-vous indicatifs. Le site ne calcule pas d’itinéraire.
-            Activité fictive (données d’exemple), sans partenaire réel.
+            Activité fictive (données d’exemple), sans partenaire réel. Votre inscription reste
+            sur cet appareil et n’est transmise à personne.
           </p>
         </div>
       </div>

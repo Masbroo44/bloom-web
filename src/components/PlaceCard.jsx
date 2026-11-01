@@ -50,12 +50,17 @@ export default function PlaceCard({ place, onClose }) {
           ) : null}
           <Row label="Gestionnaire">{place.gestionnaire}</Row>
 
-          {/* Bouger : accès libre ≠ gratuit (champ source sur l'ouverture, pas le tarif) */}
+          {/* « Accès libre » est un champ de la source : on ne déduit ni gratuité ni
+              absence de réservation. */}
           {place.acces_libre === true ? (
-            <Row label="Accès">Accès libre (sans réservation) — le tarif n’est pas fourni</Row>
+            <Row label="Accès">Accès libre (indiqué par la source ; tarif et réservation non précisés)</Row>
           ) : null}
-          {place.acces_libre === false ? <Row label="Accès">Accès réglementé / sur réservation</Row> : null}
-          {place.accessible_psh === true ? <Row label="Accessibilité">Accessible aux personnes à mobilité réduite</Row> : null}
+          {place.acces_libre === false ? (
+            <Row label="Accès">Accès non libre (indiqué par la source)</Row>
+          ) : null}
+          {place.accessible_psh === true ? (
+            <Row label="Accessibilité">Accessible aux personnes à mobilité réduite (indiqué par la source)</Row>
+          ) : null}
           {place.nb_equipements ? <Row label="Équipements">{place.nb_equipements}</Row> : null}
           {place.detail ? <Row label="Détail">{place.detail}</Row> : null}
           {typeof place.horaires === 'string' ? (
@@ -85,7 +90,8 @@ export default function PlaceCard({ place, onClose }) {
 
         {place.cat === 'souffler' ? (
           <p className="placecard__note">
-            La donnée ne décrit pas le calme, la fréquentation ni les horaires de cet espace.
+            Espace vert recensé par la ville. La donnée ne précise ni s’il est librement
+            visitable, ni son calme, ni ses horaires.
           </p>
         ) : null}
 

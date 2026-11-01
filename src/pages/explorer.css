@@ -398,3 +398,67 @@
 .explorer-error {
   padding: 3rem 0;
 }
+
+/* Fenêtre « Informations et crédits » (compacte, par-dessus la carte) */
+.infocredits {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+.infocredits__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 42, 36, 0.3);
+  border: none;
+  cursor: pointer;
+}
+.infocredits__card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.2rem 1.3rem 1.4rem;
+  width: min(420px, 100%);
+}
+.infocredits__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 0.4rem;
+}
+.infocredits__head h2 {
+  margin: 0;
+}
+.infocredits__close {
+  border: none;
+  background: var(--surface-2);
+  color: var(--ink);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.infocredits p {
+  font-size: 0.95rem;
+  color: var(--ink);
+  margin: 0.4rem 0;
+}
+.infocredits__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.3rem;
+  margin-top: 0.7rem;
+}
+.infocredits__links a {
+  color: var(--bleu);
+  text-decoration: none;
+}
+.infocredits__links a:hover {
+  text-decoration: underline;
+}

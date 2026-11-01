@@ -6,16 +6,18 @@ import './home.css';
 const MapView = lazy(() => import('../components/MapView.jsx'));
 
 const TEASERS = [
-  { key: 'bouger', titre: 'Bouger', desc: 'Équipements et activités à découvrir.' },
-  { key: 'souffler', titre: 'Souffler', desc: 'Une pause au vert ou une boucle de marche.' },
-  { key: 'manger', titre: 'Mieux manger', desc: 'Marchés de plein-vent, jours et horaires réels.' },
+  { key: 'bouger', titre: 'Bouger', desc: 'Équipements sportifs et espaces de pratique.' },
+  { key: 'souffler', titre: 'Souffler', desc: 'Espaces verts pour une pause ou une marche.' },
+  { key: 'manger', titre: 'Mieux manger', desc: 'Marchés de quartier, jours et horaires.' },
 ];
 
 export default function Home() {
   return (
     <div className="home container">
       <h1 className="home__title">Chaque journée mérite un petit détour.</h1>
-      <p className="home__kicker">Site Bloom · exploration sans compte · données d’exemple</p>
+      <p className="home__kicker">
+        Trouvez où bouger, souffler et mieux manger près de chez vous — librement, sans compte.
+      </p>
 
       <section className="home__band">
         {/* Accroche */}
@@ -28,31 +30,27 @@ export default function Home() {
             <span className="pitch__accent">Explorer autrement.</span>
           </h2>
           <p className="pitch__text">
-            Bloom accompagne les petites pauses et les détours du quotidien. Pour Nathan comme
-            pour Camélia, sans compétition.
+            Bloom réunit sur une carte les lieux pour prendre soin de soi au quotidien, près de
+            chez vous. À votre rythme, sans compétition.
           </p>
           <Link to="/explorer" className="btn btn-primary pitch__cta">
-            Explorer sans compte
+            Explorer la carte
           </Link>
           <Link to="/activites" className="pitch__link">
             Découvrir les activités
             <span aria-hidden="true">›</span>
           </Link>
-          <p className="pitch__fine">
-            Application Android + site web.
-            <br />
-            Réservé aux adultes de 18 ans et plus.
-          </p>
+          <p className="pitch__fine">Réservé aux adultes de 18 ans et plus.</p>
         </div>
 
-        {/* Carte réelle (aperçu, sans repères) */}
+        {/* Carte (aperçu, sans repères) */}
         <div className="home__mapwrap">
           <div className="home__map">
             <Suspense fallback={<div className="home__map-skel" aria-hidden="true" />}>
               <MapView places={[]} interactive={false} showNav={false} initialZoom={12.5} />
             </Suspense>
           </div>
-          <p className="home__mapcap">Fond réel · contenus de démonstration</p>
+          <p className="home__mapcap">Les lieux de la ville, sur une carte</p>
         </div>
       </section>
 

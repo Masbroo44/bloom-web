@@ -96,5 +96,9 @@
     "oui": 93,
     "non": 1303,
     "total": 1396
+  },
+  "sport_perimetre": {
+    "equipements": 1399,
+    "installations_distinctes": 526
   }
 }

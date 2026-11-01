@@ -36,7 +36,7 @@ export const ACTIVITIES = [
     resume: 'Micro-pause d’étirements et de mobilité entre deux créneaux de télétravail.',
     details:
       'Quelques mouvements simples de mobilité pour le dos et la nuque, à faire en tenue de ville. ' +
-      'Idéal pour Camélia en télétravail ou Nathan entre deux révisions.',
+      'Idéal pour couper une longue période assise, au travail comme à la maison.',
   },
   {
     id: 'demo-decouverte-marche',

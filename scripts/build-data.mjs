@@ -248,6 +248,7 @@ async function main() {
 
   const byKey = {};
   const sourcesMeta = [];
+  let sitesSportifs = 0;
 
   for (const ds of DATASETS) {
     process.stdout.write(`→ ${ds.key} … `);
@@ -265,6 +266,14 @@ async function main() {
       if (n) items.push(n);
     });
     byKey[ds.key] = items;
+
+    // Les enregistrements sportifs sont des ÉQUIPEMENTS, pas des lieux distincts :
+    // on compte aussi les installations distinctes (par nom) pour préciser le périmètre.
+    if (ds.key === 'installations-sportives') {
+      sitesSportifs = new Set(
+        geo.features.map((f) => f.properties?.nom_installation).filter(Boolean),
+      ).size;
+    }
 
     sourcesMeta.push({
       key: ds.key,
@@ -332,6 +341,11 @@ async function main() {
   };
 
   const stats = buildStats(byKey, dedup);
+  // Périmètre sportif : nombre d'équipements vs installations distinctes.
+  stats.sport_perimetre = {
+    equipements: byKey['installations-sportives'].length + byKey['fitness'].length,
+    installations_distinctes: sitesSportifs,
+  };
 
   await writeFile(join(PROCESSED, 'lieux.geojson'), JSON.stringify(lieux));
   await writeFile(join(PROCESSED, 'stats.json'), JSON.stringify(stats, null, 2));

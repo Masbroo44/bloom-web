@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
+import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
 import Login from './pages/Login.jsx';
 import NotFound from './pages/NotFound.jsx';
@@ -12,12 +13,18 @@ const Explorer = lazy(() => import('./pages/Explorer.jsx'));
 const Dashboard = lazy(() => import('./pages/Dashboard.jsx'));
 const Activities = lazy(() => import('./pages/Activities.jsx'));
 const ActivityDetail = lazy(() => import('./pages/ActivityDetail.jsx'));
+const Informations = lazy(() => import('./pages/Informations.jsx'));
 
 function Loading() {
   return <div className="route-loading">Chargement…</div>;
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  // L'Explorer occupe tout l'écran (carte) : pas de pied de page, il a sa propre
+  // entrée « Informations et crédits ».
+  const showFooter = pathname !== '/explorer';
+
   return (
     <div className="app-shell">
       <a className="skip-link" href="#contenu">
@@ -32,11 +39,13 @@ export default function App() {
             <Route path="/tableau-de-bord" element={<Dashboard />} />
             <Route path="/activites" element={<Activities />} />
             <Route path="/activites/:id" element={<ActivityDetail />} />
+            <Route path="/informations" element={<Informations />} />
             <Route path="/connexion" element={<Login />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </main>
+      {showFooter && <Footer />}
     </div>
   );
 }

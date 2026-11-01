@@ -85,19 +85,13 @@
   padding: 3rem 0;
 }
 
-@media (max-width: 760px) {
-  /* Sur mobile : même barre du haut, les onglets gardent leur taille et défilent
-     horizontalement si besoin (pas de barre d'onglets basse). */
-  .topbar {
-    padding: 10px 12px 6px;
-  }
-  .topbar__inner {
-    padding: 10px 12px;
-    gap: 0.6rem;
-  }
+/* Dès que la barre complète (logo + 4 onglets + compte) ne tient plus, les onglets
+   gardent leur taille et défilent horizontalement, au lieu de déborder la page. */
+@media (max-width: 900px) {
   .topbar__nav {
     margin-inline: 0;
     flex: 1 1 auto;
+    min-width: 0;
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
@@ -105,5 +99,15 @@
   }
   .topbar__nav::-webkit-scrollbar {
     display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    padding: 10px 12px 6px;
+  }
+  .topbar__inner {
+    padding: 10px 12px;
+    gap: 0.6rem;
   }
 }

@@ -33,7 +33,10 @@ export default function Activities() {
       </header>
 
       {/* Une seule mention, au-dessus de la liste */}
-      <p className="acts__demo">Activités fictives — données d’exemple. Aucun partenaire ni événement réel.</p>
+      <p className="acts__demo">
+        Activités fictives — données d’exemple. Aucun partenaire ni événement réel. Les
+        inscriptions sont enregistrées sur cet appareil et ne sont transmises à personne.
+      </p>
 
       {status === 'loading' ? (
         <p className="acts__state">Chargement des activités…</p>
