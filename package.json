@@ -9,7 +9,8 @@
     "build:data": "node scripts/build-data.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test:responsive": "node scripts/responsive-check.mjs"
+    "test:responsive": "node scripts/responsive-check.mjs",
+    "test:a11y": "node scripts/keyboard-errors-check.mjs"
   },
   "dependencies": {
     "chart.js": "^4.6.1",

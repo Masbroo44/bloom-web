@@ -92,6 +92,13 @@ Récupérés le **2026-11-08**.
   mise à jour sont affichées dans l'app.
 - **Doublons contrôlés** : le jeu « fitness » (2022) étant redondant à ≈83 % avec les installations
   (2026), ses doublons sont exclus (voir ci-dessus). On ne somme pas aveuglément les deux jeux.
+- **Équipements ≠ sites distincts (nombre de sites non certain)** : les 1399 enregistrements sportifs
+  sont des **équipements** ; un même site peut en regrouper plusieurs. La source **ne fournit aucun
+  identifiant d'installation**. Regrouper par `nom_installation` donne **≈526 noms distincts**, mais
+  ce n'est qu'une **approximation** : d'autres regroupements donnent des nombres différents
+  (455 adresses distinctes, 1196 points géographiques distincts). On ne présente donc pas un nombre
+  de sites comme certain. Méthode et valeur figurent dans `stats.json → sport_perimetre`
+  (`certain: false`).
 - Les comptages réels **diffèrent** des chiffres ronds cités dans le rapport de conception
   (ex. 4301 enregistrements d'espaces verts contre « 173 » dans le rapport) : le site s'appuie sur
   les données, pas sur le rapport.

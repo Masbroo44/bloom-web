@@ -99,6 +99,8 @@
   },
   "sport_perimetre": {
     "equipements": 1399,
-    "installations_distinctes": 526
+    "noms_installations_distincts": 526,
+    "installations_methode": "regroupement par nom_installation (pas d’identifiant stable dans la source)",
+    "certain": false
   }
 }

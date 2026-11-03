@@ -267,8 +267,10 @@ async function main() {
     });
     byKey[ds.key] = items;
 
-    // Les enregistrements sportifs sont des ÉQUIPEMENTS, pas des lieux distincts :
-    // on compte aussi les installations distinctes (par nom) pour préciser le périmètre.
+    // Les enregistrements sportifs sont des ÉQUIPEMENTS, pas des lieux distincts.
+    // La source ne fournit PAS d'identifiant stable d'installation : on regroupe donc
+    // par `nom_installation` (un nom, pas un identifiant). Le résultat est une
+    // APPROXIMATION du nombre de sites, à ne pas présenter comme certain.
     if (ds.key === 'installations-sportives') {
       sitesSportifs = new Set(
         geo.features.map((f) => f.properties?.nom_installation).filter(Boolean),
@@ -341,10 +343,14 @@ async function main() {
   };
 
   const stats = buildStats(byKey, dedup);
-  // Périmètre sportif : nombre d'équipements vs installations distinctes.
+  // Périmètre sportif : équipements (certain) vs regroupement par nom (approché).
   stats.sport_perimetre = {
     equipements: byKey['installations-sportives'].length + byKey['fitness'].length,
-    installations_distinctes: sitesSportifs,
+    noms_installations_distincts: sitesSportifs,
+    // La source n'a pas d'identifiant d'installation : ce nombre est une approximation
+    // (regroupement par nom), à ne pas présenter comme un décompte certain de sites.
+    installations_methode: 'regroupement par nom_installation (pas d’identifiant stable dans la source)',
+    certain: false,
   };
 
   await writeFile(join(PROCESSED, 'lieux.geojson'), JSON.stringify(lieux));

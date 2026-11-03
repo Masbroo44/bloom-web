@@ -48,7 +48,7 @@ export default function Dashboard() {
         {/* 1. Équipements par famille */}
         <ChartFigure
           question="Quels types d’équipements sportifs trouve-t-on dans la ville ?"
-          caption={`${fmt(stats.sport_perimetre.equipements)} équipements répartis sur ${fmt(stats.sport_perimetre.installations_distinctes)} installations distinctes (un site peut regrouper plusieurs équipements). Top ${stats.equipements_par_famille.labels.length} des familles.`}
+          caption={`${fmt(stats.sport_perimetre.equipements)} équipements. Un même site peut en regrouper plusieurs : la source ne fournit pas d’identifiant d’installation, donc le nombre de sites n’est pas certain (environ ${fmt(stats.sport_perimetre.noms_installations_distincts)} noms d’installations distincts). Top ${stats.equipements_par_famille.labels.length} des familles.`}
           action={<>Choisissez une discipline, puis <Link to="/explorer?cat=bouger">filtrez la carte</Link>.</>}
           type="bar"
           height={360}
