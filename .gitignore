@@ -32,3 +32,4 @@ server/*.sqlite
 *.njsproj
 *.sln
 *.sw?
+captures/
