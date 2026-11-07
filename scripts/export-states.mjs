@@ -9,9 +9,10 @@ import { mkdir } from 'node:fs/promises';
 
 const BASE = process.argv[2] || 'http://localhost:5174';
 const OUT = process.argv[3] || '/tmp/bloom-figma';
+// dsf plafonné sur mobile (voir export-screens.mjs : limite de surface SwiftShader).
 const DEVICES = [
-  { nom: 'ordinateur', width: 1440, height: 900 },
-  { nom: 'mobile', width: 390, height: 844 },
+  { nom: 'ordinateur', width: 1440, height: 900, dsf: 2 },
+  { nom: 'mobile', width: 390, height: 844, dsf: 1.8 },
 ];
 
 async function shot(ctx, file, fn, full = false) {
@@ -29,7 +30,7 @@ async function main() {
   });
 
   for (const d of DEVICES) {
-    const vp = { viewport: { width: d.width, height: d.height }, deviceScaleFactor: 2 };
+    const vp = { viewport: { width: d.width, height: d.height }, deviceScaleFactor: d.dsf };
 
     // 1. Fiche d'un lieu (clic sur un résultat → fiche au-dessus de la carte)
     {

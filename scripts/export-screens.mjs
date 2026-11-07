@@ -16,9 +16,11 @@ const PAGES = [
   { path: '/connexion', nom: 'connexion', full: true },
   { path: '/informations', nom: 'informations', full: true },
 ];
+// deviceScaleFactor plafonné sur mobile : le rendu WebGL logiciel (SwiftShader)
+// a une surface max ~8192 px ; une page haute (tableau de bord) × 2 la dépasserait.
 const DEVICES = [
-  { nom: 'ordinateur', width: 1440, height: 900 },
-  { nom: 'mobile', width: 390, height: 844 },
+  { nom: 'ordinateur', width: 1440, height: 900, dsf: 2 },
+  { nom: 'mobile', width: 390, height: 844, dsf: 1.8 },
 ];
 
 async function main() {
@@ -31,7 +33,7 @@ async function main() {
   for (const d of DEVICES) {
     const ctx = await browser.newContext({
       viewport: { width: d.width, height: d.height },
-      deviceScaleFactor: 2,
+      deviceScaleFactor: d.dsf,
     });
     const page = await ctx.newPage();
     for (const p of PAGES) {
