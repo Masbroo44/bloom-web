@@ -16,6 +16,7 @@ export const ACTIVITIES = [
     date: '2026-11-15',
     heure: '10:00',
     duree: '45 min',
+    effort: 'doux',
     capacite: 12,
     deja: 5, // places déjà réservées (démo)
     resume: 'Une boucle tranquille pour couper mentalement, sans performance ni chrono.',
@@ -31,6 +32,7 @@ export const ACTIVITIES = [
     date: '2026-11-16',
     heure: '12:30',
     duree: '15 min',
+    effort: 'modéré',
     capacite: 8,
     deja: 3,
     resume: 'Micro-pause d’étirements et de mobilité entre deux créneaux de télétravail.',
@@ -61,6 +63,7 @@ export const ACTIVITIES = [
     date: '2026-11-18',
     heure: '18:15',
     duree: '30 min',
+    effort: 'doux',
     capacite: 15,
     deja: 7,
     resume: 'Premier footing sans pression, alternance marche et course.',

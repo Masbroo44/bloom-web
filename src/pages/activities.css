@@ -1,207 +1,282 @@
+/* Activités — Figma V2 · W13 (desktop) / W21 (mobile). Activités fictives, clairement
+   libellées ; inscription/désinscription réelle mais stockée localement. */
+
 .acts {
-  padding: 2rem 0 3.5rem;
+  width: min(1120px, 100% - 32px);
+  margin-inline: auto;
+  padding-block: 44px 56px;
 }
-.acts__head {
-  margin-bottom: 0.4rem;
+
+/* ---- Intro illustrée ---- */
+.acts__intro {
+  display: flex;
+  align-items: center;
+  gap: 56px;
 }
-/* Titre principal (Yeseva via le h1, taille centralisée) */
+.acts__intro-text {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bloom-space-6);
+}
 .acts__title {
-  margin: 0 0 0.3rem;
+  margin: 0;
+  font-family: var(--bloom-font-title);
+  font-weight: 400;
+  font-size: var(--bloom-fs-title-xl); /* 28px */
+  line-height: 1.25;
+  color: var(--bloom-vert-bloom);
 }
 .acts__lead {
-  color: var(--ink-soft);
-  max-width: 62ch;
-  font-size: 1rem;
   margin: 0;
+  font-size: var(--bloom-fs-body);
+  line-height: 1.5;
+  color: var(--bloom-texte-secondaire);
 }
-/* Une seule mention, discrète, bordure fine */
-.acts__demo {
-  font-size: 0.9rem;
-  color: var(--ink-soft);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 0.55rem 0.8rem;
-  margin: 1.1rem 0 1.5rem;
+.acts__intro-media {
+  flex-shrink: 0;
+  width: 440px;
+  max-width: 100%;
 }
+.acts__intro-media .illus {
+  border-radius: var(--bloom-radius-card);
+}
+
+/* ---- Notice ---- */
+.acts__notice {
+  margin: 20px 0 24px;
+  padding: 14px;
+  background: var(--bloom-fond-papier);
+  border: 1px solid var(--bloom-bordure);
+  border-radius: var(--bloom-radius-md);
+  font-size: var(--bloom-fs-body);
+  line-height: 1.5;
+  color: var(--bloom-texte-secondaire);
+}
+
 .acts__state {
   padding: 2rem 0;
-  color: var(--ink-soft);
-  font-size: 1.05rem;
+  color: var(--bloom-texte-secondaire);
 }
 .acts__state--error {
-  color: #9a2a2a;
+  color: var(--bloom-erreur);
 }
 .acts__back {
   margin-bottom: 1rem;
 }
 .acts__back a {
-  color: var(--bleu);
+  color: var(--bloom-sarcelle-fonce);
   text-decoration: none;
 }
 
-/* ---- Liste plate : bordures fines, pas d'ombre, pas de bandeau ---- */
+/* ---- Cartes d'activités ---- */
 .acts__list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
+  gap: 16px;
 }
 .actcard {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 1.1rem 1.2rem;
+  gap: var(--bloom-space-4);
+  background: var(--bloom-blanc);
+  border: 1px solid var(--bloom-bordure);
+  border-radius: var(--bloom-radius-xl);
+  padding: 20px;
 }
 .actcard__cat {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-.actcard__dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  flex-shrink: 0;
+  gap: var(--bloom-space-4);
+  font-size: var(--bloom-fs-body);
+  letter-spacing: 0.03em;
 }
 .actcard__title {
   margin: 0;
+  font-family: var(--bloom-font-title);
+  font-weight: 400;
+  font-size: var(--bloom-fs-title-md); /* 22px */
+  line-height: 1.25;
 }
 .actcard__title a {
-  color: var(--ink);
+  color: var(--bloom-texte-fort);
   text-decoration: none;
 }
 .actcard__title a:hover {
   text-decoration: underline;
 }
+.actcard__format {
+  margin: 0;
+  font-size: var(--bloom-fs-body);
+  color: var(--bloom-vert-bloom);
+}
 .actcard__info {
   margin: 0;
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-  line-height: 1.45;
+  color: var(--bloom-texte-secondaire);
+  font-size: var(--bloom-fs-body);
+  line-height: 1.5;
 }
 .actcard__info::first-letter {
   text-transform: uppercase;
 }
 .actcard__places {
   margin: 0;
-  font-size: 0.95rem;
-  color: var(--ink);
+  font-size: var(--bloom-fs-body);
+  color: var(--bloom-texte-fort);
 }
 .actcard__foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.8rem;
-  margin-top: 0.3rem;
+  gap: 12px;
+  margin-top: var(--bloom-space-2);
 }
 .actcard__detail {
-  color: var(--bleu);
+  color: var(--bloom-sarcelle-fonce);
   text-decoration: none;
-  font-size: 0.95rem;
   white-space: nowrap;
 }
+.actcard__detail:hover {
+  text-decoration: underline;
+}
 
+/* ---- Bouton d'inscription (pastille V2) ---- */
+.actbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--bloom-radius-card-lg); /* 22px */
+  border: 1px solid var(--bloom-vert-bloom);
+  background: var(--bloom-vert-bloom);
+  color: var(--bloom-blanc);
+  font-family: var(--bloom-font-body);
+  font-size: var(--bloom-fs-body);
+  cursor: pointer;
+}
+.actbtn--outline {
+  background: var(--bloom-blanc);
+  color: var(--bloom-vert-bloom);
+}
+.actbtn:hover:not([disabled]) {
+  filter: brightness(0.96);
+}
+.actbtn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 .insc {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 12px;
   flex-wrap: wrap;
 }
 .insc__spots {
-  font-size: 0.9rem;
-  color: var(--ink-soft);
+  font-size: var(--bloom-fs-body);
+  color: var(--bloom-texte-secondaire);
 }
 .insc__ok {
-  color: var(--vert-fonce);
-  font-weight: 400;
+  color: var(--bloom-vert-bloom);
 }
 
-/* ---- Fiche détail : même style plat que la liste ---- */
+/* ---- Fiche détail d'une activité (W03/W05/W23) ---- */
 .actdetail {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  background: var(--bloom-blanc);
+  border: 1px solid var(--bloom-bordure);
+  border-radius: var(--bloom-radius-card);
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 .actdetail__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.8rem;
-  padding: 1.1rem 1.3rem 0;
+  gap: 12px;
+  padding: 20px 20px 0;
 }
 .actdetail__title {
   margin: 0;
+  font-family: var(--bloom-font-title);
+  font-weight: 400;
+  font-size: var(--bloom-fs-title-xl);
+  color: var(--bloom-texte-fort);
 }
 .actdetail__meta {
   display: grid;
-  gap: 0.45rem;
-  margin: 0.4rem 0 0;
+  gap: 8px;
+  margin: 12px 0 0;
 }
 .actdetail__meta div {
   display: grid;
   grid-template-columns: 7rem 1fr;
-  gap: 0.5rem;
+  gap: 12px;
 }
 .actdetail__meta dt {
-  color: var(--ink-soft);
-  font-size: 0.9rem;
+  color: var(--bloom-texte-secondaire);
+  font-size: var(--bloom-fs-body);
 }
 .actdetail__meta dd {
   margin: 0;
-  text-transform: capitalize;
+  color: var(--bloom-texte-fort);
 }
 .actdetail__body {
-  padding: 0.7rem 1.3rem 1.3rem;
+  padding: 12px 20px 20px;
 }
 .actdetail__resume {
-  font-size: 1.05rem;
-  color: var(--ink);
+  font-size: var(--bloom-fs-body-lg);
+  color: var(--bloom-texte-fort);
 }
 .actdetail__details {
-  color: var(--ink-soft);
-  margin-top: 0.8rem;
+  color: var(--bloom-texte-secondaire);
+  margin-top: 12px;
+  line-height: 1.5;
 }
 .actdetail__capacity {
-  margin: 1.2rem 0;
+  margin: 20px 0;
 }
 .cap__bar {
   height: 10px;
-  background: var(--surface-2);
-  border-radius: var(--r-pill);
+  background: var(--bloom-bordure-3);
+  border-radius: 5px;
   overflow: hidden;
 }
 .cap__bar span {
   display: block;
   height: 100%;
-  border-radius: var(--r-pill);
-  transition: width 0.3s ease;
+  border-radius: 5px;
 }
 .cap__text {
-  margin: 0.4rem 0 0;
-  font-size: 0.92rem;
-  color: var(--ink-soft);
+  margin: 8px 0 0;
+  font-size: var(--bloom-fs-body);
+  color: var(--bloom-texte-secondaire);
 }
 .actdetail__note {
-  margin-top: 1.2rem;
-  font-size: 0.88rem;
-  color: var(--ink-soft);
-  border: 1px solid var(--line);
-  padding: 0.6rem 0.8rem;
-  border-radius: 8px;
+  margin-top: 20px;
+  font-size: var(--bloom-fs-body);
+  color: var(--bloom-texte-secondaire);
+  background: var(--bloom-fond-vert-pale);
+  padding: 10px 12px;
+  border-radius: var(--bloom-radius-md);
 }
 
 @media (max-width: 760px) {
+  .acts {
+    padding-block: 36px 40px;
+  }
+  .acts__intro {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+  .acts__intro-media {
+    width: 100%;
+  }
   .acts__list {
     grid-template-columns: 1fr;
   }

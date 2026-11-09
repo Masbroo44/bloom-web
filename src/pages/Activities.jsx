@@ -3,8 +3,11 @@ import { isFull, spotsLeft } from '../lib/activities.js';
 import { useActivities } from '../services/useActivities.js';
 import { useInscriptions } from '../activities/InscriptionsContext.jsx';
 import { categoryOf } from '../lib/categories.js';
+import CategoryIcon from '../components/CategoryIcon.jsx';
 import InscriptionButton from '../components/InscriptionButton.jsx';
 import './activities.css';
+
+const BASE = import.meta.env.BASE_URL;
 
 function formatDate(iso) {
   try {
@@ -23,19 +26,29 @@ export default function Activities() {
   const { isRegistered } = useInscriptions();
 
   return (
-    <div className="container acts">
-      <header className="acts__head">
-        <h1 className="acts__title">Activités</h1>
-        <p className="acts__lead">
-          Des pauses et balades collectives, sans performance ni classement. Inscription et
-          désinscription directement sur la page.
-        </p>
-      </header>
+    <div className="acts">
+      <section className="acts__intro">
+        <div className="acts__intro-text">
+          <h1 className="acts__title">Activités</h1>
+          <p className="acts__lead">
+            Des pauses et balades collectives, sans performance ni classement. Inscription et
+            désinscription directement sur la page.
+          </p>
+        </div>
+        <div className="acts__intro-media">
+          <img
+            className="illus"
+            src={`${BASE}assets/v2/illustrations/activites-marche-collective.webp`}
+            alt="Un petit groupe marche ensemble sur une allée bordée d’arbres"
+          />
+        </div>
+      </section>
 
-      {/* Une seule mention, au-dessus de la liste */}
-      <p className="acts__demo">
-        Activités fictives — données d’exemple. Aucun partenaire ni événement réel. Les
-        inscriptions sont enregistrées sur cet appareil et ne sont transmises à personne.
+      {/* Mention honnête : ces activités sont des exemples, pas des événements réels. */}
+      <p className="acts__notice">
+        Activités fictives — exemples d’affichage, aucun partenaire ni événement réel. Les
+        inscriptions sont enregistrées sur cet appareil et transmises à personne. Les lieux cités
+        proviennent des données ouvertes de Toulouse Métropole.
       </p>
 
       {status === 'loading' ? (
@@ -55,14 +68,19 @@ export default function Activities() {
             const left = spotsLeft(a, registered);
             return (
               <li key={a.id} className="actcard">
-                <span className="actcard__cat">
-                  <span className="actcard__dot" style={{ background: meta.color }} />
-                  {meta.label}
+                <span className="actcard__cat" style={{ color: meta.labelColor }}>
+                  <CategoryIcon cat={a.cat} size={24} color={meta.color} />
+                  {meta.label.toUpperCase()}
                 </span>
 
                 <h2 className="actcard__title">
                   <Link to={`/activites/${a.id}`}>{a.titre}</Link>
                 </h2>
+
+                <p className="actcard__format">
+                  {a.duree}
+                  {a.effort ? ` · Effort ${a.effort}` : ''}
+                </p>
 
                 <p className="actcard__info">
                   {formatDate(a.date)} · {a.heure}
@@ -71,9 +89,7 @@ export default function Activities() {
                 </p>
 
                 <p className="actcard__places">
-                  {full
-                    ? 'Complet'
-                    : `${left} place${left > 1 ? 's' : ''} sur ${a.capacite}`}
+                  {full ? 'Complet' : `${left} place${left > 1 ? 's' : ''} sur ${a.capacite}`}
                 </p>
 
                 <div className="actcard__foot">

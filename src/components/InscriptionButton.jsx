@@ -31,10 +31,10 @@ export default function InscriptionButton({ activity, returnTo, showSpots = true
   }
 
   let label = "M'inscrire";
-  let cls = 'btn btn-primary';
+  let cls = 'actbtn actbtn--primary';
   if (registered) {
     label = 'Me désinscrire';
-    cls = 'btn btn-outline';
+    cls = 'actbtn actbtn--outline';
   } else if (full) {
     label = 'Complet';
   }
