@@ -33,3 +33,7 @@ server/*.sqlite
 *.sln
 *.sw?
 captures/
+
+# Extraction FINESS brute (~48 Mo) : à télécharger à la demande, jamais versionnée
+data/sources/finess/*stock*.csv
+data/sources/finess/etalab-*.csv
