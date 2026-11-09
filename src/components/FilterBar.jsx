@@ -1,16 +1,19 @@
+import { Link } from 'react-router-dom';
 import CategoryIcon from './CategoryIcon.jsx';
 import { CATEGORY_LIST } from '../lib/categories.js';
 import { DAYS } from '../lib/places.js';
 
-// Filtres compacts sur UNE ligne défilable horizontalement. On n'affiche que des
-// filtres réellement portés par les données : catégorie, accès libre et
-// accessibilité PSH (installations sportives), jour de tenue (marchés).
+const BASE = import.meta.env.BASE_URL;
+
+// Filtres de l'explorateur (Figma V2 · W01) : une ligne défilable de pastilles
+// catégorie. « Se soigner » est une catégorie à part (page dédiée + rappel
+// urgences), donc un lien vers /se-soigner et non un filtre de la carte. Les
+// sous-filtres (accès libre, accessibilité, jour) restent portés par les données.
 
 export default function FilterBar({ filters, setFilters }) {
   const { cat } = filters;
   const toggleCat = (key) =>
     setFilters((f) => ({
-      // changer de catégorie réinitialise les sous-filtres spécifiques
       cat: f.cat === key ? null : key,
       q: f.q,
       accesLibre: false,
@@ -21,26 +24,38 @@ export default function FilterBar({ filters, setFilters }) {
   return (
     <div className="filterbar" role="group" aria-label="Filtres">
       <div className="filterbar__row">
-        {CATEGORY_LIST.map((c) => (
-          <button
-            key={c.key}
-            type="button"
-            className={'chip' + (cat === c.key ? ' chip--on' : '')}
-            style={cat === c.key ? { background: c.color, borderColor: c.color } : undefined}
-            aria-pressed={cat === c.key}
-            onClick={() => toggleCat(c.key)}
-          >
-            <CategoryIcon cat={c.key} size={17} color={cat === c.key ? '#fff' : c.color} />
-            {c.label}
-          </button>
-        ))}
+        {CATEGORY_LIST.map((c) => {
+          const on = cat === c.key;
+          return (
+            <button
+              key={c.key}
+              type="button"
+              className={'ex-chip' + (on ? ' ex-chip--on' : '')}
+              style={on ? { background: c.color, borderColor: c.color } : undefined}
+              aria-pressed={on}
+              onClick={() => toggleCat(c.key)}
+            >
+              <CategoryIcon cat={c.key} size={20} color={on ? '#fff' : c.color} />
+              {c.label}
+            </button>
+          );
+        })}
+
+        <Link to="/se-soigner" className="ex-chip">
+          <span
+            className="ex-chip__icon"
+            aria-hidden="true"
+            style={{ WebkitMaskImage: `url(${BASE}assets/v2/icons/icon-soin.svg)`, maskImage: `url(${BASE}assets/v2/icons/icon-soin.svg)` }}
+          />
+          Se soigner
+        </Link>
 
         {cat === 'bouger' && (
           <>
             <span className="filterbar__sep" aria-hidden="true" />
             <button
               type="button"
-              className={'chip' + (filters.accesLibre ? ' chip--on chip--teal' : '')}
+              className={'ex-chip ex-chip--sub' + (filters.accesLibre ? ' ex-chip--on' : '')}
               aria-pressed={filters.accesLibre}
               onClick={() => setFilters((f) => ({ ...f, accesLibre: !f.accesLibre }))}
             >
@@ -48,7 +63,7 @@ export default function FilterBar({ filters, setFilters }) {
             </button>
             <button
               type="button"
-              className={'chip' + (filters.accessiblePsh ? ' chip--on chip--teal' : '')}
+              className={'ex-chip ex-chip--sub' + (filters.accessiblePsh ? ' ex-chip--on' : '')}
               aria-pressed={filters.accessiblePsh}
               onClick={() => setFilters((f) => ({ ...f, accessiblePsh: !f.accessiblePsh }))}
             >
@@ -64,7 +79,7 @@ export default function FilterBar({ filters, setFilters }) {
               <button
                 key={d}
                 type="button"
-                className={'chip' + (filters.jour === d ? ' chip--on chip--teal' : '')}
+                className={'ex-chip ex-chip--sub' + (filters.jour === d ? ' ex-chip--on' : '')}
                 aria-pressed={filters.jour === d}
                 onClick={() => setFilters((f) => ({ ...f, jour: f.jour === d ? null : d }))}
               >

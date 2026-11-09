@@ -141,6 +141,14 @@ export default function Explorer() {
         >
           <span />
         </button>
+        {!selected ? (
+          <img
+            className="explorer__mascotte"
+            src={`${import.meta.env.BASE_URL}assets/v2/mascotte/pousse-loupe.png`}
+            alt=""
+            aria-hidden="true"
+          />
+        ) : null}
         <div className="explorer__panel-scroll">
           {selected ? (
             <PlaceCard place={selected} onClose={() => setSelectedId(null)} />

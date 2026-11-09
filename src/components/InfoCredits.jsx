@@ -39,16 +39,16 @@ export default function InfoCredits({ onClose }) {
           Licence Ouverte (Etalab).
         </p>
         <nav className="infocredits__links" aria-label="Informations">
-          <Link to="/informations#projet" onClick={onClose}>
+          <Link to="/infos#projet" onClick={onClose}>
             Le projet
           </Link>
-          <Link to="/informations#sources" onClick={onClose}>
+          <Link to="/infos#sources" onClick={onClose}>
             Sources et licences
           </Link>
-          <Link to="/informations#confidentialite" onClick={onClose}>
+          <Link to="/infos#confidentialite" onClick={onClose}>
             Confidentialité
           </Link>
-          <Link to="/informations#accessibilite" onClick={onClose}>
+          <Link to="/infos#accessibilite" onClick={onClose}>
             Accessibilité
           </Link>
         </nav>
