@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, useParams } from 'react-router-dom';
+import { categoryOf } from '../lib/categories.js';
 import MapView from '../components/MapView.jsx';
 import SearchBar from '../components/SearchBar.jsx';
 import FilterBar from '../components/FilterBar.jsx';
@@ -15,6 +16,7 @@ const RESULT_LIMIT = 80;
 
 export default function Explorer() {
   const { status, places, error } = useData();
+  const { id: routeId } = useParams(); // /lieu/:id — ouverture directe d'une fiche
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [filters, setFilters] = useState(() => ({
@@ -24,7 +26,7 @@ export default function Explorer() {
     accessiblePsh: false,
     jour: null,
   }));
-  const [selectedId, setSelectedId] = useState(null);
+  const [selectedId, setSelectedId] = useState(routeId ?? null);
   const [userLocation, setUserLocation] = useState(null);
   const [mapCenter, setMapCenter] = useState(TOULOUSE_CENTER);
   const [mapError, setMapError] = useState(null);
@@ -141,14 +143,14 @@ export default function Explorer() {
         >
           <span />
         </button>
-        {!selected ? (
-          <img
-            className="explorer__mascotte"
-            src={`${import.meta.env.BASE_URL}assets/v2/mascotte/pousse-loupe.png`}
-            alt=""
-            aria-hidden="true"
-          />
-        ) : null}
+        <img
+          className={'explorer__mascotte' + (selected ? ' explorer__mascotte--fiche' : '')}
+          src={`${import.meta.env.BASE_URL}assets/v2/mascotte/${
+            selected ? (categoryOf(selected.cat)?.mascotte ?? 'pousse-loupe.png') : 'pousse-loupe.png'
+          }`}
+          alt=""
+          aria-hidden="true"
+        />
         <div className="explorer__panel-scroll">
           {selected ? (
             <PlaceCard place={selected} onClose={() => setSelectedId(null)} />

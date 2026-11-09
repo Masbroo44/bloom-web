@@ -24,7 +24,8 @@ export default function App() {
   const { pathname } = useLocation();
   // L'Explorer occupe tout l'écran (carte) : pas de pied de page, il a sa propre
   // entrée « Informations et crédits ».
-  const showFooter = pathname !== '/explorer' && pathname !== '/se-soigner';
+  const showFooter =
+    pathname !== '/explorer' && pathname !== '/se-soigner' && !pathname.startsWith('/lieu/');
 
   return (
     <div className="app-shell">
@@ -37,6 +38,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/explorer" element={<Explorer />} />
+            <Route path="/lieu/:id" element={<Explorer />} />
             <Route path="/se-soigner" element={<SeSoigner />} />
             <Route path="/activites" element={<Activities />} />
             <Route path="/activites/:id" element={<ActivityDetail />} />

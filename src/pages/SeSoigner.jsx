@@ -4,6 +4,7 @@ import MapView from '../components/MapView.jsx';
 import SearchBar from '../components/SearchBar.jsx';
 import InfoCredits from '../components/InfoCredits.jsx';
 import CategoryIcon from '../components/CategoryIcon.jsx';
+import PlaceCard from '../components/PlaceCard.jsx';
 import { CATEGORY_LIST } from '../lib/categories.js';
 import { filterPlaces, rankPlaces } from '../lib/places.js';
 import './explorer.css';
@@ -143,20 +144,27 @@ export default function SeSoigner() {
         >
           <span />
         </button>
-        <img
-          className="explorer__mascotte soin__mascotte"
-          src={`${BASE}assets/v2/mascotte/pousse-soin.png`}
-          alt=""
-          aria-hidden="true"
-        />
+        {!selected ? (
+          <img
+            className="explorer__mascotte soin__mascotte"
+            src={`${BASE}assets/v2/mascotte/pousse-soin.png`}
+            alt=""
+            aria-hidden="true"
+          />
+        ) : null}
         <div className="explorer__panel-scroll">
           <div className="soin">
-            <p className="results__head soin__head">
-              Se soigner · pharmacies et centres de santé proches
-            </p>
+            {!selected ? (
+              <p className="results__head soin__head">
+                Se soigner · pharmacies et centres de santé proches
+              </p>
+            ) : null}
             <p className="soin__urgence" role="note">
               Urgence : appelez le 15 (ou le 112)
             </p>
+            {selected ? (
+              <PlaceCard place={selected} onClose={() => setSelectedId(null)} />
+            ) : (
             <div className="soin__body">
               {status === 'loading' ? (
                 <p className="soin__state">Chargement de l’annuaire santé…</p>
@@ -200,6 +208,7 @@ export default function SeSoigner() {
                 </>
               )}
             </div>
+            )}
           </div>
         </div>
       </div>

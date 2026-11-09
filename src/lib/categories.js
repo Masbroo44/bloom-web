@@ -9,6 +9,7 @@ export const CATEGORIES = {
     subtitle: 'Équipements sportifs et modules de fitness',
     color: '#238485',
     iconFile: 'icon-sport.svg',
+    mascotte: 'pousse-sportive.png',
   },
   souffler: {
     key: 'souffler',
@@ -16,6 +17,7 @@ export const CATEGORIES = {
     subtitle: 'Espaces verts où respirer',
     color: '#549f71',
     iconFile: 'icon-souffler.svg',
+    mascotte: 'pousse-zen.png',
   },
   manger: {
     key: 'manger',
@@ -23,6 +25,7 @@ export const CATEGORIES = {
     subtitle: 'Marchés de plein-vent et couverts',
     color: '#125b4a',
     iconFile: 'icon-marches.svg',
+    mascotte: 'pousse-panier.png',
   },
   // « Se soigner » : catégorie à part (page dédiée /se-soigner, données FINESS).
   // Volontairement absente de CATEGORY_LIST : ce n'est pas un filtre de l'explorateur.
@@ -32,6 +35,7 @@ export const CATEGORIES = {
     subtitle: 'Pharmacies et centres de santé',
     color: '#1e6f70',
     iconFile: 'icon-soin.svg',
+    mascotte: 'pousse-soin.png',
   },
 };
 
