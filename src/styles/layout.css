@@ -1,31 +1,33 @@
-/* Structure générale, en-tête et navigation. Mobile-first, s'adapte au device
-   sans bouton de bascule : la navigation passe en barre d'onglets basse sur petit
-   écran, en liens horizontaux sur grand écran. */
+/* Structure générale + en-tête V2. Un seul code responsive : la barre d'onglets
+   défile horizontalement quand l'espace manque, sans jamais masquer un bouton. */
 
 .app-shell {
   display: flex;
   flex-direction: column;
   min-height: 100%;
+  background: var(--bloom-fond-papier);
 }
 
-/* En-tête : barre arrondie claire (maquette finale), collante en haut. */
+/* En-tête : barre arrondie claire (Figma V2 · W00/W11), collante en haut. */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: var(--bg);
-  padding: 14px 16px 8px;
+  background: var(--bloom-fond-papier);
+  padding: 10px clamp(12px, 4vw, 80px) 2px;
 }
 .topbar__inner {
-  width: min(1280px, 100%);
+  max-width: 1280px;
   margin-inline: auto;
   display: flex;
   align-items: center;
-  gap: 1rem;
-  background: var(--bar);
-  border: 1px solid var(--bar-line);
-  border-radius: 24px;
-  padding: 12px 18px;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+  background: var(--bloom-fond-vert-pale);
+  border: 1px solid var(--bloom-bordure);
+  border-radius: var(--bloom-radius-sheet-lg); /* 28px */
+  padding: 0 20px;
 }
 .topbar__brand {
   display: inline-flex;
@@ -34,40 +36,41 @@
 }
 .topbar__nav {
   display: flex;
+  align-items: center;
   gap: 10px;
-  margin-inline: auto;
 }
 .topbar__account {
   flex-shrink: 0;
 }
-/* Toutes les cases de navigation : même largeur, même hauteur, libellé centré,
-   quel que soit le texte. */
+
+/* Pastille de navigation (onglet). Onglet actif = pastille vert Bloom. */
 .navpill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  width: 128px;
-  height: 46px;
-  padding: 0 10px;
-  border-radius: var(--r-pill);
-  border: 1.5px solid var(--vert-fonce);
-  background: #fff;
-  color: var(--vert-fonce);
-  font-size: 1.02rem;
+  min-width: 128px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: var(--bloom-radius-card-lg); /* 22px */
+  border: 1px solid var(--bloom-vert-bloom);
+  background: var(--bloom-blanc);
+  color: var(--bloom-vert-bloom);
+  font-family: var(--bloom-font-body);
+  font-size: var(--bloom-fs-body);
+  line-height: 1.5;
   text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  cursor: pointer;
 }
 .navpill:hover:not(.navpill--on) {
-  background: #eef3ec;
+  background: var(--bloom-fond-vert-pale-3);
 }
 .navpill--on {
-  background: var(--vert-fonce);
-  color: #fff;
-  border-color: var(--vert-fonce);
+  background: var(--bloom-vert-bloom);
+  color: var(--bloom-blanc);
+  border-color: var(--bloom-vert-bloom);
 }
 
 .app-main {
@@ -81,15 +84,14 @@
   flex: 1;
   display: grid;
   place-items: center;
-  color: var(--ink-soft);
+  color: var(--bloom-texte-secondaire);
   padding: 3rem 0;
 }
 
-/* Dès que la barre complète (logo + 4 onglets + compte) ne tient plus, les onglets
-   gardent leur taille et défilent horizontalement, au lieu de déborder la page. */
+/* Dès que la barre complète ne tient plus, les onglets gardent leur taille et
+   défilent horizontalement au lieu de déborder ou de se chevaucher. */
 @media (max-width: 900px) {
   .topbar__nav {
-    margin-inline: 0;
     flex: 1 1 auto;
     min-width: 0;
     overflow-x: auto;
@@ -102,12 +104,20 @@
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 600px) {
   .topbar {
-    padding: 10px 12px 6px;
+    padding: 10px 12px 2px;
   }
   .topbar__inner {
-    padding: 10px 12px;
-    gap: 0.6rem;
+    gap: 8px;
+    padding: 0 10px;
+  }
+  .topbar__nav {
+    gap: 8px;
+  }
+  /* Pastilles ajustées au contenu sur petit écran (comme la maquette mobile). */
+  .navpill {
+    min-width: auto;
+    padding: 0 14px;
   }
 }

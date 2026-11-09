@@ -1,147 +1,351 @@
-/* Accueil (« Projet ») — calqué sur la maquette finale : titre, accroche verte,
-   carte réelle, trois teasers plats. Pas de halo, pas de bandeau, pas d'ombres. */
+/* Accueil Bloom — Figma V2 · W00 (desktop) / W11 (mobile). Un seul code
+   responsive. Aucune couleur en dur : jetons --bloom-*. Illustrations entières
+   (width 100 %, hauteur auto selon le ratio natif), jamais rognées. */
 
 .home {
-  padding: 1.6rem 0 3rem;
+  width: min(1120px, 100% - 32px);
+  margin-inline: auto;
+  padding-block: 44px 48px;
 }
 
-.home__title {
-  color: var(--ink);
-  margin: 0.4rem 0 0.6rem;
-}
-.home__kicker {
-  color: var(--ink-soft);
-  font-size: 1.02rem;
-  margin: 0 0 1.8rem;
-}
-
-/* Bande à deux colonnes */
-.home__band {
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 1.6rem;
-  align-items: stretch;
-}
-
-/* Accroche verte */
-.pitch {
-  background: var(--vert-clair);
-  border-radius: 26px;
-  padding: clamp(1.6rem, 3vw, 2.6rem);
-  display: flex;
-  flex-direction: column;
-}
-.pitch__head {
-  color: var(--ink);
-  margin: 0 0 1rem;
-}
-.pitch__accent {
-  color: var(--vert-fonce);
-}
-.pitch__text {
-  font-size: 1.1rem;
-  color: var(--ink);
-  margin: 0 0 1.4rem;
-  max-width: 46ch;
-}
-.pitch__cta {
+/* Illustration : ratio natif conservé, coins arrondis, jamais rognée. */
+.illus {
+  display: block;
   width: 100%;
-  margin-bottom: 0.7rem;
+  height: auto;
+  border-radius: var(--bloom-radius-card);
 }
-.pitch__link {
+
+/* ---------- Accroche illustrée ---------- */
+.home-hero {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  background: #fff;
-  border: 1.5px solid var(--vert-fonce);
-  color: var(--vert-fonce);
-  border-radius: var(--r-pill);
-  padding: 0.8rem 1.3rem;
-  min-height: 48px;
-  text-decoration: none;
-  font-size: 1.02rem;
+  gap: 40px;
+  background: var(--bloom-fond-vert-tendre-pale);
+  border-radius: var(--bloom-radius-blob); /* 32px */
+  padding: 40px;
 }
-.pitch__link:hover {
-  background: #f1f7ee;
+.home-hero__text {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bloom-space-8);
 }
-.pitch__link span {
-  font-size: 1.4rem;
-  line-height: 1;
+.home-hero__title {
+  margin: 0;
+  font-family: var(--bloom-font-title);
+  font-weight: 400;
+  font-size: 2.75rem; /* 44px */
+  line-height: 1.2;
+  color: var(--bloom-texte-fort);
 }
-.pitch__fine {
-  margin: 1.1rem 0 0;
-  font-size: 0.92rem;
-  color: var(--ink-soft);
+.home-hero__sub {
+  margin: 0;
+  font-size: var(--bloom-fs-lead); /* 20px → ajusté mobile */
+  font-size: 1.25rem;
   line-height: 1.5;
+  color: var(--bloom-texte-secondaire);
+}
+.home-hero__media {
+  flex-shrink: 0;
+  width: 540px;
+  max-width: 100%;
+}
+.home-hero__media .illus {
+  border-radius: var(--bloom-radius-panel); /* 24px */
 }
 
-/* Carte réelle */
-.home__mapwrap {
+/* ---------- Présentation + carte ---------- */
+.home-present {
+  display: flex;
+  align-items: stretch;
+  gap: 26px;
+  margin-top: 27px;
+}
+.home-present__card {
+  flex-shrink: 0;
+  width: 520px;
+  max-width: 100%;
+  background: var(--bloom-vert-tendre);
+  border-radius: var(--bloom-radius-panel);
+  padding: 26px 42px 24px;
   display: flex;
   flex-direction: column;
 }
-.home__map {
+.home-present__envies {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--bloom-font-title);
+  font-size: var(--bloom-fs-title-md); /* 22px */
+  line-height: 1.05;
+  color: var(--bloom-texte-fort);
+}
+.home-present__envies .is-forest {
+  color: var(--bloom-vert-bloom);
+}
+.home-present__text {
+  margin: 16px 0 22px;
+  font-size: var(--bloom-fs-body-lg); /* 18px */
+  line-height: 1.5;
+  color: var(--bloom-texte-fort);
+}
+.home-present__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bloom-space-6);
+}
+.home-present__actions .bloom-btn {
+  width: 100%;
+}
+.home-present__map {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bloom-space-8);
+}
+.home-present__mapframe {
   position: relative;
-  flex: 1;
-  min-height: 420px;
-  border-radius: 20px;
+  height: 420px;
+  border-radius: var(--bloom-radius-card);
   overflow: hidden;
-  border: 1px solid var(--line);
+  background: var(--bloom-fond-vert-pale);
 }
-.home__map .map-canvas {
+.home-present__mapframe .map-canvas {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
 }
-.home__map-skel {
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(45deg, #eef5ee, #eef5ee 12px, #e7f0e7 12px, #e7f0e7 24px);
+.home-present__mapskel {
+  width: 100%;
+  height: 100%;
+  background: var(--bloom-fond-vert-pale);
 }
-.home__mapcap {
-  margin: 0.7rem 0 0;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
+.home-present__mapcap {
+  margin: 0;
+  font-size: var(--bloom-fs-body);
+  color: var(--bloom-texte-secondaire);
 }
 
-/* Teasers plats */
-.teasers {
+/* ---------- Les trois envies (catégories) ---------- */
+.home-cats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.3rem;
-  margin-top: 2.2rem;
+  gap: 20px;
+  margin-top: 36px;
 }
-.teaser {
-  background: var(--teaser);
-  border-radius: 20px;
-  padding: 1.7rem 1.8rem;
+.catcard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bloom-space-6);
+  background: var(--bloom-fond-vert-pale-2);
+  border-radius: var(--bloom-radius-card);
+  padding: 22px 26px;
   text-decoration: none;
-  color: var(--ink);
+  color: inherit;
 }
-.teaser:hover {
-  background: #e9ede2;
+.catcard:hover {
+  background: var(--bloom-fond-vert-pale-3);
 }
-.teaser__title {
-  color: var(--ink);
-  margin: 0 0 0.35rem;
+.catcard__img {
+  border-radius: 23px;
 }
-.teaser__desc {
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 1rem;
+.catcard__head {
+  display: flex;
+  align-items: center;
+  gap: var(--bloom-space-5);
+}
+.catcard__icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+}
+.catcard__title {
+  font-family: var(--bloom-font-title);
+  font-size: var(--bloom-fs-title-xs); /* 18px */
+  line-height: 1.25;
+  color: var(--bloom-texte-fort);
+}
+.catcard__desc {
+  font-size: var(--bloom-fs-body);
+  line-height: 1.5;
+  color: var(--bloom-texte-secondaire);
 }
 
-@media (max-width: 760px) {
-  .home__band {
-    grid-template-columns: 1fr;
+/* ---------- CTA application ---------- */
+.home-app {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  background: var(--bloom-fond-sable);
+  border-radius: var(--bloom-radius-panel);
+  padding: 40px 48px;
+  margin-top: 40px;
+}
+.home-app__media {
+  flex-shrink: 0;
+  width: 330px;
+  max-width: 100%;
+}
+.home-app__media .illus {
+  border-radius: var(--bloom-radius-card);
+}
+.home-app__text {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bloom-space-8);
+}
+.home-app__kicker {
+  margin: 0;
+  font-size: var(--bloom-fs-body);
+  letter-spacing: 0.04em;
+  color: var(--bloom-vert-bloom);
+}
+.home-app__title {
+  margin: 0;
+  font-family: var(--bloom-font-title);
+  font-weight: 400;
+  font-size: var(--bloom-fs-title-4xl); /* 36px */
+  line-height: 1.1;
+  color: var(--bloom-texte-fort);
+}
+.home-app__lead {
+  margin: 0;
+  font-size: var(--bloom-fs-body-lg);
+  color: var(--bloom-texte-fort);
+}
+.home-app__atouts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bloom-space-8);
+}
+.home-app__atout {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bloom-space-6);
+  font-size: var(--bloom-fs-body);
+  line-height: 1.4;
+  color: var(--bloom-texte-fort);
+}
+.home-app__puce {
+  flex-shrink: 0;
+  width: 12px;
+  height: 24px;
+}
+.home-app__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bloom-space-6);
+  margin-top: var(--bloom-space-2);
+}
+.bloom-store-badge .store-badge__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  text-align: left;
+  white-space: nowrap;
+}
+.store-badge__text small {
+  font-family: var(--bloom-font-body);
+  font-size: var(--bloom-fs-body);
+}
+.store-badge__text strong {
+  font-family: var(--bloom-font-title);
+  font-weight: 400;
+  font-size: var(--bloom-fs-title-sm); /* 20px */
+}
+
+/* ===================== Tablette ===================== */
+@media (max-width: 960px) {
+  .home-hero {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
   }
-  .home__map {
-    min-height: 300px;
+  .home-hero__media {
+    width: 100%;
   }
-  .teasers {
+  .home-present {
+    flex-direction: column;
+  }
+  .home-present__card {
+    width: 100%;
+  }
+}
+
+/* ===================== Mobile ===================== */
+@media (max-width: 720px) {
+  .home {
+    padding-block: 36px 40px;
+  }
+  /* Accroche : plus de bloc coloré, texte puis visuel (Figma W11). */
+  .home-hero {
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    gap: 16px;
+  }
+  .home-hero__title {
+    font-size: var(--bloom-fs-title-lg); /* 24px */
+  }
+  .home-hero__sub {
+    font-size: 1rem; /* 16px */
+  }
+  .home-hero__media .illus {
+    border-radius: var(--bloom-radius-card);
+  }
+
+  .home-present {
+    margin-top: 24px;
+    gap: 26px;
+  }
+  .home-present__card {
+    padding: 26px 26px 24px;
+  }
+  .home-present__mapframe {
+    height: 300px;
+  }
+
+  /* Catégories empilées, sans vignette ni icône (Figma W11). */
+  .home-cats {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .catcard {
+    gap: var(--bloom-space-4);
+  }
+  .catcard__img,
+  .catcard__icon {
+    display: none;
+  }
+
+  /* CTA app empilé, illustration centrée, badges pleine largeur. */
+  .home-app {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    padding: 24px 20px;
+  }
+  .home-app__media {
+    width: 225px;
+    margin-inline: auto;
+  }
+  .home-app__title {
+    font-size: var(--bloom-fs-title-xl); /* 28px */
+  }
+  .home-app__badges {
+    flex-direction: column;
+  }
+  .home-app__badges .bloom-store-badge {
+    width: 100%;
   }
 }

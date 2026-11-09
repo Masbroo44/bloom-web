@@ -1,0 +1,273 @@
+{
+  "$meta": {
+    "source": "Figma tdQoId8NnZFO3otCIjyTro, page V2 186:71 (sections 186:75 desktop, 186:76 mobile, 186:77 app), relevé en lecture seule le 10/11/2026",
+    "note": "Valeurs relevées sur les calques ; les comptes d'occurrences sont dans le README."
+  },
+  "color": {
+    "brand": {
+      "noir": {
+        "value": "#111111",
+        "usage": "Logo, badges App Store / Google Play"
+      },
+      "vert-bloom": {
+        "value": "#125B4A",
+        "usage": "Couleur principale : titres, boutons primaires, puces sélectionnées, icônes pleines, contours"
+      },
+      "vert-moyen": {
+        "value": "#549F71",
+        "usage": "Accents et aplats secondaires (pas pour le texte courant sur blanc : contraste 3,2:1)"
+      },
+      "vert-tendre": {
+        "value": "#C1E4A0",
+        "usage": "Fonds doux, halo du statut Réussite, tags"
+      },
+      "creme": {
+        "value": "#FBF3E8",
+        "usage": "Fond des encarts « Bouger ou souffler ? », « Avis de la communauté », « Aperçu », créneaux"
+      },
+      "vert-gris": {
+        "value": "#8FA092",
+        "usage": "Palette de marque : NON relevée dans les écrans V2",
+        "unusedInV2": true
+      },
+      "peche": {
+        "value": "#F7C59F",
+        "usage": "Palette de marque : NON relevée dans les écrans V2",
+        "unusedInV2": true
+      },
+      "orange": {
+        "value": "#EE7A2F",
+        "usage": "Accent uniquement, jamais en texte. NON relevé dans les écrans V2",
+        "unusedInV2": true,
+        "neverText": true
+      }
+    },
+    "ui": {
+      "blanc": "#FFFFFF",
+      "texte-fort": "#142D25",
+      "texte-secondaire": "#52665B",
+      "texte-tertiaire": "#3F4E47",
+      "texte-discret": "#5E6B64",
+      "sarcelle": "#238485",
+      "sarcelle-fonce": "#1E6F70",
+      "sarcelle-clair": "#62B8BA",
+      "sarcelle-fond": "#DDF1F1",
+      "fond-vert-pale": "#F1F4EC",
+      "fond-vert-pale-2": "#F1F3EC",
+      "fond-vert-pale-3": "#EDF3EC",
+      "fond-vert-pale-4": "#ECF3ED",
+      "fond-app": "#F5F8F3",
+      "fond-vert-tendre-pale": "#E6F4D6",
+      "fond-papier": "#FAFAF7",
+      "fond-papier-2": "#FBF8EF",
+      "fond-sable": "#F1E6D3",
+      "bordure": "#E5EAE0",
+      "bordure-2": "#E8E8E8",
+      "bordure-3": "#C9D3CC",
+      "bordure-4": "#C7D6CC",
+      "bordure-5": "#D0D7D0",
+      "bordure-app": "#D6E2DA",
+      "gris-vert-inactif": "#9AA8A0",
+      "erreur": "#A3341F",
+      "erreur-fonce": "#A1262C",
+      "erreur-fond": "#FBE9E4",
+      "gris-legende": "#777777",
+      "voile-carte": "rgba(18,61,50,0.30)",
+      "blanc-translucide": "rgba(255,255,255,0.93)"
+    }
+  },
+  "contrastAA": {
+    "#125B4A sur #FFFFFF": 8.01,
+    "#142D25 sur #FFFFFF": 14.67,
+    "#52665B sur #FFFFFF": 6.16,
+    "#3F4E47 sur #FFFFFF": 8.78,
+    "#238485 sur #FFFFFF": 4.46,
+    "#1E6F70 sur #FFFFFF": 5.89,
+    "#5E6B64 sur #FFFFFF": 5.58,
+    "#777777 sur #FFFFFF": 4.48,
+    "#A3341F sur #FFFFFF": 6.84,
+    "#549F71 sur #FFFFFF": 3.19,
+    "#FFFFFF sur #125B4A": 8.01,
+    "#125B4A sur #FBF3E8": 7.28,
+    "#142D25 sur #FBF3E8": 13.33,
+    "#EE7A2F sur #FFFFFF": 2.81
+  },
+  "font": {
+    "family": {
+      "title": "'Yeseva One', Georgia, serif",
+      "body": "'Belleza', 'Helvetica Neue', Arial, sans-serif"
+    },
+    "weight": {
+      "regular": 400
+    },
+    "size": {
+      "body": 16,
+      "body-lg": 18,
+      "lead": 24,
+      "caption": 12,
+      "caption-xs": 11,
+      "title-xs": 18,
+      "title-sm": 20,
+      "title-md": 22,
+      "title-lg": 24,
+      "title-xl": 28,
+      "title-2xl": 30,
+      "title-3xl": 34,
+      "title-4xl": 36,
+      "title-hero": 44
+    },
+    "sizesObserved": {
+      "Belleza": [
+        11,
+        12,
+        16,
+        17,
+        18,
+        20,
+        22,
+        24,
+        28
+      ],
+      "Yeseva One": [
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        34,
+        36,
+        44
+      ]
+    },
+    "rule": "Texte courant >= 16 px. Les tailles 11-12 px relevées (92+14 calques) sont des mentions/attributions de carte : à passer à 16 px minimum côté site si ce sont des textes lisibles.",
+    "lineHeight": {
+      "body": 1.4,
+      "title": 1.15
+    }
+  },
+  "radius": {
+    "xs": 3,
+    "sm": 4,
+    "md": 8,
+    "lg": 10,
+    "xl": 12,
+    "2xl": 14,
+    "3xl": 15,
+    "4xl": 16,
+    "card": 20,
+    "pill": 21,
+    "card-lg": 22,
+    "panel": 24,
+    "sheet": 26,
+    "sheet-lg": 28,
+    "full": 9999,
+    "observed": "22 (343 calques), 26 (89), 3 (75), 21 (68), 15 (64), 20 (54), 28 (51), 16 (47), 4 (39), 10 (36), 8 (34), 24 (19), 12 (18), 14 (10)"
+  },
+  "space": {
+    "0": 0,
+    "1": 2,
+    "2": 4,
+    "3": 6,
+    "4": 8,
+    "5": 10,
+    "6": 12,
+    "7": 14,
+    "8": 16,
+    "9": 20,
+    "10": 28,
+    "11": 32,
+    "12": 40,
+    "13": 56,
+    "14": 80,
+    "15": 160,
+    "observed": "gap 12 (299), 8 (178), 10 (144), 6 (118), 20 (67), 16 (58), 2 (56), 28 (22), 56 (11) ; padding horizontal 14, 10, 20, 12, 16, 80 (contenu desktop), 160 (marge desktop)"
+  },
+  "shadow": {
+    "none": "none",
+    "note": "Aucune ombre portée dans les écrans V2. Effet relevé : texture de grain (NOISE) #123329 à 10 % sur 43 calques (fonds/visuels), à reproduire éventuellement par une image de grain en overlay."
+  },
+  "stroke": {
+    "hairline": "1px solid #E5EAE0",
+    "brand": "1px solid #125B4A",
+    "icon": "≈1.8–2.2 px #125B4A (icônes contour 24 px)"
+  },
+  "layout": {
+    "desktop": {
+      "frame": 1440,
+      "height": 900,
+      "contentPadding": 80,
+      "sideMargin": 160
+    },
+    "mobileWeb": {
+      "frame": 390,
+      "height": 844
+    },
+    "app": {
+      "frame": 402,
+      "height": 874
+    },
+    "tapTargetMin": 44
+  },
+  "component": {
+    "button-primary": {
+      "height": 52,
+      "radius": 14,
+      "paddingX": 16,
+      "background": "#125B4A",
+      "border": "1px solid #125B4A",
+      "color": "#FFFFFF",
+      "font": "Belleza 18px",
+      "figma": "71:35 Style=Primary"
+    },
+    "button-secondary": {
+      "height": 52,
+      "radius": 14,
+      "paddingX": 16,
+      "background": "#FFFFFF",
+      "border": "1px solid #125B4A",
+      "color": "#125B4A",
+      "font": "Belleza 18px",
+      "figma": "71:37 Style=Secondary"
+    },
+    "chip": {
+      "height": 42,
+      "radius": 21,
+      "paddingX": 10,
+      "gap": 6,
+      "background": "#FFFFFF",
+      "border": "1px solid #E5EAE0",
+      "color": "#125B4A",
+      "font": "Belleza 16px",
+      "icon": 24,
+      "note": "Hauteur visuelle 42 px : prévoir une zone cliquable de 44 px (padding ou ::after)",
+      "figma": "GO|W01|Bouger …"
+    },
+    "chip-selected": {
+      "height": 42,
+      "radius": 21,
+      "paddingX": 10,
+      "background": "#125B4A",
+      "border": "1px solid #125B4A",
+      "color": "#FFFFFF",
+      "font": "Belleza 16px"
+    },
+    "card-category": {
+      "radius": 20,
+      "padding": "22px 26px",
+      "background": "#F1F3EC",
+      "title": "Yeseva One 18px #142D25",
+      "text": "Belleza 16px #52665B",
+      "image": "illustration 4:3 entière en haut"
+    },
+    "store-badge": {
+      "background": "#111111",
+      "color": "#FFFFFF",
+      "labels": [
+        "Télécharger dans l’App Store",
+        "Disponible sur Google Play"
+      ]
+    }
+  }
+}

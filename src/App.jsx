@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
@@ -36,11 +36,15 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/explorer" element={<Explorer />} />
-            <Route path="/tableau-de-bord" element={<Dashboard />} />
             <Route path="/activites" element={<Activities />} />
             <Route path="/activites/:id" element={<ActivityDetail />} />
-            <Route path="/informations" element={<Informations />} />
+            {/* Routes V2 (le découpage V1 reste accessible via des redirections) */}
+            <Route path="/donnees" element={<Dashboard />} />
+            <Route path="/infos" element={<Informations />} />
             <Route path="/connexion" element={<Login />} />
+            {/* Redirections depuis les anciens chemins V1 */}
+            <Route path="/tableau-de-bord" element={<Navigate to="/donnees" replace />} />
+            <Route path="/informations" element={<Navigate to="/infos" replace />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

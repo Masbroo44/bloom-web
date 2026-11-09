@@ -1,0 +1,114 @@
+:root {
+  /* Palette de marque */
+  --bloom-noir: #111111;
+  --bloom-vert-bloom: #125B4A;
+  --bloom-vert-moyen: #549F71;
+  --bloom-vert-tendre: #C1E4A0;
+  --bloom-creme: #FBF3E8;
+  --bloom-vert-gris: #8FA092;  /* non utilisée dans les maquettes V2 */
+  --bloom-peche: #F7C59F;  /* non utilisée dans les maquettes V2 */
+  --bloom-orange: #EE7A2F;  /* non utilisée dans les maquettes V2 */
+  /* Couleurs d'interface relevées dans Figma */
+  --bloom-blanc: #FFFFFF;
+  --bloom-texte-fort: #142D25;
+  --bloom-texte-secondaire: #52665B;
+  --bloom-texte-tertiaire: #3F4E47;
+  --bloom-texte-discret: #5E6B64;
+  --bloom-sarcelle: #238485;
+  --bloom-sarcelle-fonce: #1E6F70;
+  --bloom-sarcelle-clair: #62B8BA;
+  --bloom-sarcelle-fond: #DDF1F1;
+  --bloom-fond-vert-pale: #F1F4EC;
+  --bloom-fond-vert-pale-2: #F1F3EC;
+  --bloom-fond-vert-pale-3: #EDF3EC;
+  --bloom-fond-vert-pale-4: #ECF3ED;
+  --bloom-fond-app: #F5F8F3;
+  --bloom-fond-vert-tendre-pale: #E6F4D6;
+  --bloom-fond-papier: #FAFAF7;
+  --bloom-fond-papier-2: #FBF8EF;
+  --bloom-fond-sable: #F1E6D3;
+  --bloom-bordure: #E5EAE0;
+  --bloom-bordure-2: #E8E8E8;
+  --bloom-bordure-3: #C9D3CC;
+  --bloom-bordure-4: #C7D6CC;
+  --bloom-bordure-5: #D0D7D0;
+  --bloom-bordure-app: #D6E2DA;
+  --bloom-gris-vert-inactif: #9AA8A0;
+  --bloom-erreur: #A3341F;
+  --bloom-erreur-fonce: #A1262C;
+  --bloom-erreur-fond: #FBE9E4;
+  --bloom-gris-legende: #777777;
+  --bloom-voile-carte: rgba(18,61,50,0.30);
+  --bloom-blanc-translucide: rgba(255,255,255,0.93);
+  /* Typographie */
+  --bloom-font-title: 'Yeseva One', Georgia, serif;
+  --bloom-font-body: 'Belleza', 'Helvetica Neue', Arial, sans-serif;
+  --bloom-fs-body: 1rem; /* 16px */
+  --bloom-fs-body-lg: 1.125rem; /* 18px */
+  --bloom-fs-lead: 1.5rem; /* 24px */
+  --bloom-fs-caption: 0.75rem; /* 12px */
+  --bloom-fs-caption-xs: 0.6875rem; /* 11px */
+  --bloom-fs-title-xs: 1.125rem; /* 18px */
+  --bloom-fs-title-sm: 1.25rem; /* 20px */
+  --bloom-fs-title-md: 1.375rem; /* 22px */
+  --bloom-fs-title-lg: 1.5rem; /* 24px */
+  --bloom-fs-title-xl: 1.75rem; /* 28px */
+  --bloom-fs-title-2xl: 1.875rem; /* 30px */
+  --bloom-fs-title-3xl: 2.125rem; /* 34px */
+  --bloom-fs-title-4xl: 2.25rem; /* 36px */
+  --bloom-fs-title-hero: 2.75rem; /* 44px */
+  --bloom-lh-body: 1.4;
+  --bloom-lh-title: 1.15;
+  /* Rayons */
+  --bloom-radius-xs: 3px;
+  --bloom-radius-sm: 4px;
+  --bloom-radius-md: 8px;
+  --bloom-radius-lg: 10px;
+  --bloom-radius-xl: 12px;
+  --bloom-radius-2xl: 14px;
+  --bloom-radius-3xl: 15px;
+  --bloom-radius-4xl: 16px;
+  --bloom-radius-card: 20px;
+  --bloom-radius-pill: 21px;
+  --bloom-radius-card-lg: 22px;
+  --bloom-radius-panel: 24px;
+  --bloom-radius-sheet: 26px;
+  --bloom-radius-sheet-lg: 28px;
+  --bloom-radius-full: 9999px;
+  /* Espacements */
+  --bloom-space-0: 0px;
+  --bloom-space-1: 2px;
+  --bloom-space-2: 4px;
+  --bloom-space-3: 6px;
+  --bloom-space-4: 8px;
+  --bloom-space-5: 10px;
+  --bloom-space-6: 12px;
+  --bloom-space-7: 14px;
+  --bloom-space-8: 16px;
+  --bloom-space-9: 20px;
+  --bloom-space-10: 28px;
+  --bloom-space-11: 32px;
+  --bloom-space-12: 40px;
+  --bloom-space-13: 56px;
+  --bloom-space-14: 80px;
+  --bloom-space-15: 160px;
+  --bloom-shadow: none; /* aucune ombre dans la V2 */
+  --bloom-tap-min: 44px;
+  --bloom-border-hairline: 1px solid var(--bloom-bordure);
+}
+
+@font-face { font-family: 'Belleza'; src: url('fonts/Belleza-Regular.woff2') format('woff2'), url('fonts/Belleza-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Yeseva One'; src: url('fonts/YesevaOne-Regular.woff2') format('woff2'), url('fonts/YesevaOne-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+
+body { font-family: var(--bloom-font-body); font-size: var(--bloom-fs-body); line-height: var(--bloom-lh-body); color: var(--bloom-texte-fort); }
+h1, h2, h3, .bloom-title { font-family: var(--bloom-font-title); font-weight: 400; line-height: var(--bloom-lh-title); color: var(--bloom-vert-bloom); }
+
+.bloom-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--bloom-vert-bloom); font: 400 18px/1.2 var(--bloom-font-body); cursor: pointer; }
+.bloom-btn--primary { background: var(--bloom-vert-bloom); color: var(--bloom-blanc); }
+.bloom-btn--secondary { background: var(--bloom-blanc); color: var(--bloom-vert-bloom); }
+.bloom-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; /* Figma : 42 px visuels */ padding: 0 10px; border-radius: 21px; border: 1px solid var(--bloom-bordure); background: var(--bloom-blanc); color: var(--bloom-vert-bloom); font: 400 16px/1.2 var(--bloom-font-body); }
+.bloom-chip[aria-pressed='true'], .bloom-chip.is-selected { background: var(--bloom-vert-bloom); border-color: var(--bloom-vert-bloom); color: var(--bloom-blanc); }
+.bloom-chip svg { width: 24px; height: 24px; }
+.bloom-card { border-radius: 20px; padding: 22px 26px; background: var(--bloom-fond-vert-pale-2); }
+.bloom-illustration { width: 100%; height: auto; object-fit: contain; /* jamais rognée */ }
+.bloom-store-badge { background: var(--bloom-noir); color: var(--bloom-blanc); min-height: 44px; } /* rayon : voir GO|APP|Badge App Store dans Figma */

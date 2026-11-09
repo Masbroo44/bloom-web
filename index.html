@@ -10,12 +10,21 @@
       name="description"
       content="Bloom : la carte du bien-être de votre ville. Trouvez où bouger, souffler et mieux manger près de chez vous, à partir des données publiques."
     />
-    <!-- Polices de la charte : Yeseva One (titres) et Belleza (textes) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Polices de la charte auto-hébergées (Yeseva One + Belleza), via @font-face
+         dans src/styles/tokens.css. Préchargement pour éviter le FOUT. -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Belleza&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="/assets/v2/fonts/Belleza-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/v2/fonts/YesevaOne-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <title>Bloom — bouger, souffler, mieux manger près de chez vous</title>
   </head>
