@@ -24,9 +24,19 @@ export const CATEGORIES = {
     color: '#125b4a',
     iconFile: 'icon-marches.svg',
   },
+  // « Se soigner » : catégorie à part (page dédiée /se-soigner, données FINESS).
+  // Volontairement absente de CATEGORY_LIST : ce n'est pas un filtre de l'explorateur.
+  soin: {
+    key: 'soin',
+    label: 'Se soigner',
+    subtitle: 'Pharmacies et centres de santé',
+    color: '#1e6f70',
+    iconFile: 'icon-soin.svg',
+  },
 };
 
-export const CATEGORY_LIST = Object.values(CATEGORIES);
+// Les trois catégories filtrables de l'explorateur (sans « soin »).
+export const CATEGORY_LIST = [CATEGORIES.bouger, CATEGORIES.souffler, CATEGORIES.manger];
 
 export function categoryOf(key) {
   return CATEGORIES[key] ?? null;

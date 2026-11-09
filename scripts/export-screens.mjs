@@ -10,11 +10,13 @@ const OUT = process.argv[3] || '/tmp/bloom-figma';
 const PAGES = [
   { path: '/', nom: 'accueil', full: true },
   { path: '/explorer', nom: 'explorer', full: false },
-  { path: '/tableau-de-bord', nom: 'donnees', full: true },
+  { path: '/se-soigner', nom: 'se-soigner', full: false },
   { path: '/activites', nom: 'activites', full: true },
   { path: '/activites/demo-marche-collective', nom: 'fiche', full: true },
+  { path: '/donnees', nom: 'donnees', full: true },
+  { path: '/infos', nom: 'infos', full: true },
+  { path: '/credits', nom: 'credits', full: true },
   { path: '/connexion', nom: 'connexion', full: true },
-  { path: '/informations', nom: 'informations', full: true },
 ];
 // deviceScaleFactor plafonné sur mobile : le rendu WebGL logiciel (SwiftShader)
 // a une surface max ~8192 px ; une page haute (tableau de bord) × 2 la dépasserait.

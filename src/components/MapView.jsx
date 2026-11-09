@@ -29,6 +29,8 @@ const catColor = [
   CATEGORIES.souffler.color,
   'manger',
   CATEGORIES.manger.color,
+  'soin',
+  CATEGORIES.soin.color,
   '#777',
 ];
 

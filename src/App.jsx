@@ -10,6 +10,7 @@ import './styles/layout.css';
 // Routes lourdes chargées à la demande (MapLibre, Chart.js) pour alléger la page
 // d'accueil : la carte et les graphiques ne sont téléchargés que si on y va.
 const Explorer = lazy(() => import('./pages/Explorer.jsx'));
+const SeSoigner = lazy(() => import('./pages/SeSoigner.jsx'));
 const Dashboard = lazy(() => import('./pages/Dashboard.jsx'));
 const Activities = lazy(() => import('./pages/Activities.jsx'));
 const ActivityDetail = lazy(() => import('./pages/ActivityDetail.jsx'));
@@ -23,7 +24,7 @@ export default function App() {
   const { pathname } = useLocation();
   // L'Explorer occupe tout l'écran (carte) : pas de pied de page, il a sa propre
   // entrée « Informations et crédits ».
-  const showFooter = pathname !== '/explorer';
+  const showFooter = pathname !== '/explorer' && pathname !== '/se-soigner';
 
   return (
     <div className="app-shell">
@@ -36,6 +37,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/explorer" element={<Explorer />} />
+            <Route path="/se-soigner" element={<SeSoigner />} />
             <Route path="/activites" element={<Activities />} />
             <Route path="/activites/:id" element={<ActivityDetail />} />
             {/* Routes V2 (le découpage V1 reste accessible via des redirections) */}
