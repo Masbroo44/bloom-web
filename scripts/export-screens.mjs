@@ -10,19 +10,20 @@ const OUT = process.argv[3] || '/tmp/bloom-figma';
 const PAGES = [
   { path: '/', nom: 'accueil', full: true },
   { path: '/explorer', nom: 'explorer', full: false },
+  { path: '/lieu/marches-0', nom: 'fiche-lieu', full: false },
   { path: '/se-soigner', nom: 'se-soigner', full: false },
   { path: '/activites', nom: 'activites', full: true },
   { path: '/activites/demo-marche-collective', nom: 'fiche', full: true },
   { path: '/donnees', nom: 'donnees', full: true },
   { path: '/infos', nom: 'infos', full: true },
-  { path: '/credits', nom: 'credits', full: true },
+  { path: '/credits', nom: 'credits', full: false },
   { path: '/connexion', nom: 'connexion', full: true },
 ];
-// deviceScaleFactor plafonné sur mobile : le rendu WebGL logiciel (SwiftShader)
-// a une surface max ~8192 px ; une page haute (tableau de bord) × 2 la dépasserait.
+// deviceScaleFactor plafonné : le rendu WebGL logiciel (SwiftShader) a une surface
+// max ~8192 px ; une page haute (tableau de bord) × un facteur trop grand la dépasse.
 const DEVICES = [
   { nom: 'ordinateur', width: 1440, height: 900, dsf: 2 },
-  { nom: 'mobile', width: 390, height: 844, dsf: 1.8 },
+  { nom: 'mobile', width: 390, height: 844, dsf: 1.5 },
 ];
 
 async function main() {
