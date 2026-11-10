@@ -3,6 +3,8 @@ import { useData } from '../data/DataContext.jsx';
 import ChartFigure from '../components/ChartFigure.jsx';
 import './dashboard.css';
 
+const BASE = import.meta.env.BASE_URL;
+
 const C = {
   vert: '#549f71',
   vertFonce: '#125b4a',
@@ -19,8 +21,8 @@ export default function Dashboard() {
 
   if (status !== 'ready' || !stats) {
     return (
-      <div className="container dash">
-        <h1>Tableau de bord</h1>
+      <div className="dash">
+        <h1 className="dash__title">Tableau de bord</h1>
         <p>{status === 'error' ? 'Données indisponibles.' : 'Chargement des données…'}</p>
       </div>
     );
@@ -30,13 +32,24 @@ export default function Dashboard() {
   const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 
   return (
-    <div className="container dash">
+    <div className="dash">
       <header className="dash__head">
-        <h1>Tableau de bord</h1>
-        <p className="dash__lead">
-          Chaque visualisation s’appuie sur les <strong>données publiques</strong> de Toulouse.
-          Pour chacune : une question concrète et une action possible.
-        </p>
+        <div className="dash__intro">
+          <div className="dash__intro-text">
+            <h1 className="dash__title">Tableau de bord</h1>
+            <p className="dash__lead">
+              Chaque visualisation s’appuie sur les <strong>données publiques</strong> de Toulouse.
+              Pour chacune : une question concrète et une action possible.
+            </p>
+          </div>
+          <div className="dash__intro-media">
+            <img
+              className="illus"
+              src={`${BASE}assets/v2/illustrations/souffler-parc-etirements.webp`}
+              alt="Personne qui s’étire au calme dans un parc arboré"
+            />
+          </div>
+        </div>
         <div className="dash__totaux">
           <Stat value={fmt(stats.totaux.bouger)} label="équipements sportifs" to="/explorer?cat=bouger" />
           <Stat value={fmt(stats.totaux.souffler)} label="espaces verts recensés" to="/explorer?cat=souffler" />

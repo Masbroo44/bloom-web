@@ -1,117 +1,203 @@
+/* Tableau de bord — Figma V2 · W06 (desktop) / W10 (mobile). Chaque figure =
+   une question citoyenne + un graphique Chart.js sur données réelles + une action.
+   Jetons --bloom-* ; chiffres-clés en Belleza (lecture), titres en Yeseva. */
+
 .dash {
-  padding: 2rem 0 3.5rem;
+  width: min(1120px, 100% - 32px);
+  margin-inline: auto;
+  padding-block: 44px 56px;
 }
-.dash__head {
-  margin-bottom: 1.6rem;
+
+.illus {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--bloom-radius-card);
+}
+
+/* ---- Intro + indicateurs ---- */
+.dash__intro {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.dash__intro-text {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bloom-space-6);
+}
+.dash__title {
+  margin: 0;
+  font-family: var(--bloom-font-title);
+  font-weight: 400;
+  font-size: var(--bloom-fs-title-xl); /* 28px */
+  line-height: 1.25;
+  color: var(--bloom-vert-bloom);
 }
 .dash__lead {
-  color: var(--ink-soft);
-  max-width: 66ch;
+  margin: 0;
+  font-size: var(--bloom-fs-body);
+  line-height: 1.65;
+  color: var(--bloom-texte-secondaire);
 }
+.dash__lead strong {
+  font-weight: 400;
+  color: var(--bloom-texte-fort);
+}
+.dash__intro-media {
+  flex-shrink: 0;
+  width: 266px;
+  max-width: 100%;
+}
+
 .dash__totaux {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.8rem;
-  margin-top: 1rem;
+  gap: 16px;
+  margin-top: 36px;
 }
 .dash-stat {
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
-  padding: 1rem 1.1rem;
-  background: var(--vert-clair);
-  border-radius: var(--r-md);
+  gap: var(--bloom-space-1);
+  padding: 14px 18px;
+  min-height: 84px;
+  background: var(--bloom-vert-tendre);
+  border-radius: var(--bloom-radius-4xl);
   text-decoration: none;
-  color: var(--vert-fonce);
+  color: var(--bloom-vert-bloom);
 }
 .dash-stat:hover {
   filter: brightness(0.97);
 }
-/* Chiffre-clé = information, en police de lecture (Belleza), pas en Yeseva */
 .dash-stat__v {
-  font-size: 1.7rem;
-  font-weight: 400;
-  line-height: 1.1;
+  font-family: var(--bloom-font-body);
+  font-size: var(--bloom-fs-title-xl); /* 28px */
+  line-height: 1.15;
 }
 .dash-stat__l {
-  font-size: 0.92rem;
-  color: var(--ink);
+  font-size: var(--bloom-fs-body);
+  color: var(--bloom-texte-fort);
 }
 
+/* ---- Grille de visualisations ---- */
 .dash__grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.2rem;
+  gap: 16px;
+  margin-top: 16px;
 }
 .chartfig {
   margin: 0;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  padding: 1.2rem;
+  background: var(--bloom-blanc);
+  border: 1px solid var(--bloom-bordure);
+  border-radius: var(--bloom-radius-card-lg); /* 22px */
+  padding: 19px;
   display: flex;
   flex-direction: column;
-  min-width: 0; /* permet au graphique de se réduire (évite le débordement à 320px) */
-}
-.chartfig__canvas canvas {
-  max-width: 100%;
+  min-width: 0;
 }
 .chartfig__q {
-  margin-bottom: 0.7rem;
+  margin: 0 0 12px;
+  font-family: var(--bloom-font-title);
+  font-weight: 400;
+  font-size: var(--bloom-fs-title-sm); /* 20px */
+  line-height: 1.25;
+  color: var(--bloom-vert-bloom);
 }
 .chartfig__canvas {
   position: relative;
   width: 100%;
 }
+.chartfig__canvas canvas {
+  max-width: 100%;
+}
 .chartfig__cap {
-  margin-top: 0.8rem;
-  font-size: 0.9rem;
-  color: var(--ink-soft);
-  line-height: 1.45;
+  margin-top: 12px;
+  font-size: var(--bloom-fs-body);
+  color: var(--bloom-texte-secondaire);
+  line-height: 1.5;
 }
 .chartfig__action {
-  margin: 0.6rem 0 0;
-  font-size: 0.95rem;
-  color: var(--vert-fonce);
-  background: var(--surface-2);
-  padding: 0.5rem 0.7rem;
-  border-radius: var(--r-sm);
+  margin: 12px 0 0;
+  min-height: 44px;
+  padding: 11px 12px;
+  font-size: var(--bloom-fs-body);
+  color: var(--bloom-vert-bloom);
+  background: var(--bloom-fond-vert-pale-3);
+  border: 1px solid var(--bloom-bordure);
+  border-radius: var(--bloom-radius-md);
+  line-height: 1.5;
 }
 .chartfig__action a {
-  color: var(--bleu);
+  color: var(--bloom-vert-bloom);
+  text-underline-offset: 2px;
 }
 
-/* La première figure (familles) prend toute la largeur */
+/* La première figure (familles d'équipements) prend toute la largeur. */
 .dash__grid > .chartfig:first-child {
   grid-column: 1 / -1;
 }
 
+/* ---- Sources ---- */
 .dash__sources {
-  margin-top: 2.2rem;
-  padding-top: 1.4rem;
-  border-top: 1px solid var(--line);
+  margin-top: 32px;
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.dash__sources h2 {
+  margin: 0;
+  font-family: var(--bloom-font-title);
+  font-weight: 400;
+  font-size: var(--bloom-fs-title-md); /* 22px */
+  color: var(--bloom-vert-bloom);
 }
 .dash__sources p {
-  color: var(--ink-soft);
-  font-size: 0.92rem;
+  margin: 0;
+  color: var(--bloom-texte-secondaire);
+  font-size: var(--bloom-fs-body);
+  line-height: 1.5;
 }
 .dash__dedup {
-  background: var(--surface-2);
-  padding: 0.6rem 0.8rem;
-  border-radius: var(--r-sm);
-  border-left: 3px solid var(--bleu);
+  background: var(--bloom-fond-vert-pale-3);
+  padding: 14px;
+  border-radius: var(--bloom-radius-md);
+  border-left: 2px solid var(--bloom-sarcelle);
 }
 .dash__sources ul {
-  padding-left: 1.1rem;
+  margin: 0;
+  padding-left: 1.2rem;
   display: grid;
-  gap: 0.35rem;
+  gap: 8px;
 }
 .dash__sources li {
-  font-size: 0.92rem;
-  color: var(--ink);
+  font-size: var(--bloom-fs-body);
+  color: var(--bloom-texte-secondaire);
+  line-height: 1.5;
+}
+.dash__sources li a {
+  color: var(--bloom-sarcelle-fonce);
+}
+
+@media (max-width: 860px) {
+  .dash__intro {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+  .dash__intro-media {
+    width: 100%;
+  }
 }
 
 @media (max-width: 760px) {
+  .dash {
+    padding-block: 36px 40px;
+  }
   .dash__grid {
     grid-template-columns: 1fr;
   }
