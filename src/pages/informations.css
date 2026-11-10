@@ -1,53 +1,157 @@
+/* Informations — Figma V2 · W22 (desktop) / W18 (mobile). Colonne de lecture
+   étroite (770 px). Vignette Pousse « intello » autorisée (page utilitaire). */
+
 .infos {
-  padding: 2rem 0 3rem;
-  max-width: 760px;
+  width: min(770px, 100% - 32px);
+  margin-inline: auto;
+  padding-block: 40px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.infos strong {
+  font-weight: 400; /* Belleza : un seul graisse, comme la maquette */
+}
+
+/* ---- Intro + vignette ---- */
+.infos__intro {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.infos__intro-text {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bloom-space-4);
 }
 .infos__title {
-  margin-bottom: 1.2rem;
+  margin: 0;
+  font-family: var(--bloom-font-title);
+  font-weight: 400;
+  font-size: var(--bloom-fs-title-xl); /* 28px */
+  line-height: 1.25;
+  color: var(--bloom-vert-bloom);
 }
+.infos__sub {
+  margin: 0;
+  font-size: var(--bloom-fs-body-lg); /* 18px */
+  line-height: 1.5;
+  color: var(--bloom-texte-fort);
+}
+.infos__vignette {
+  flex-shrink: 0;
+  width: 220px;
+  height: 220px;
+  background: var(--bloom-fond-sable);
+  border-radius: var(--bloom-radius-card);
+  display: grid;
+  place-items: center;
+}
+.infos__pousse {
+  height: 180px;
+  width: auto;
+}
+
+/* ---- Sections ---- */
 .infos__sec {
-  margin-bottom: 1.8rem;
-  scroll-margin-top: 90px; /* pour les ancres sous l'en-tête collant */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 .infos__sec h2 {
-  margin-bottom: 0.5rem;
+  margin: 0;
+  font-family: var(--bloom-font-title);
+  font-weight: 400;
+  font-size: var(--bloom-fs-title-md); /* 22px */
+  line-height: 1.25;
+  color: var(--bloom-vert-bloom);
 }
-.infos p {
-  color: var(--ink);
-  line-height: 1.55;
+.infos__sec p {
+  margin: 0;
+  font-size: var(--bloom-fs-body);
+  line-height: 1.65;
+  color: var(--bloom-texte-fort);
 }
-.infos__list,
-.infos__sources {
-  padding-left: 1.1rem;
+.infos__list {
+  margin: 0;
+  padding-left: 1.2rem;
   display: grid;
-  gap: 0.5rem;
-  margin: 0.6rem 0 1rem;
+  gap: 8px;
 }
-.infos__list li,
-.infos__sources li {
-  color: var(--ink);
-  line-height: 1.5;
+.infos__list li {
+  font-size: var(--bloom-fs-body);
+  line-height: 1.65;
+  color: var(--bloom-texte-fort);
+}
+.infos__list li a {
+  color: var(--bloom-sarcelle-fonce);
 }
 .infos__muted {
-  color: var(--ink-soft);
+  color: var(--bloom-texte-secondaire);
 }
 .infos code {
-  background: var(--surface-2);
-  padding: 0.05rem 0.35rem;
-  border-radius: 5px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
   font-size: 0.9em;
+  background: var(--bloom-fond-vert-pale);
+  padding: 1px 5px;
+  border-radius: var(--bloom-radius-sm);
 }
-.infos__todo {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 0.7rem 0.9rem;
-  color: var(--ink-soft);
-  font-size: 0.92rem;
+
+/* ---- Callout « Bouger ou souffler ? » ---- */
+.infos__callout {
+  background: var(--bloom-creme);
+  border-radius: var(--bloom-radius-2xl);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
+.infos__callout-title {
+  margin: 0;
+  font-family: var(--bloom-font-title);
+  font-weight: 400;
+  font-size: var(--bloom-fs-title-sm); /* 20px */
+  color: var(--bloom-vert-bloom);
+}
+.infos__callout-line {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--bloom-fs-body);
+  color: var(--bloom-texte-fort);
+}
+
 .infos__back {
-  margin-top: 1.5rem;
+  margin: 0;
 }
 .infos__back a {
-  color: var(--bleu);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--bloom-sarcelle-fonce);
   text-decoration: none;
+}
+.infos__back a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 680px) {
+  .infos {
+    padding-block: 32px 40px;
+  }
+  .infos__intro {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .infos__vignette {
+    width: 160px;
+    height: 160px;
+  }
+  .infos__pousse {
+    height: 128px;
+  }
 }

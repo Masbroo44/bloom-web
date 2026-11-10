@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useSearchParams, useParams } from 'react-router-dom';
+import { useSearchParams, useParams, useLocation, useNavigate } from 'react-router-dom';
 import { categoryOf } from '../lib/categories.js';
 import MapView from '../components/MapView.jsx';
 import SearchBar from '../components/SearchBar.jsx';
@@ -17,6 +17,9 @@ const RESULT_LIMIT = 80;
 export default function Explorer() {
   const { status, places, error } = useData();
   const { id: routeId } = useParams(); // /lieu/:id — ouverture directe d'une fiche
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const isCredits = pathname === '/credits'; // W26 : carte + fenêtre crédits ouverte
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [filters, setFilters] = useState(() => ({
@@ -32,7 +35,7 @@ export default function Explorer() {
   const [mapError, setMapError] = useState(null);
   const [geoMsg, setGeoMsg] = useState('');
   const [sheetOpen, setSheetOpen] = useState(true); // panneau (mobile)
-  const [infoOpen, setInfoOpen] = useState(false); // fenêtre informations et crédits
+  const [infoOpen, setInfoOpen] = useState(isCredits); // fenêtre informations et crédits
 
   // Garde l'URL ?cat= en phase avec le filtre catégorie (liens entrants depuis l'accueil).
   useEffect(() => {
@@ -165,7 +168,14 @@ export default function Explorer() {
         </div>
       </div>
 
-      {infoOpen ? <InfoCredits onClose={() => setInfoOpen(false)} /> : null}
+      {infoOpen ? (
+        <InfoCredits
+          onClose={() => {
+            setInfoOpen(false);
+            if (isCredits) navigate('/explorer', { replace: true });
+          }}
+        />
+      ) : null}
     </div>
   );
 }

@@ -25,7 +25,10 @@ export default function App() {
   // L'Explorer occupe tout l'écran (carte) : pas de pied de page, il a sa propre
   // entrée « Informations et crédits ».
   const showFooter =
-    pathname !== '/explorer' && pathname !== '/se-soigner' && !pathname.startsWith('/lieu/');
+    pathname !== '/explorer' &&
+    pathname !== '/se-soigner' &&
+    pathname !== '/credits' &&
+    !pathname.startsWith('/lieu/');
 
   return (
     <div className="app-shell">
@@ -40,6 +43,8 @@ export default function App() {
             <Route path="/explorer" element={<Explorer />} />
             <Route path="/lieu/:id" element={<Explorer />} />
             <Route path="/se-soigner" element={<SeSoigner />} />
+            {/* Crédits (W26) = carte + fenêtre « Informations et crédits » ouverte */}
+            <Route path="/credits" element={<Explorer />} />
             <Route path="/activites" element={<Activities />} />
             <Route path="/activites/:id" element={<ActivityDetail />} />
             {/* Routes V2 (le découpage V1 reste accessible via des redirections) */}
