@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="190" height="319.502" viewBox="0 0 190 319.502" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect id="Masque fondu (bord du cadre)" width="190" height="319.502" fill="url(#paint0_radial_0_95)"/>
+<defs>
+<radialGradient id="paint0_radial_0_95" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(43.25 115) scale(64)">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="0.5" stop-color="white" stop-opacity="0.65"/>
+<stop offset="1" stop-color="white"/>
+</radialGradient>
+</defs>
+</svg>

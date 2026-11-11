@@ -1,58 +1,164 @@
-import { NavLink, Link, useNavigate } from 'react-router-dom';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Wordmark } from './Logo.jsx';
-import { useAuth } from '../auth/AuthContext.jsx';
+import Icone from './Icone.jsx';
+import Vague from './Vague.jsx';
+import { useReglagesEntete } from './EnteteContext.jsx';
 
-// En-tête V2 : barre arrondie claire, logo noir à gauche, onglets en pastilles
-// (onglet actif = pastille vert Bloom), « Se connecter » à droite. Sur mobile, la
-// rangée d'onglets défile horizontalement : aucun bouton n'en masque un autre.
-const links = [
-  { to: '/', label: 'Projet', end: true },
-  { to: '/explorer', label: 'Explorer' },
-  { to: '/activites', label: 'Activités' },
-  { to: '/donnees', label: 'Données' },
+// En-tête V5. Desktop (W01–W20) : logo, 5 onglets, puis « Paramètres et données »
+// et « Télécharger l'app » à droite. Mobile (M00–M17) : logo (ou ←) et bouton ☰
+// qui ouvre le menu plein écran M00. Aucun bouton n'en recouvre un autre.
+
+const ONGLETS = [
+  { to: '/', label: 'Accueil', actif: (p) => p === '/' },
+  { to: '/explorer', label: 'Explorer', actif: (p) => p === '/explorer' || p.startsWith('/lieu/') || p === '/credits' },
+  { to: '/se-soigner', label: 'Se soigner', actif: (p) => p === '/se-soigner' || p.startsWith('/soin/') },
+  { to: '/activites', label: 'Activités', actif: (p) => p.startsWith('/activites') || p.startsWith('/partenaire') },
+  { to: '/infos', label: 'Infos', actif: (p) => p === '/infos' },
 ];
 
+// « Télécharger l'app » mène au bloc « L'application BLOOM » de l'accueil :
+// aucune application n'est publiée sur les stores.
+const LIEN_APP = '/#application';
+
 export default function Header() {
-  const { user, isAuth, signOut } = useAuth();
-  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const { surPhoto, surPhotoDesktop, retour, titre } = useReglagesEntete();
+  // Le menu mémorise la page où il a été ouvert : changer de page le referme.
+  const [menuOuvertSur, setMenuOuvertSur] = useState(null);
+  const menuOuvert = menuOuvertSur === pathname;
+  const boutonMenu = useRef(null);
+
+  const fermerMenu = useCallback(() => setMenuOuvertSur(null), []);
+  // ✕ ou Échap : on referme et on rend le focus au bouton ☰.
+  const fermerMenuEtRevenir = useCallback(() => {
+    setMenuOuvertSur(null);
+    boutonMenu.current?.focus();
+  }, []);
+
+  const classes = [
+    'entete',
+    surPhoto ? 'entete--photo-mobile' : '',
+    surPhotoDesktop ? 'entete--photo-desktop' : '',
+  ].join(' ');
 
   return (
-    <header className="topbar">
-      <div className="topbar__inner">
-        <Link to="/" className="topbar__brand" aria-label="Bloom — accueil">
-          <Wordmark height={36} />
+    <header className={classes}>
+      <div className="entete__barre">
+        {/* Mobile avec retour : ← à la place du logo (M03, M09…) */}
+        {retour ? (
+          <Link
+            to={retour.to}
+            className={`rond ${surPhoto ? 'rond--verre' : 'rond--blanc'} entete__retour`}
+            aria-label={retour.label}
+          >
+            <Icone nom="retour" />
+          </Link>
+        ) : null}
+        <Link to="/" className={`entete__logo ${retour ? 'entete__logo--desktop' : ''}`}>
+          <Wordmark className="entete__logo-grand" />
+          <Wordmark className="entete__logo-petit" largeur={74.76} hauteur={28.98} />
         </Link>
+        {titre ? <p className="entete__titre">{titre}</p> : null}
 
-        <nav className="topbar__nav" aria-label="Navigation principale">
-          {links.map((l) => (
-            <NavLink
-              key={l.to}
-              to={l.to}
-              end={l.end}
-              className={({ isActive }) => 'navpill' + (isActive ? ' navpill--on' : '')}
+        <nav className="entete__onglets" aria-label="Navigation principale">
+          {ONGLETS.map((o) => (
+            <Link
+              key={o.to}
+              to={o.to}
+              className="entete__onglet"
+              aria-current={o.actif(pathname) ? 'page' : undefined}
             >
-              {l.label}
-            </NavLink>
+              {o.label}
+            </Link>
           ))}
         </nav>
-
-        <div className="topbar__account">
-          {isAuth ? (
-            <button
-              type="button"
-              className="navpill"
-              onClick={signOut}
-              title={`${user.name} — se déconnecter`}
-            >
-              {user.name.split(' ')[0].slice(0, 11)}
-            </button>
-          ) : (
-            <button type="button" className="navpill" onClick={() => navigate('/connexion')}>
-              Se connecter
-            </button>
-          )}
+        <div className="entete__actions">
+          <NavLink to="/parametres" className="entete__action">
+            Paramètres et données
+          </NavLink>
+          <Link to={LIEN_APP} className="entete__action">
+            Télécharger l’app
+          </Link>
         </div>
+
+        <button
+          ref={boutonMenu}
+          type="button"
+          className={`rond ${surPhoto ? 'rond--verre' : 'rond--blanc'} entete__menu`}
+          aria-label="Ouvrir le menu"
+          aria-expanded={menuOuvert}
+          aria-controls="menu-mobile"
+          onClick={() => setMenuOuvertSur(pathname)}
+        >
+          <Icone nom="menu" />
+        </button>
       </div>
+
+      {menuOuvert ? (
+        <MenuMobile pathname={pathname} onFermer={fermerMenuEtRevenir} onChoisir={fermerMenu} />
+      ) : null}
     </header>
+  );
+}
+
+// Menu plein écran du web mobile (M00). ✕ referme, Échap aussi.
+function MenuMobile({ pathname, onFermer, onChoisir }) {
+  const boutonFermer = useRef(null);
+
+  useEffect(() => {
+    boutonFermer.current?.focus();
+    const surTouche = (e) => e.key === 'Escape' && onFermer();
+    document.addEventListener('keydown', surTouche);
+    // La page derrière ne défile pas tant que le menu est ouvert.
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', surTouche);
+      document.body.style.overflow = overflow;
+    };
+  }, [onFermer]);
+
+  return (
+    <div id="menu-mobile" className="menu-mobile" role="dialog" aria-modal="true" aria-label="Menu">
+      <Vague coin="haut-gauche" className="menu-mobile__vague-haut" />
+      <Vague coin="bas-droite" className="menu-mobile__vague-bas" />
+      <div className="menu-mobile__barre">
+        <Link to="/" className="entete__logo" onClick={onChoisir}>
+          <Wordmark largeur={74.76} hauteur={28.98} />
+        </Link>
+        <button
+          ref={boutonFermer}
+          type="button"
+          className="rond rond--plein"
+          aria-label="Fermer le menu"
+          onClick={onFermer}
+        >
+          <Icone nom="fermer" />
+        </button>
+      </div>
+      <nav className="menu-mobile__liens" aria-label="Menu principal">
+        {ONGLETS.map((o) => (
+          <Link
+            key={o.to}
+            to={o.to}
+            className="menu-mobile__lien"
+            aria-current={o.actif(pathname) ? 'page' : undefined}
+            onClick={onChoisir}
+          >
+            {o.label}
+          </Link>
+        ))}
+        <Link to="/parametres" className="menu-mobile__lien" onClick={onChoisir}>
+          Paramètres et données
+        </Link>
+        <Link to={LIEN_APP} className="menu-mobile__lien menu-mobile__lien--petit" onClick={onChoisir}>
+          Télécharger l’app
+        </Link>
+        <Link to="/partenaire" className="menu-mobile__lien menu-mobile__lien--petit" onClick={onChoisir}>
+          Espace partenaire
+        </Link>
+      </nav>
+    </div>
   );
 }

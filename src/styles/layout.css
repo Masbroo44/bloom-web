@@ -1,79 +1,19 @@
-/* Structure générale + en-tête V2. Un seul code responsive : la barre d'onglets
-   défile horizontalement quand l'espace manque, sans jamais masquer un bouton. */
+/* Structure générale V5 : fond Aurore, en-tête, menu mobile ☰, pied de page,
+   décor « vague ». Un seul code responsive : au-dessus de 960 px on suit les
+   frames desktop (1440), en dessous les frames mobiles (390). */
 
 .app-shell {
+  position: relative; /* repère des vagues décoratives */
   display: flex;
   flex-direction: column;
-  min-height: 100%;
-  background: var(--bloom-fond-papier);
-}
-
-/* En-tête : barre arrondie claire (Figma V2 · W00/W11), collante en haut. */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: var(--bloom-fond-papier);
-  padding: 10px clamp(12px, 4vw, 80px) 2px;
-}
-.topbar__inner {
-  max-width: 1280px;
-  margin-inline: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 72px;
-  background: var(--bloom-fond-vert-pale);
-  border: 1px solid var(--bloom-bordure);
-  border-radius: var(--bloom-radius-sheet-lg); /* 28px */
-  padding: 0 20px;
-}
-.topbar__brand {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-}
-.topbar__nav {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.topbar__account {
-  flex-shrink: 0;
-}
-
-/* Pastille de navigation (onglet). Onglet actif = pastille vert Bloom. */
-.navpill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  min-width: 128px;
-  height: 44px;
-  padding: 0 12px;
-  border-radius: var(--bloom-radius-card-lg); /* 22px */
-  border: 1px solid var(--bloom-vert-bloom);
-  background: var(--bloom-blanc);
-  color: var(--bloom-vert-bloom);
-  font-family: var(--bloom-font-body);
-  font-size: var(--bloom-fs-body);
-  line-height: 1.5;
-  text-decoration: none;
-  white-space: nowrap;
-  flex-shrink: 0;
-  cursor: pointer;
-}
-.navpill:hover:not(.navpill--on) {
-  background: var(--bloom-fond-vert-pale-3);
-}
-.navpill--on {
-  background: var(--bloom-vert-bloom);
-  color: var(--bloom-blanc);
-  border-color: var(--bloom-vert-bloom);
+  min-height: 100vh;
+  overflow-x: clip; /* une vague qui dépasse ne crée pas de défilement horizontal */
+  background: var(--fond-aurore) center top / cover no-repeat, var(--fond-page);
 }
 
 .app-main {
+  position: relative;
+  z-index: 1;
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
@@ -84,40 +24,376 @@
   flex: 1;
   display: grid;
   place-items: center;
-  color: var(--bloom-texte-secondaire);
   padding: 3rem 0;
+  color: var(--texte-doux);
 }
 
-/* Dès que la barre complète ne tient plus, les onglets gardent leur taille et
-   défilent horizontalement au lieu de déborder ou de se chevaucher. */
-@media (max-width: 900px) {
-  .topbar__nav {
-    flex: 1 1 auto;
-    min-width: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x proximity;
+/* ------------------------------------------------------------------ *
+ * En-tête desktop (frame « Navigation », 1440 × 88)
+ * ------------------------------------------------------------------ */
+.entete {
+  position: relative;
+  z-index: 20;
+  background: var(--fond-entete);
+}
+.entete__barre {
+  display: grid;
+  grid-template-columns: 340px auto 1fr; /* logo à 80 px, onglets à 420 px */
+  align-items: center;
+  height: 88px;
+  padding: 0 var(--marge-page);
+}
+.entete__logo {
+  display: inline-flex;
+  align-self: start;
+  margin-top: 20px;
+  color: var(--texte-accent);
+  text-decoration: none;
+}
+.entete__logo-petit,
+.entete__retour,
+.entete__titre,
+.entete__menu {
+  display: none;
+}
+.entete__onglets {
+  display: flex;
+  gap: var(--espace-8);
+}
+.entete__onglet {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible-min);
+  padding: 10px 16px;
+  border-radius: var(--rayon-carte);
+  color: var(--texte);
+  font: var(--texte-corps-fort);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.entete__onglet[aria-current='page'] {
+  background: var(--fond-accent);
+  color: var(--sur-accent);
+}
+.entete__actions {
+  display: flex;
+  justify-self: end;
+  gap: 20px;
+}
+.entete__action {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible-min);
+  color: var(--texte-accent);
+  font: var(--texte-corps-fort);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Accueil desktop (W01) : en-tête transparent posé sur la photo */
+.entete--photo-desktop {
+  position: absolute;
+  inset: 0 0 auto;
+  background: transparent;
+}
+.entete--photo-desktop .entete__logo,
+.entete--photo-desktop .entete__onglet,
+.entete--photo-desktop .entete__action {
+  color: var(--couleur-creme);
+}
+.entete--photo-desktop .entete__onglet[aria-current='page'] {
+  background: var(--couleur-creme);
+  color: var(--couleur-vert-bloom);
+}
+
+.entete__onglet:hover:not([aria-current='page']),
+.entete__action:hover {
+  text-decoration: underline;
+}
+
+/* Écrans intermédiaires : on resserre sans rien masquer */
+@media (max-width: 1279px) {
+  .entete__barre {
+    grid-template-columns: auto auto 1fr;
+    gap: 24px;
+    padding: 0 clamp(24px, 4vw, 80px);
   }
-  .topbar__nav::-webkit-scrollbar {
+  .entete__onglet {
+    padding-inline: 12px;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * En-tête mobile (M01–M17) : logo ou ←, titre éventuel, bouton ☰
+ * ------------------------------------------------------------------ */
+@media (max-width: 959px) {
+  .entete {
+    background: transparent;
+  }
+  .entete__barre {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--espace-12);
+    height: 76px;
+    padding: 16px 16px 0;
+  }
+  .entete__onglets,
+  .entete__actions,
+  .entete__logo-grand,
+  .entete__logo--desktop {
+    display: none;
+  }
+  .entete__logo {
+    margin-top: 6px;
+  }
+  .entete__logo-petit,
+  .entete__menu,
+  .entete__retour {
+    display: inline-flex;
+  }
+  .entete__titre {
+    display: block;
+    flex: 1 1 auto;
+    margin-top: 10px;
+    font: var(--texte-titre-m);
+    color: var(--texte);
+    text-align: center;
+  }
+  /* L'en-tête passe par-dessus la photo du haut (M01, M03, M05…) */
+  .entete--photo-mobile {
+    position: absolute;
+    inset: 0 0 auto;
+  }
+  .entete--photo-mobile .entete__logo {
+    color: var(--couleur-creme);
+  }
+  /* Sur mobile, la photo de l'accueil reste sous l'en-tête comme sur desktop */
+  .entete--photo-desktop:not(.entete--photo-mobile) {
+    position: relative;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Menu ☰ plein écran (M00)
+ * ------------------------------------------------------------------ */
+.menu-mobile {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow-y: auto;
+  background: var(--fond-aurore-mobile) center top / cover no-repeat, var(--fond-page);
+}
+.menu-mobile__barre {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 16px;
+}
+.menu-mobile__barre .entete__logo {
+  margin-top: 6px;
+}
+.menu-mobile__liens {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 58px 24px 40px; /* premier texte à 140 px du haut, comme M00 */
+}
+/* Les marges internes portent chaque lien à 44 px de haut sans changer
+   l'espacement visible de Figma (22 px entre les textes). */
+.menu-mobile__lien {
+  padding: 6px 0;
+  color: var(--texte-accent);
+  font: var(--texte-titre-l);
+  text-decoration: none;
+}
+.menu-mobile__lien--petit {
+  margin-top: -4px;
+  padding: 10px 0;
+  font: var(--texte-corps-fort);
+}
+.menu-mobile__lien--petit + .menu-mobile__lien--petit {
+  margin-top: -8px;
+}
+
+/* ------------------------------------------------------------------ *
+ * Pied de page (frame « Pied de page », 1440 × 261) — desktop seulement
+ * ------------------------------------------------------------------ */
+.pied {
+  position: relative;
+  z-index: 1;
+  padding: 0 var(--marge-page);
+  background: var(--fond-pied);
+}
+.pied__grille {
+  display: grid;
+  grid-template-columns: 480fr 393fr 407fr; /* colonnes à 80, 560 et 953 px */
+  max-width: var(--largeur-contenu);
+  margin: 0 auto;
+  padding: 48px 0 14px;
+  border-top: 1px solid var(--filet);
+}
+.pied__logo {
+  display: inline-flex;
+  color: var(--texte-accent);
+}
+.pied__liens {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 18px;
+}
+.pied__lien {
+  color: var(--texte-doux);
+  font: 500 14px/26px var(--police);
+  text-decoration: none;
+}
+.pied__lien:hover {
+  text-decoration: underline;
+}
+.pied__lien--partenaire {
+  margin-top: 8px;
+}
+.pied__devise {
+  font: 500 14px/22px var(--police);
+  color: var(--texte-doux);
+}
+.pied__app {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.pied__app-titre {
+  font: 800 28px/normal var(--police);
+  color: var(--texte-fort);
+}
+
+@media (max-width: 1279px) {
+  .pied {
+    padding: 0 clamp(24px, 4vw, 80px);
+  }
+  .pied__grille {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .pied__app {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 959px) {
+  .pied {
     display: none;
   }
 }
 
-@media (max-width: 600px) {
-  .topbar {
-    padding: 10px 12px 2px;
-  }
-  .topbar__inner {
-    gap: 8px;
-    padding: 0 10px;
-  }
-  .topbar__nav {
-    gap: 8px;
-  }
-  /* Pastilles ajustées au contenu sur petit écran (comme la maquette mobile). */
-  .navpill {
-    min-width: auto;
-    padding: 0 14px;
+/* ------------------------------------------------------------------ *
+ * Badges stores (visuels, non cliquables)
+ * ------------------------------------------------------------------ */
+.badges-stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-12);
+}
+.badge-store {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-12);
+  height: 60px;
+  padding: 0 18px;
+  border-radius: var(--rayon-petit);
+  background: var(--couleur-noir);
+  color: var(--couleur-blanc);
+}
+.badge-store__texte {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+}
+.badge-store__petit {
+  font: 400 16px/normal var(--police);
+}
+.badge-store__grand {
+  font: 800 20px/normal var(--police);
+}
+
+/* ------------------------------------------------------------------ *
+ * Vague décorative (150 × 220, fondue aux extrémités par deux masques)
+ * ------------------------------------------------------------------ */
+.vague {
+  position: absolute;
+  z-index: 0;
+  width: 150px;
+  height: 220px;
+  pointer-events: none;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+.vague img {
+  position: absolute;
+  max-width: none;
+}
+.vague--haut-droite {
+  mask-position: -80px 0, -40px 0;
+  mask-size: 240px 300px, 200px 260px;
+  -webkit-mask-position: -80px 0, -40px 0;
+  -webkit-mask-size: 240px 300px, 200px 260px;
+}
+.vague--haut-droite-mobile {
+  mask-position: -80px -10px, -40px -10px;
+  mask-size: 234px 310px, 194px 270px;
+  -webkit-mask-position: -80px -10px, -40px -10px;
+  -webkit-mask-size: 234px 310px, 194px 270px;
+}
+.vague--haut-droite img,
+.vague--haut-droite-mobile img {
+  inset: -8.86% -11.67% 0 0;
+}
+.vague--bas-gauche {
+  mask-position: 0 -80px, 0 -40px;
+  mask-size: 230px 399.502px, 190px 319.502px;
+  -webkit-mask-position: 0 -80px, 0 -40px;
+  -webkit-mask-size: 230px 399.502px, 190px 319.502px;
+}
+.vague--bas-gauche img {
+  inset: 0 0 -8.86% -11.67%;
+}
+.vague--haut-gauche {
+  mask-position: -4px -10px, -4px -10px;
+  mask-size: 234px 310px, 194px 270px;
+  -webkit-mask-position: -4px -10px, -4px -10px;
+  -webkit-mask-size: 234px 310px, 194px 270px;
+}
+.vague--haut-gauche img {
+  inset: -8.86% 0 0 -11.67%;
+}
+.vague--bas-droite {
+  mask-position: -80px -80px, -40px -40px;
+  mask-size: 234px 310px, 194px 270px;
+  -webkit-mask-position: -80px -80px, -40px -40px;
+  -webkit-mask-size: 234px 310px, 194px 270px;
+}
+.vague--bas-droite img {
+  inset: 0 -11.67% -8.86% 0;
+}
+
+/* Vagues du menu M00 */
+.menu-mobile__vague-haut {
+  top: -30px;
+  left: -36px;
+}
+.menu-mobile__vague-bas {
+  right: -36px;
+  bottom: -30px;
+}
+
+@media (max-width: 959px) {
+  .app-shell {
+    background-image: var(--fond-aurore-mobile);
   }
 }

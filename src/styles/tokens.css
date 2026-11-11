@@ -1,235 +1,115 @@
 /* ------------------------------------------------------------------ *
- * BLOOM V2 — jetons de design (design tokens)
- * Source : references/assets-v2/design-tokens.css (relevés dans Figma,
- * page « V2 après conseils »). Polices auto-hébergées (pas de Google Fonts).
- * Aucune couleur en dur dans les pages : utiliser ces variables --bloom-*.
+ * BLOOM V5 « Aurore » — jetons de design (design tokens)
+ * Source : Figma, page « V5 Aurore » (fichier tdQoId8NnZFO3otCIjyTro).
+ *  - couleurs, rayons, espaces : collection de variables « BLOOM V3 »
+ *  - textes : styles « V3/… » (Nunito)
+ *  - ombres : styles d'effet « V3/Ombre douce » et « V3/Givré »
+ * Règle : aucune couleur en dur dans les composants, seulement ces variables.
  * ------------------------------------------------------------------ */
 
 :root {
-  /* Palette de marque */
-  --bloom-noir: #111111;
-  --bloom-vert-bloom: #125b4a;
-  --bloom-vert-moyen: #549f71;
-  --bloom-vert-tendre: #c1e4a0;
-  --bloom-creme: #fbf3e8;
-  --bloom-vert-gris: #8fa092; /* non utilisée dans les maquettes V2 */
-  --bloom-peche: #f7c59f; /* non utilisée dans les maquettes V2 */
-  --bloom-orange: #ee7a2f; /* accent seulement, jamais du texte */
+  /* ---- Couleurs de la marque (variables Figma « couleur/… ») ---- */
+  --couleur-noir: #111111;
+  --couleur-vert-bloom: #125b4a;
+  --couleur-vert-moyen-decor: #549f71;
+  --couleur-vert-tendre: #c1e4a0;
+  --couleur-creme: #fbf3e8;
+  --couleur-texte-secondaire: #5e6b64;
+  --couleur-blanc: #ffffff;
+  --couleur-ligne: #e4dccf;
 
-  /* Couleurs d'interface relevées dans Figma */
-  --bloom-blanc: #ffffff;
-  --bloom-texte-fort: #142d25;
-  --bloom-texte-secondaire: #52665b;
-  --bloom-texte-tertiaire: #3f4e47;
-  --bloom-texte-discret: #5e6b64;
-  --bloom-sarcelle: #238485;
-  --bloom-sarcelle-fonce: #1e6f70; /* sarcelle sûre pour texte courant (AA) */
-  --bloom-sarcelle-clair: #62b8ba;
-  --bloom-sarcelle-fond: #ddf1f1;
-  --bloom-fond-vert-pale: #f1f4ec;
-  --bloom-fond-vert-pale-2: #f1f3ec;
-  --bloom-fond-vert-pale-3: #edf3ec;
-  --bloom-fond-vert-pale-4: #ecf3ed;
-  --bloom-fond-app: #f5f8f3;
-  --bloom-fond-vert-tendre-pale: #e6f4d6;
-  --bloom-fond-papier: #fafaf7;
-  --bloom-fond-papier-2: #fbf8ef;
-  --bloom-fond-sable: #f1e6d3;
-  --bloom-bordure: #e5eae0;
-  --bloom-bordure-2: #e8e8e8;
-  --bloom-bordure-3: #c9d3cc;
-  --bloom-bordure-4: #c7d6cc;
-  --bloom-bordure-5: #d0d7d0;
-  --bloom-bordure-app: #d6e2da;
-  --bloom-gris-vert-inactif: #9aa8a0;
-  --bloom-erreur: #a3341f;
-  --bloom-erreur-fonce: #a1262c;
-  --bloom-erreur-fond: #fbe9e4;
-  --bloom-gris-legende: #777777;
-  --bloom-voile-carte: rgba(18, 61, 50, 0.3);
-  --bloom-blanc-translucide: rgba(255, 255, 255, 0.93);
+  /* ---- Couleurs relevées dans les frames (hors variables) ---- */
+  --couleur-encre: #142d25; /* titres du bloc app (primitive/ink) */
+  --couleur-sable: #f1e6d3; /* fond du bloc « L'application BLOOM » */
+  --couleur-separateur: rgba(18, 92, 74, 0.12); /* filet du pied de page */
+  --couleur-verre-sombre: rgba(17, 17, 17, 0.35); /* boutons ronds sur photo */
+  --couleur-vert-pale: #ddefcb; /* étiquette « Clair », pastille d'icône */
+  --couleur-givre-clair: rgba(255, 255, 255, 0.52); /* carte givrée claire */
+  --couleur-givre-sombre: rgba(17, 17, 17, 0.32); /* carte givrée sombre */
+  --couleur-bord-givre: rgba(255, 255, 255, 0.3);
 
-  /* Typographie */
-  --bloom-font-title: 'Yeseva One', Georgia, serif;
-  --bloom-font-body: 'Belleza', 'Helvetica Neue', Arial, sans-serif;
-  --bloom-fs-body: 1rem; /* 16px */
-  --bloom-fs-body-lg: 1.125rem; /* 18px */
-  --bloom-fs-lead: 1.5rem; /* 24px */
-  --bloom-fs-caption: 0.75rem; /* 12px */
-  --bloom-fs-caption-xs: 0.6875rem; /* 11px */
-  --bloom-fs-title-xs: 1.125rem; /* 18px */
-  --bloom-fs-title-sm: 1.25rem; /* 20px */
-  --bloom-fs-title-md: 1.375rem; /* 22px */
-  --bloom-fs-title-lg: 1.5rem; /* 24px */
-  --bloom-fs-title-xl: 1.75rem; /* 28px */
-  --bloom-fs-title-2xl: 1.875rem; /* 30px */
-  --bloom-fs-title-3xl: 2.125rem; /* 34px */
-  --bloom-fs-title-4xl: 2.25rem; /* 36px */
-  --bloom-fs-title-hero: 2.75rem; /* 44px */
-  --bloom-lh-body: 1.4;
-  --bloom-lh-title: 1.15;
+  /* ---- Rayons (variables « rayon/… ») ---- */
+  --rayon-pilule: 999px;
+  --rayon-carte: 20px;
+  --rayon-petit: 12px;
+  --rayon-bloc: 24px; /* grands blocs (bloc app, carte activités mobile) */
+  --rayon-photo: 28px; /* carte photo « Activités de la semaine » */
+  --rayon-rond: 22px; /* boutons ronds 44 px */
+  --rayon-ligne: 16px; /* composant « Ligne de liste » */
 
-  /* Rayons */
-  --bloom-radius-xs: 3px;
-  --bloom-radius-sm: 4px;
-  --bloom-radius-md: 8px;
-  --bloom-radius-lg: 10px;
-  --bloom-radius-xl: 12px;
-  --bloom-radius-2xl: 14px;
-  --bloom-radius-3xl: 15px;
-  --bloom-radius-4xl: 16px;
-  --bloom-radius-card: 20px;
-  --bloom-radius-pill: 21px;
-  --bloom-radius-card-lg: 22px;
-  --bloom-radius-panel: 24px;
-  --bloom-radius-sheet: 26px;
-  --bloom-radius-sheet-lg: 28px;
-  --bloom-radius-blob: 32px;
-  --bloom-radius-full: 9999px;
+  /* ---- Espaces (variables « espace/… ») ---- */
+  --espace-8: 8px;
+  --espace-12: 12px;
+  --espace-16: 16px;
+  --espace-24: 24px;
+  --marge-page: 80px; /* marge latérale desktop (frames 1440) */
+  --largeur-contenu: 1280px;
 
-  /* Espacements */
-  --bloom-space-1: 2px;
-  --bloom-space-2: 4px;
-  --bloom-space-3: 6px;
-  --bloom-space-4: 8px;
-  --bloom-space-5: 10px;
-  --bloom-space-6: 12px;
-  --bloom-space-7: 14px;
-  --bloom-space-8: 16px;
-  --bloom-space-9: 20px;
-  --bloom-space-10: 28px;
-  --bloom-space-11: 32px;
-  --bloom-space-12: 40px;
-  --bloom-space-13: 56px;
-  --bloom-space-14: 80px;
-  --bloom-space-15: 160px;
+  /* ---- Ombres et verre dépoli ---- */
+  --ombre-douce: 0 8px 24px rgba(18, 91, 74, 0.18); /* V3/Ombre douce */
+  --ombre-givre: 0 6px 20px rgba(17, 17, 17, 0.12); /* V3/Givré (ombre) */
+  --flou-givre: blur(12px); /* V3/Givré (flou d'arrière-plan 24 dans Figma) */
 
-  --bloom-tap-min: 44px;
-  --bloom-border-hairline: 1px solid var(--bloom-bordure);
+  /* ---- Typographie : Nunito partout (styles « V3/… ») ---- */
+  --police: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --texte-titre-web: 800 56px/64px var(--police);
+  --texte-titre-xl: 800 34px/40px var(--police);
+  --texte-titre-l: 800 26px/32px var(--police);
+  --texte-titre-m: 700 20px/26px var(--police);
+  --texte-corps: 400 16px/24px var(--police);
+  --texte-corps-fort: 600 16px/24px var(--police);
+  --texte-petit: 500 14px/20px var(--police);
+  --texte-petit-fort: 700 14px/20px var(--police);
+  --texte-libelle: 600 12px/16px var(--police);
 
-  /* Couleurs par catégorie (puces, filtres, marqueurs) */
-  --bloom-cat-bouger: var(--bloom-sarcelle-fonce);
-  --bloom-cat-souffler: var(--bloom-vert-moyen);
-  --bloom-cat-manger: var(--bloom-vert-bloom);
-  --bloom-cat-soin: var(--bloom-erreur);
+  /* ---- Accessibilité ---- */
+  --cible-min: 44px; /* zone cliquable minimale */
+  --focus: 3px solid var(--couleur-vert-bloom);
+
+  /* ---- Rôles (ce que les composants utilisent) : mode clair ---- */
+  --fond-page: var(--couleur-creme);
+  --fond-aurore: url('/assets/v5/fonds/aurore-clair-desktop.jpg');
+  --fond-aurore-mobile: url('/assets/v5/fonds/aurore-clair-mobile.jpg');
+  --fond-entete: var(--couleur-creme);
+  --fond-pied: var(--couleur-creme);
+  --surface: var(--couleur-blanc); /* cartes, champs, bulles */
+  --surface-sable: var(--couleur-sable);
+  --surface-givree: var(--couleur-givre-clair);
+  --texte: var(--couleur-noir);
+  --texte-fort: var(--couleur-encre);
+  --texte-doux: var(--couleur-texte-secondaire);
+  --texte-accent: var(--couleur-vert-bloom); /* liens, libellés verts */
+  --fond-accent: var(--couleur-vert-bloom); /* boutons pleins, onglet actif */
+  --sur-accent: var(--couleur-creme);
+  --bordure: var(--couleur-ligne);
+  --filet: var(--couleur-separateur);
+  --ombre: var(--ombre-douce);
+
+  color-scheme: light;
 }
 
-/* Polices auto-hébergées (licence SIL OFL 1.1, cf. references/assets-v2/fonts/) */
-@font-face {
-  font-family: 'Belleza';
-  src:
-    url('/assets/v2/fonts/Belleza-Regular.woff2') format('woff2'),
-    url('/assets/v2/fonts/Belleza-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Yeseva One';
-  src:
-    url('/assets/v2/fonts/YesevaOne-Regular.woff2') format('woff2'),
-    url('/assets/v2/fonts/YesevaOne-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
+/* Le soir : on suit le mode sombre du système (prefers-color-scheme), sans
+   calcul de coucher du soleil. Référence Figma : écran A11n + note dev « Soir :
+   suit le mode sombre du téléphone » et les fonds « aurore-sombre ».
+   Les surfaces deviennent du verre sombre, le texte passe en crème. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond-page: var(--couleur-noir);
+    --fond-aurore: url('/assets/v5/fonds/aurore-sombre-desktop.jpg');
+    --fond-aurore-mobile: url('/assets/v5/fonds/aurore-sombre-mobile.jpg');
+    --fond-entete: rgba(17, 17, 17, 0.32);
+    --fond-pied: rgba(17, 17, 17, 0.32);
+    --surface: rgba(17, 17, 17, 0.32);
+    --surface-sable: rgba(17, 17, 17, 0.32);
+    --surface-givree: var(--couleur-givre-sombre);
+    --texte: var(--couleur-creme);
+    --texte-fort: var(--couleur-creme);
+    --texte-doux: rgba(251, 243, 232, 0.78);
+    --texte-accent: var(--couleur-creme);
+    --filet: rgba(251, 243, 232, 0.16);
+    --ombre: var(--ombre-givre);
+    --focus: 3px solid var(--couleur-vert-tendre);
 
-/* ------------------------------------------------------------------ *
- * Composants réutilisables V2 (boutons, puces, cartes, illustrations)
- * ------------------------------------------------------------------ */
-
-.bloom-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--bloom-space-4);
-  min-height: 52px;
-  padding: 0 20px;
-  border-radius: var(--bloom-radius-sheet); /* 26px, boutons pleine largeur V2 */
-  border: 1px solid var(--bloom-vert-bloom);
-  font-family: var(--bloom-font-body);
-  font-size: var(--bloom-fs-body);
-  line-height: 1.2;
-  text-align: center;
-  text-decoration: none;
-  cursor: pointer;
-}
-.bloom-btn--primary {
-  background: var(--bloom-vert-bloom);
-  color: var(--bloom-blanc);
-}
-.bloom-btn--primary:hover {
-  background: #0e4a3c;
-}
-.bloom-btn--secondary {
-  background: var(--bloom-blanc);
-  color: var(--bloom-vert-bloom);
-}
-.bloom-btn--secondary:hover {
-  background: var(--bloom-fond-vert-pale-3);
-}
-
-/* Pastille de navigation / filtre */
-.bloom-chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--bloom-space-3);
-  min-height: var(--bloom-tap-min); /* 44px cliquable (42 visuels dans Figma) */
-  padding: 0 14px;
-  border-radius: var(--bloom-radius-card-lg); /* 22px */
-  border: 1px solid var(--bloom-vert-bloom);
-  background: var(--bloom-blanc);
-  color: var(--bloom-vert-bloom);
-  font-family: var(--bloom-font-body);
-  font-size: var(--bloom-fs-body);
-  line-height: 1.2;
-  white-space: nowrap;
-  text-decoration: none;
-  cursor: pointer;
-}
-.bloom-chip[aria-current='page'],
-.bloom-chip[aria-pressed='true'],
-.bloom-chip.is-selected {
-  background: var(--bloom-vert-bloom);
-  border-color: var(--bloom-vert-bloom);
-  color: var(--bloom-blanc);
-}
-.bloom-chip svg,
-.bloom-chip img {
-  width: 24px;
-  height: 24px;
-}
-
-.bloom-card {
-  border-radius: var(--bloom-radius-card);
-  padding: 22px 26px;
-  background: var(--bloom-fond-vert-pale-2);
-}
-
-/* Illustration : jamais rognée (contain, ratio natif conservé) */
-.bloom-illustration {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-/* Badge store (visuel uniquement — pas de lien réel vers les stores) */
-.bloom-store-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--bloom-space-6);
-  min-height: 60px;
-  padding: 0 18px;
-  border-radius: var(--bloom-radius-xl);
-  background: var(--bloom-noir);
-  color: var(--bloom-blanc);
-}
-
-/* Focus visible net et homogène (accessibilité) */
-:focus-visible {
-  outline: 3px solid var(--bloom-sarcelle-fonce);
-  outline-offset: 2px;
-  border-radius: var(--bloom-radius-sm);
+    color-scheme: dark;
+  }
 }

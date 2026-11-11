@@ -1,53 +1,9 @@
 /* ------------------------------------------------------------------ *
- * BLOOM — système de design (charte graphique v1)
- * Palette, typographies et bases. Contrastes vérifiés (WCAG) :
- *  - #125B4A sur blanc = 8.0:1 (texte) ; blanc sur #125B4A = 8.0:1
- *  - #C1E4A0 et #62B8BA = fonds clairs, texte foncé (5.7 à 8.2:1)
- *  - #549F71 / #238485 = accents (texte foncé, ou blanc en gras/grand)
+ * BLOOM V5 — base commune et composants réutilisables
+ * Chaque bloc reprend un composant de la section « 01 — Composants V5 »
+ * de Figma (Bouton, Bulle de filtre, Étiquette, Ligne de liste, Carte
+ * givrée, Interrupteur). Les couleurs viennent de styles/tokens.css.
  * ------------------------------------------------------------------ */
-
-:root {
-  /* Palette de la charte */
-  --vert: #549f71;
-  --vert-fonce: #125b4a;
-  --bleu-clair: #62b8ba;
-  --bleu: #238485;
-  --vert-clair: #c1e4a0;
-
-  /* Rôles sémantiques (dérivés, pour garder des contrastes sûrs) */
-  --brand: var(--vert-fonce); /* couleur principale, texte foncé */
-  --brand-accent: var(--bleu); /* accent secondaire */
-  --ink: #1b1b17; /* texte courant, quasi noir (maquette) */
-  --ink-soft: #5a6b61; /* texte secondaire */
-  --bg: #fafaf7; /* fond général très clair, presque blanc */
-  --surface: #ffffff; /* cartes, panneaux */
-  --surface-2: #eef5ee;
-  --line: #e2e8dd; /* bordures discrètes */
-  --bar: #f1f4ec; /* barre d'en-tête claire */
-  --bar-line: #e2e8dd;
-  --teaser: #f1f3ec; /* cartes teaser plates */
-
-  /* Couleurs par catégorie (carte + filtres), distinctes + icônes dédiées */
-  --cat-bouger: #238485;
-  --cat-souffler: #549f71;
-  --cat-manger: #125b4a;
-
-  /* Typographies */
-  --font-title: 'Yeseva One', Georgia, 'Times New Roman', serif;
-  --font-body: 'Belleza', 'Segoe UI', system-ui, -apple-system, sans-serif;
-
-  /* Rayons, ombres, espacements */
-  --r-sm: 8px;
-  --r-md: 14px;
-  --r-lg: 22px;
-  --r-pill: 999px;
-  --shadow-1: 0 1px 3px rgba(18, 42, 36, 0.12);
-  --shadow-2: 0 6px 20px rgba(18, 42, 36, 0.16);
-  --shadow-3: 0 12px 40px rgba(18, 42, 36, 0.22);
-  --header-h: 60px;
-
-  color-scheme: light;
-}
 
 * {
   box-sizing: border-box;
@@ -56,55 +12,35 @@
 html,
 body,
 #root {
-  height: 100%;
+  min-height: 100%;
 }
 
 body {
   margin: 0;
-  font-family: var(--font-body);
-  color: var(--ink);
-  background: var(--bg);
-  font-size: 17px;
-  line-height: 1.55;
+  font: var(--texte-corps);
+  color: var(--texte);
+  background: var(--fond-page);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* Échelle typographique centralisée — Yeseva One réservé aux titres, tailles
-   sobres (calquées sur la page Activités), rendu homogène entre toutes les pages.
-   Belleza (police de lecture) est utilisée partout ailleurs via `body`. */
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
 h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-title);
-  font-weight: 400;
-  line-height: 1.15;
-  color: var(--brand);
-  margin: 0 0 0.4em;
-  letter-spacing: 0.2px;
-}
-
-h1 {
-  font-size: clamp(1.5rem, 1.15rem + 1.5vw, 1.75rem);
-}
-h2 {
-  font-size: clamp(1.2rem, 1.05rem + 0.8vw, 1.35rem);
-}
-h3 {
-  font-size: 1.1rem;
-}
-h4 {
-  font-size: 1rem;
-}
-
-p {
-  margin: 0 0 1rem;
+  color: var(--texte);
 }
 
 a {
-  color: var(--bleu);
-  text-decoration-thickness: 1px;
+  color: var(--texte-accent);
   text-underline-offset: 2px;
 }
 
@@ -113,79 +49,265 @@ img {
   display: block;
 }
 
-/* Accessibilité : focus visible net partout */
-:focus-visible {
-  outline: 3px solid var(--bleu);
-  outline-offset: 2px;
-  border-radius: 4px;
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
 }
 
 button {
-  font-family: inherit;
-  font-size: inherit;
   cursor: pointer;
 }
 
-/* Boutons */
-.btn {
+/* Focus visible net partout (accessibilité) */
+:focus-visible {
+  outline: var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Icône monochrome ----------
+   Les icônes Figma sont d'une seule couleur : on les utilise comme masque,
+   la couleur suit donc le texte (vert le jour, crème le soir). */
+.icone {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  mask: var(--icone) center / contain no-repeat;
+  -webkit-mask: var(--icone) center / contain no-repeat;
+}
+
+/* ---------- Bouton (composant « Bouton ») ---------- */
+.bouton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  border: 2px solid transparent;
-  border-radius: var(--r-pill);
-  padding: 0.7rem 1.3rem;
-  font-weight: 400;
-  font-size: 1.02rem;
-  min-height: 46px; /* zone tactile confortable */
-  transition:
-    transform 0.06s ease,
-    background 0.15s ease,
-    box-shadow 0.15s ease;
+  gap: var(--espace-8);
+  min-height: 52px;
+  padding: 14px 24px;
+  border: 1.5px solid transparent;
+  border-radius: var(--rayon-pilule);
+  font: var(--texte-corps-fort);
+  text-align: center;
   text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
 }
-.btn:active {
-  transform: translateY(1px);
+.bouton--primaire {
+  background: var(--fond-accent);
+  color: var(--sur-accent);
 }
-.btn-primary {
-  background: var(--brand);
-  color: #fff; /* 8.0:1 */
+.bouton--secondaire {
+  background: var(--couleur-vert-tendre);
+  color: var(--couleur-vert-bloom);
 }
-.btn-primary:hover {
-  background: #0e4a3c;
+.bouton--clair {
+  background: var(--couleur-creme);
+  color: var(--couleur-vert-bloom);
 }
-.btn-secondary {
-  background: var(--bleu);
-  color: #fff; /* 4.46:1, texte en gras/grand */
-  font-weight: 400;
-}
-.btn-secondary:hover {
-  background: #1d6f70;
-}
-.btn-outline {
+.bouton--contour {
   background: transparent;
-  border-color: var(--brand);
-  color: var(--brand);
+  border-color: var(--texte-accent);
+  color: var(--texte-accent);
 }
-.btn-outline:hover {
-  background: var(--surface-2);
+.bouton--contour-clair {
+  background: transparent;
+  border-color: var(--couleur-creme);
+  color: var(--couleur-creme);
 }
-.btn-ghost {
-  background: var(--surface);
-  color: var(--brand);
-  border-color: var(--line);
-  box-shadow: var(--shadow-1);
+.bouton--texte {
+  padding-inline: 12px;
+  background: transparent;
+  color: var(--texte-accent);
 }
-.btn[disabled] {
-  opacity: 0.5;
+.bouton:disabled {
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
-/* Utilitaires */
-.container {
-  width: min(1120px, 100% - 2rem);
-  margin-inline: auto;
+/* ---------- Bouton rond 44 px (menu, retour) ---------- */
+.rond {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--cible-min);
+  height: var(--cible-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--rayon-rond);
+  text-decoration: none;
+  cursor: pointer;
 }
+.rond--blanc {
+  background: var(--surface);
+  color: var(--texte-accent);
+  box-shadow: var(--ombre);
+  backdrop-filter: var(--flou-givre);
+}
+.rond--verre {
+  background: var(--couleur-verre-sombre);
+  color: var(--couleur-creme);
+  box-shadow: var(--ombre-givre);
+  backdrop-filter: var(--flou-givre);
+  -webkit-backdrop-filter: var(--flou-givre);
+}
+.rond--plein {
+  background: var(--fond-accent);
+  color: var(--sur-accent);
+}
+
+/* ---------- Bulle de filtre (Bouger, Souffler, Manger, Soin) ---------- */
+.bulle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  min-height: var(--cible-min); /* 40 dans Figma, 44 pour le doigt */
+  padding: 0 14px 0 12px;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-pilule);
+  background: var(--surface);
+  color: var(--texte-accent);
+  font: var(--texte-petit-fort);
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: var(--ombre);
+  cursor: pointer;
+}
+.bulle .icone {
+  width: 20px;
+  height: 20px;
+}
+.bulle[aria-pressed='true'],
+.bulle.est-actif {
+  background: var(--fond-accent);
+  border-color: var(--fond-accent);
+  color: var(--sur-accent);
+}
+
+/* ---------- Étiquette ---------- */
+.etiquette {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: var(--rayon-pilule);
+  font: var(--texte-petit-fort);
+  white-space: nowrap;
+}
+.etiquette--clair {
+  background: var(--couleur-vert-pale);
+  color: var(--couleur-vert-bloom);
+}
+.etiquette--vert {
+  background: var(--couleur-vert-bloom);
+  color: var(--couleur-creme);
+}
+.etiquette--sur-photo {
+  background: rgba(17, 17, 17, 0.38);
+  color: var(--couleur-creme);
+  box-shadow: var(--ombre-givre);
+  backdrop-filter: var(--flou-givre);
+  -webkit-backdrop-filter: var(--flou-givre);
+}
+.etiquette--contour {
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  color: var(--texte-accent);
+}
+
+/* ---------- Ligne de liste ---------- */
+.ligne {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-12);
+  min-height: 64px;
+  padding: 12px 14px;
+  border-radius: var(--rayon-ligne);
+  background: var(--surface);
+  color: var(--texte);
+  text-decoration: none;
+}
+.ligne__pastille {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--rayon-carte);
+  background: var(--couleur-vert-pale);
+  color: var(--couleur-vert-bloom);
+}
+.ligne__photo {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--rayon-petit);
+  object-fit: cover;
+}
+.ligne__textes {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+.ligne__titre {
+  font: var(--texte-corps-fort);
+  color: var(--texte);
+}
+.ligne__sous-titre {
+  font: var(--texte-petit);
+  color: var(--texte-doux);
+}
+.ligne__chevron {
+  color: var(--texte-accent);
+}
+
+/* ---------- Carte givrée (verre dépoli) ---------- */
+.givree {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  border: 1px solid var(--couleur-bord-givre);
+  border-radius: var(--rayon-carte);
+  background: var(--surface-givree);
+  color: var(--texte);
+  box-shadow: var(--ombre-givre);
+  backdrop-filter: var(--flou-givre);
+  -webkit-backdrop-filter: var(--flou-givre);
+}
+.givree__titre {
+  font: var(--texte-corps-fort);
+}
+.givree__texte {
+  font: var(--texte-petit);
+}
+
+/* ---------- Interrupteur (case à cocher accessible) ---------- */
+.interrupteur {
+  flex-shrink: 0;
+  width: 52px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  /* zone cliquable portée à 44 px sans changer le dessin */
+  margin: -6px 0;
+  box-sizing: content-box;
+  padding-block: 6px;
+}
+.interrupteur img {
+  width: 52px;
+  height: 32px;
+}
+
+/* ---------- Utilitaires ---------- */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -200,37 +322,42 @@ button {
 .skip-link {
   position: absolute;
   left: 8px;
-  top: -48px;
-  background: var(--brand);
-  color: #fff;
-  padding: 0.6rem 1rem;
-  border-radius: var(--r-sm);
-  z-index: 2000;
-  transition: top 0.15s ease;
+  top: -60px;
+  z-index: 3000;
+  padding: 10px 16px;
+  border-radius: var(--rayon-petit);
+  background: var(--fond-accent);
+  color: var(--sur-accent);
+  font: var(--texte-corps-fort);
 }
 .skip-link:focus {
   top: 8px;
 }
 
-.tag {
+/* Anciennes classes encore utilisées par la page 404 (restylées V5) */
+.container {
+  width: min(1120px, 100% - 2rem);
+  margin-inline: auto;
+}
+.btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.82rem;
-  padding: 0.2rem 0.6rem;
-  border-radius: var(--r-pill);
-  background: var(--surface-2);
-  color: var(--ink-soft);
+  justify-content: center;
+  min-height: 52px;
+  padding: 14px 24px;
+  border-radius: var(--rayon-pilule);
+  font: var(--texte-corps-fort);
+  text-decoration: none;
 }
-.tag-demo {
-  background: #fde8c8;
-  color: #7a4e12; /* étiquette « Démonstration » bien visible */
-  font-weight: 400;
+.btn-primary {
+  background: var(--fond-accent);
+  color: var(--sur-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
     animation: none !important;
+    scroll-behavior: auto !important;
   }
 }

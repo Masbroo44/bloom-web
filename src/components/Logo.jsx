@@ -1,29 +1,29 @@
-// Logo BLOOM — assets V2 (references/assets-v2/logo/), vectorisés depuis le
-// bitmap Figma. Logo toujours en NOIR (jamais en orange). L'orange reste un
-// accent ponctuel, jamais pour du texte ni le logo.
-// - « Wordmark » : le mot « Bloom » (en-tête)
-// - « BMark »    : la lettre B seule (pied de page, favicon de marque)
+// Logo BLOOM V5 (composant Figma « Logo BLOOM »). Une seule couleur : affiché en
+// masque CSS, il prend la couleur du texte autour (vert sur fond clair, crème
+// sur photo ou le soir).
+// - « Wordmark » : le mot « Bloom » (en-tête, pied de page, menu)
+// - « BMark »    : la lettre B seule (barre de recherche « Où faire ta pause ? »)
 
-const BASE = import.meta.env.BASE_URL;
+const LOGO = '/assets/v5/logo/bloom.svg';
+const B = '/assets/v5/logo/b-recherche.svg';
 
-export function BMark({ size = 32, className = '', alt = 'Bloom' }) {
+export function Wordmark({ largeur = 110.36, hauteur = 42.78, className = '' }) {
   return (
-    <img
-      src={`${BASE}assets/v2/logo/bloom-b-recherche.svg`}
-      alt={alt}
-      className={className}
-      style={{ height: size, width: 'auto', objectFit: 'contain' }}
+    <span
+      role="img"
+      aria-label="Bloom"
+      className={`icone ${className}`}
+      style={{ '--icone': `url(${LOGO})`, width: largeur, height: hauteur }}
     />
   );
 }
 
-export function Wordmark({ height = 30, className = '', alt = 'Bloom' }) {
+export function BMark({ className = '' }) {
   return (
-    <img
-      src={`${BASE}assets/v2/logo/bloom-logo-noir.svg`}
-      alt={alt}
-      className={className}
-      style={{ height, width: 'auto', objectFit: 'contain' }}
+    <span
+      aria-hidden="true"
+      className={`icone ${className}`}
+      style={{ '--icone': `url(${B})`, width: 28, height: 31 }}
     />
   );
 }

@@ -1,39 +1,40 @@
 import { Link } from 'react-router-dom';
-import { BMark } from './Logo.jsx';
-import './footer.css';
+import { Wordmark } from './Logo.jsx';
+import BadgesStores from './BadgesStores.jsx';
 
-// Pied de page V2 (Figma · W00/W11) : promesse Bloom à gauche, liens utiles à
-// droite. Chaque lien ouvre un contenu réel de la page Informations.
-const LINKS = [
-  { to: '/infos', label: 'Le projet' },
-  { to: '/infos#sources', label: 'Sources et licences' },
-  { to: '/infos#confidentialite', label: 'Confidentialité' },
-  { to: '/infos#accessibilite', label: 'Accessibilité' },
+// Pied de page V5 (Figma « Pied de page », présent sur toutes les frames desktop,
+// absent des frames mobiles : sur mobile, ces liens sont dans le menu ☰ et Infos).
+const LIENS = [
+  { to: '/infos', label: 'Sources et licences' },
+  { to: '/confidentialite', label: 'Confidentialité' },
+  { to: '/parametres', label: 'Paramètres et données' },
+  { to: '/#application', label: 'Télécharger l’app' },
 ];
 
 export default function Footer() {
   return (
-    <footer className="footer">
-      <div className="footer__inner">
-        <div className="footer__brand">
-          <BMark size={36} />
-          <p className="footer__pitch">
-            Trouver où bouger, souffler et mieux manger près de chez soi, à partir de données
-            publiques ouvertes.
-          </p>
-        </div>
-        <nav className="footer__links" aria-label="Liens de bas de page">
-          {LINKS.map((l) => (
-            <Link key={l.to} to={l.to} className="footer__link">
-              {l.label}
+    <footer className="pied">
+      <div className="pied__grille">
+        <div className="pied__colonne">
+          <Link to="/" className="pied__logo">
+            <Wordmark />
+          </Link>
+          <nav className="pied__liens" aria-label="Liens de bas de page">
+            {LIENS.map((l) => (
+              <Link key={l.label} to={l.to} className="pied__lien">
+                {l.label}
+              </Link>
+            ))}
+            <Link to="/partenaire" className="pied__lien pied__lien--partenaire">
+              Espace partenaire
             </Link>
-          ))}
-          {/* Lien visuel : l'application n'est pas encore publiée. Renvoie vers la
-              présentation de l'app en bas de l'accueil, aucun store réel. */}
-          <a href="/#telecharger-app" className="footer__link footer__link--app">
-            Télécharger l’app
-          </a>
-        </nav>
+          </nav>
+        </div>
+        <p className="pied__devise">Breathe Like Only One Minute</p>
+        <div className="pied__app">
+          <p className="pied__app-titre">BLOOM, aussi dans ta poche</p>
+          <BadgesStores />
+        </div>
       </div>
     </footer>
   );

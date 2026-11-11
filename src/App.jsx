@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
@@ -20,15 +20,22 @@ function Loading() {
   return <div className="route-loading">Chargement…</div>;
 }
 
+// À chaque changement de page on remonte en haut ; un lien avec ancre
+// (ex. « Télécharger l'app » → /#application) descend jusqu'au bloc visé.
+function useDefilementNavigation() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      // laisse le temps à la page (chargée à la demande) de s'afficher
+      const id = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView(), 60);
+      return () => clearTimeout(id);
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+}
+
 export default function App() {
-  const { pathname } = useLocation();
-  // L'Explorer occupe tout l'écran (carte) : pas de pied de page, il a sa propre
-  // entrée « Informations et crédits ».
-  const showFooter =
-    pathname !== '/explorer' &&
-    pathname !== '/se-soigner' &&
-    pathname !== '/credits' &&
-    !pathname.startsWith('/lieu/');
+  useDefilementNavigation();
 
   return (
     <div className="app-shell">
@@ -58,7 +65,7 @@ export default function App() {
           </Routes>
         </Suspense>
       </main>
-      {showFooter && <Footer />}
+      <Footer />
     </div>
   );
 }
