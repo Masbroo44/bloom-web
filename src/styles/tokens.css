@@ -82,6 +82,20 @@
   --cible-min: 44px; /* zone cliquable minimale */
   --focus: 3px solid var(--couleur-vert-bloom);
 
+  /* ---- Fond de carte « crème et sauge » (relevé sur map-clair, section 06) ---- */
+  --carte-fond: #f0ece4;
+  --carte-parc: #dce4c8;
+  --carte-eau: #b4c8c4;
+  --carte-batiment: #e8e0d4;
+  --carte-bordure: #d4c8bc;
+  --carte-route: #f8f4ec;
+  --carte-route-secondaire: #ece4d8;
+  --carte-texte: #7a7266;
+  --carte-voile: rgba(251, 243, 232, 0.2); /* calque « Voile crème » */
+  --carte-bouton: var(--couleur-creme); /* bouton ⓘ d'attribution */
+  --carte-bouton-ombre: 0 2px 6px rgba(0, 0, 0, 0.12);
+  --carte-trace: var(--couleur-vert-bloom); /* ligne de l'itinéraire (W09) */
+
   /* ---- Rôles (ce que les composants utilisent) : mode clair ---- */
   --fond-page: var(--couleur-creme);
   --fond-aurore: url('/assets/v5/fonds/aurore-clair-desktop.jpg');
@@ -125,6 +139,19 @@
     --filet: rgba(251, 243, 232, 0.16);
     --ombre: var(--ombre-givre);
     --focus: 3px solid var(--couleur-vert-tendre);
+
+    /* Carte de nuit (relevé sur map-sombre, section 06) */
+    --carte-fond: #101c18;
+    --carte-parc: #143024;
+    --carte-eau: #183438;
+    --carte-batiment: #1c2824;
+    --carte-bordure: #2c3430;
+    --carte-route: #5c645c;
+    --carte-route-secondaire: #404840;
+    --carte-texte: #a3aba5;
+    --carte-voile: rgba(7, 12, 10, 0.22); /* calque « Voile sombre » (A11n) */
+    --carte-bouton: rgba(17, 17, 17, 0.35);
+    --carte-trace: var(--couleur-vert-tendre);
 
     color-scheme: dark;
   }

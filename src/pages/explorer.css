@@ -1,615 +1,194 @@
-/* Explorateur — Figma V2 · W01 (desktop) / W07-W16 (mobile). La carte réelle
-   occupe tout l'arrière-plan ; recherche, filtres, liste et fiche flottent
-   au-dessus. Jetons --bloom-* uniquement, aucune ombre (charte V2). */
+/* Explorer V5 — W02 (desktop) et M02 (mobile). Le bloc carte (.carte-bloc) est
+   partagé avec Se soigner, la fiche soin et l'itinéraire. */
 
 .explorer {
-  position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: hidden;
-  background: var(--bloom-fond-papier);
-}
-
-.map-canvas,
-.explorer__maploading,
-.explorer__mapfail {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-.explorer__maploading {
   display: grid;
-  place-items: center;
-  background: var(--bloom-fond-vert-pale);
-  color: var(--bloom-texte-secondaire);
-}
-.explorer__mapfail {
-  display: grid;
-  place-items: center;
-  background: repeating-linear-gradient(
-    45deg,
-    var(--bloom-fond-vert-pale),
-    var(--bloom-fond-vert-pale) 12px,
-    var(--bloom-fond-vert-pale-3) 12px,
-    var(--bloom-fond-vert-pale-3) 24px
-  );
-  padding: 1.5rem;
-  text-align: center;
-}
-.explorer__mapfail h2 {
-  margin-bottom: 0.3rem;
-}
-.explorer__mapfail p {
-  color: var(--bloom-texte-secondaire);
-  max-width: 40ch;
-}
-
-/* Barre haute : recherche + filtres, alignées à gauche au-dessus de la carte. */
-.explorer__top {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 20;
-  padding: 22px 12px 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  pointer-events: none;
-}
-.explorer__top > * {
-  pointer-events: auto;
-}
-.explorer__geomsg {
-  margin: 0;
-  background: var(--bloom-blanc);
-  color: var(--bloom-texte-fort);
-  font-size: var(--bloom-fs-body);
-  padding: 8px 14px;
-  border-radius: var(--bloom-radius-pill);
-  border: var(--bloom-border-hairline);
-}
-.explorer__banner {
-  margin: 0;
-  align-self: stretch;
-  max-width: 560px;
-  background: var(--bloom-erreur-fond);
-  color: var(--bloom-erreur);
-  font-size: var(--bloom-fs-body);
-  padding: 10px 14px;
-  border-radius: var(--bloom-radius-xl);
-}
-
-/* ---------- Recherche ---------- */
-.searchbar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: min(560px, 100%);
-}
-.searchbar__field {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex: 1 1 auto;
-  min-width: 0;
-  max-width: 444px;
-  height: 52px;
-  background: var(--bloom-blanc);
-  border: var(--bloom-border-hairline);
-  border-radius: var(--bloom-radius-sheet);
-  padding: 0 16px;
-}
-.searchbar__b {
-  flex-shrink: 0;
-}
-.searchbar__input {
-  flex: 1;
-  border: none;
-  outline: none;
-  background: transparent;
-  font-family: var(--bloom-font-body);
-  font-size: 1.0625rem; /* 17px */
-  color: var(--bloom-texte-fort);
-  min-width: 0;
-  padding: 0;
-}
-.searchbar__input::placeholder {
-  color: var(--bloom-gris-legende);
-  opacity: 1;
-}
-.searchbar__clear {
-  border: none;
-  background: var(--bloom-fond-vert-pale);
-  color: var(--bloom-texte-fort);
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  font-size: 1.2rem;
-  line-height: 1;
-  flex-shrink: 0;
-}
-.searchbar__locate {
-  flex-shrink: 0;
-  width: 52px;
-  height: 52px;
-  border: var(--bloom-border-hairline);
-  border-radius: var(--bloom-radius-sheet);
-  background: var(--bloom-blanc);
-  color: var(--bloom-vert-bloom);
-  display: grid;
-  place-items: center;
-}
-.searchbar__locate:disabled {
-  opacity: 0.6;
-}
-
-/* ---------- Filtres ---------- */
-.filterbar {
-  max-width: 100%;
-}
-.filterbar__row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 2px;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-.filterbar__row::-webkit-scrollbar {
-  display: none;
-}
-.ex-chip {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-  height: 42px;
-  padding: 0 12px;
-  border-radius: var(--bloom-radius-pill);
-  border: 1px solid var(--bloom-bordure);
-  background: var(--bloom-blanc);
-  color: var(--bloom-texte-fort);
-  font-family: var(--bloom-font-body);
-  font-size: var(--bloom-fs-body);
-  text-decoration: none;
-  cursor: pointer;
-}
-.ex-chip--on {
-  color: var(--bloom-blanc);
-}
-.ex-chip--sub.ex-chip--on {
-  background: var(--bloom-vert-bloom);
-  border-color: var(--bloom-vert-bloom);
-}
-.ex-chip__icon {
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-  background-color: var(--bloom-vert-bloom);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-size: contain;
-  mask-size: contain;
-}
-.filterbar__sep {
-  width: 1px;
-  align-self: stretch;
-  background: var(--bloom-bordure);
-  margin: 4px 2px;
-  flex-shrink: 0;
-}
-
-/* ---------- Panneau résultats / fiche ---------- */
-.explorer__panel {
-  position: absolute;
-  z-index: 15;
-  background: var(--bloom-blanc);
-  border-radius: var(--bloom-radius-4xl); /* 16px */
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-.explorer__handle {
-  display: none;
-}
-.explorer__panel-scroll {
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-.explorer__mascotte {
-  position: absolute;
-  top: 2px;
-  right: 8px;
-  height: 84px;
-  width: auto;
-  pointer-events: none;
-  z-index: 16;
-}
-
-/* Desktop : panneau ancré en haut à gauche, sous les filtres. */
-@media (min-width: 761px) {
-  .explorer__panel {
-    left: 12px;
-    top: 150px;
-    width: 370px;
-    max-height: calc(100% - 164px);
-  }
-}
-
-/* Mobile : feuille basse avec poignée. */
-@media (max-width: 760px) {
-  .explorer__top {
-    padding: 14px 12px 0;
-  }
-  .explorer__panel {
-    left: 0;
-    right: 0;
-    bottom: 0;
-    top: auto;
-    border-radius: var(--bloom-radius-4xl) var(--bloom-radius-4xl) 0 0;
-    max-height: 62%;
-    transform: translateY(calc(100% - 54px));
-    transition: transform 0.25s ease;
-  }
-  .explorer__panel.is-open {
-    transform: translateY(0);
-  }
-  .explorer__handle {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: transparent;
-    border: none;
-    padding: 10px;
-    width: 100%;
-  }
-  .explorer__handle span {
-    width: 44px;
-    height: 5px;
-    border-radius: 3px;
-    background: var(--bloom-bordure-3);
-    display: block;
-  }
-}
-
-/* ---------- Résultats ---------- */
-.results__head {
-  padding: 12px 14px 8px;
-  font-size: var(--bloom-fs-body);
-  font-weight: 400;
-  color: var(--bloom-texte-secondaire);
-  position: sticky;
-  top: 0;
-  background: var(--bloom-blanc);
-  z-index: 1;
-}
-.results__head strong {
-  font-weight: 400;
-}
-.results__empty {
-  padding: 16px 14px;
-  color: var(--bloom-texte-secondaire);
-}
-.results__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.result {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  grid-template-columns: 440px 1fr;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  grid-template-areas:
+    'recherche carte'
+    'bulles    carte'
+    'aide      carte'
+    'liste     carte';
+  column-gap: 40px;
+  row-gap: var(--espace-16);
+  height: calc(700px + 24px + 32px); /* carte 700 px, comme W02 */
+  max-width: calc(var(--largeur-contenu) + 2 * var(--marge-page));
   width: 100%;
-  text-align: left;
-  background: transparent;
-  border: none;
-  padding: 0 12px 0 14px;
-  min-height: 58px;
-  cursor: pointer;
+  margin: 0 auto;
+  padding: 24px var(--marge-page) 32px;
 }
-.result:hover {
-  background: var(--bloom-fond-vert-pale-3);
+.explorer__recherche {
+  grid-area: recherche;
 }
-.result--on {
-  background: var(--bloom-fond-vert-tendre-pale);
-}
-.result__dot {
-  flex-shrink: 0;
-  width: 30px;
-  height: 30px;
-  border-radius: var(--bloom-radius-3xl); /* 15px — carré arrondi */
-  display: grid;
-  place-items: center;
-}
-.result__text {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  padding: 8px 0;
-}
-.result__name {
-  color: var(--bloom-texte-fort);
-  font-size: var(--bloom-fs-body);
-  line-height: 1.4;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.result__meta {
-  color: var(--bloom-texte-secondaire);
-  font-size: var(--bloom-fs-body);
-  line-height: 1.4;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.result__dist {
-  flex-shrink: 0;
-  margin-left: 4px;
-  font-size: var(--bloom-fs-body);
-  color: var(--bloom-sarcelle-fonce);
-  font-variant-numeric: tabular-nums;
-}
-
-/* ---------- Fiche d'un lieu (aperçu dans le panneau) ---------- */
-.placecard {
-  display: flex;
-  flex-direction: column;
-}
-.placecard__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 14px;
-  color: var(--bloom-blanc);
-}
-.placecard__cat {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: var(--bloom-fs-body);
-}
-.placecard__close {
-  display: grid;
-  place-items: center;
-  border: none;
-  background: rgba(255, 255, 255, 0.25);
-  color: var(--bloom-blanc);
-  width: 44px;
-  height: 44px;
-  border-radius: var(--bloom-radius-4xl); /* 16px */
-  flex-shrink: 0;
-}
-.placecard__body {
-  padding: 16px;
-}
-.placecard__title {
-  margin: 0 0 2px;
-  font-family: var(--bloom-font-title);
-  font-size: var(--bloom-fs-title-md);
-  color: var(--bloom-vert-bloom);
-}
-.placecard__type {
-  color: var(--bloom-texte-secondaire);
-  margin: 0 0 12px;
-}
-.placecard__list {
-  margin: 0;
-  display: grid;
-  gap: 10px;
-}
-.placecard__row {
-  display: grid;
-  grid-template-columns: 7.5rem 1fr;
-  gap: 8px;
-}
-.placecard__row dt {
-  color: var(--bloom-texte-secondaire);
-  font-size: 0.9375rem;
-}
-.placecard__row dd {
-  margin: 0;
-  color: var(--bloom-texte-fort);
-}
-.placecard__days {
-  margin: 0;
-  padding-left: 1rem;
-}
-.placecard__note {
-  margin: 14px 0 0;
-  font-size: 0.9375rem;
-  color: var(--bloom-texte-secondaire);
-  background: var(--bloom-fond-vert-pale);
-  padding: 10px 12px;
-  border-radius: var(--bloom-radius-md);
-}
-.placecard__source {
-  margin: 14px 0 0;
-  font-size: 0.875rem;
-  color: var(--bloom-texte-discret);
-}
-
-/* Bloc « Avis de la communauté » — EXEMPLE FICTIF, clairement libellé. */
-.placecard__avis-wrap {
-  padding: 0 12px 12px;
-}
-.placecard__avis {
-  background: var(--bloom-creme);
-  border-radius: var(--bloom-radius-2xl);
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.placecard__avis-title {
-  margin: 0;
-  font-family: var(--bloom-font-title);
-  font-weight: 400;
-  font-size: var(--bloom-fs-title-sm); /* 20px */
-  color: var(--bloom-vert-bloom);
-}
-.placecard__avis-note {
-  margin: 0;
-  font-size: var(--bloom-fs-body);
-  color: var(--bloom-texte-tertiaire);
-}
-.placecard__score {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: var(--bloom-fs-body);
-  color: var(--bloom-texte-fort);
-}
-.placecard__bar {
-  flex: 1;
-  height: 10px;
-  border-radius: 5px;
-  background: var(--bloom-bordure-3);
-  overflow: hidden;
-}
-.placecard__bar-fill {
-  display: block;
-  height: 100%;
-  border-radius: 5px;
-  background: var(--bloom-vert-bloom);
-}
-.placecard__score-val {
-  color: var(--bloom-vert-bloom);
-  white-space: nowrap;
-}
-.placecard__reperes {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.explorer__bulles {
+  grid-area: bulles;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--espace-8);
 }
-.placecard__repere {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid var(--bloom-vert-bloom);
-  border-radius: var(--bloom-radius-card-lg);
-  background: var(--bloom-blanc);
-  color: var(--bloom-vert-bloom);
-  font-size: var(--bloom-fs-body);
+.explorer__aide {
+  grid-area: aide;
+  font: var(--texte-petit);
+  color: var(--texte-doux);
 }
-.placecard__avis-item {
-  margin: 0;
-  background: var(--bloom-blanc);
-  border-radius: var(--bloom-radius-lg);
-  padding: 10px 12px;
+.explorer__carte {
+  grid-area: carte;
+}
+.explorer__liste {
+  grid-area: liste;
+  overflow-y: auto;
+  /* place pour l'ombre et le contour de focus des lignes */
+  margin: -4px;
+  padding: 4px;
+}
+.explorer__liste ul {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-}
-.placecard__avis-item p {
+  gap: 10px;
   margin: 0;
-  color: var(--bloom-texte-fort);
-  font-size: var(--bloom-fs-body);
+  padding: 0;
+  list-style: none;
 }
-.placecard__avis-item cite {
-  color: var(--bloom-texte-tertiaire);
-  font-size: var(--bloom-fs-body);
-  font-style: normal;
+.explorer__info {
+  padding: 8px 2px;
+  color: var(--texte-doux);
 }
-
-/* Mascotte sur une fiche ouverte : descend sous le bandeau de catégorie. */
-.explorer__mascotte--fiche {
-  top: 60px;
-  height: 78px;
+.explorer--erreur {
+  display: block;
+  height: auto;
 }
 
-.explorer-error {
-  padding: 3rem 0;
+/* ---------- Bloc carte (Carte OpenFreeMap adoucie) ---------- */
+.carte-bloc {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--rayon-photo);
+  background: var(--carte-fond);
+  isolation: isolate;
+}
+.carte-maplibre {
+  position: absolute;
+  inset: 0;
+}
+.carte-bloc__voile {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--carte-voile);
+  pointer-events: none;
+}
+.carte-bloc__erreur {
+  position: absolute;
+  inset: 24px;
+  height: fit-content;
 }
 
-/* ---------- Fenêtre « Informations et crédits » ---------- */
+/* Bouton ⓘ d'attribution (32 px, crème, en bas à gauche comme Figma) */
+.carte-bloc .maplibregl-ctrl-bottom-left {
+  z-index: 2;
+}
+.carte-bloc .maplibregl-ctrl-bottom-left .maplibregl-ctrl {
+  margin: 0 0 12px 12px;
+}
+.carte-bloc .maplibregl-ctrl-attrib.maplibregl-compact {
+  min-height: 32px;
+  padding: 0;
+  border-radius: 16px;
+  background: var(--carte-bouton);
+  color: var(--texte);
+  font: var(--texte-libelle);
+  opacity: 0.95;
+  box-shadow: var(--carte-bouton-ombre);
+}
+.carte-bloc .maplibregl-ctrl-attrib.maplibregl-compact-show {
+  padding: 6px 12px 6px 36px;
+}
+.carte-bloc .maplibregl-ctrl-attrib a {
+  color: var(--texte);
+}
+.carte-bloc .maplibregl-ctrl-attrib-button {
+  left: 0;
+  right: auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--carte-bouton) url('/assets/v5/icons/info.svg') center / 24px no-repeat;
+}
+
+/* ---------- Écrans intermédiaires ---------- */
+@media (max-width: 1279px) {
+  .explorer {
+    grid-template-columns: minmax(300px, 400px) 1fr;
+    column-gap: 24px;
+    padding-inline: clamp(24px, 4vw, 80px);
+  }
+}
+
+/* ---------- Mobile (M02) : recherche, bulles, carte, puis liste ---------- */
+@media (max-width: 959px) {
+  .explorer {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    height: auto;
+    padding: 0 16px 32px;
+  }
+  .explorer__bulles {
+    flex-wrap: nowrap;
+    margin: 4px -16px 0 0; /* défilement horizontal jusqu'au bord droit */
+    padding: 2px 16px 4px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .explorer__bulles::-webkit-scrollbar {
+    display: none;
+  }
+  .explorer__aide {
+    display: none;
+  }
+  .explorer__carte {
+    height: 340px;
+    margin-top: 10px;
+    border-radius: var(--rayon-bloc);
+  }
+  .explorer__liste {
+    margin-top: 14px;
+    overflow: visible;
+  }
+}
+
+/* ---------- Fenêtre « Infos et crédits » (/credits) ---------- */
 .infocredits {
   position: fixed;
   inset: 0;
-  z-index: 2000;
+  z-index: 1500;
   display: grid;
   place-items: center;
-  padding: 1rem;
+  padding: 16px;
+  background: var(--couleur-verre-sombre);
 }
-.infocredits__backdrop {
-  position: absolute;
-  inset: 0;
-  background: var(--bloom-voile-carte);
-  border: none;
-  cursor: pointer;
+.infocredits__carte {
+  width: min(480px, 100%);
+  gap: var(--espace-16);
+  padding: 24px;
+  background: var(--surface);
 }
-.infocredits__card {
-  position: relative;
-  background: var(--bloom-blanc);
-  border: var(--bloom-border-hairline);
-  border-radius: var(--bloom-radius-2xl); /* 14px */
-  padding: 20px;
-  width: min(460px, 100%);
+.infocredits__entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-12);
+}
+.infocredits__titre {
+  font: var(--texte-titre-m);
+}
+.infocredits__liste {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-}
-.infocredits__pousse {
-  height: 110px;
-  width: auto;
-}
-.infocredits__head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-}
-.infocredits__head h2 {
+  gap: var(--espace-12);
   margin: 0;
-  font-family: var(--bloom-font-title);
-  font-weight: 400;
-  font-size: var(--bloom-fs-title-lg); /* 24px */
-  line-height: 1.25;
-  color: var(--bloom-vert-bloom);
-}
-.infocredits__close {
-  display: grid;
-  place-items: center;
-  border: none;
-  background: var(--bloom-fond-vert-pale);
-  color: var(--bloom-texte-fort);
-  width: 44px;
-  height: 44px;
-  border-radius: var(--bloom-radius-2xl);
-  flex-shrink: 0;
-}
-.infocredits p {
-  font-size: var(--bloom-fs-body);
-  line-height: 1.5;
-  color: var(--bloom-texte-fort);
-  margin: 0;
-}
-.infocredits__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.3rem;
-}
-.infocredits__links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-.infocredits__links a {
-  color: var(--bloom-sarcelle-fonce);
-  text-decoration: none;
-}
-.infocredits__links a:hover {
-  text-decoration: underline;
+  padding: 0;
+  list-style: none;
 }

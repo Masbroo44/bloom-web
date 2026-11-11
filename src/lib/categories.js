@@ -1,51 +1,34 @@
-// Métadonnées des trois entrées BLOOM. Chaque catégorie a une couleur ET une
-// icône distinctes (lisibilité + daltonisme). Les libellés collent à la charte
-// éditoriale : « Bouger / Souffler / Mieux manger ».
+// Les quatre usages BLOOM V5 (bulles « Bouger / Souffler / Manger / Soin »).
+// - icone : nom du fichier dans public/assets/v5/icons
+// - illustration : illustration générique (Figma « Illustrations génériques par
+//   type »), utilisée seulement quand un lieu n'a pas de photo réelle.
 
 export const CATEGORIES = {
-  bouger: {
-    key: 'bouger',
-    label: 'Bouger',
-    subtitle: 'Équipements sportifs et modules de fitness',
-    color: '#238485',
-    labelColor: '#1e6f70',
-    iconFile: 'icon-sport.svg',
-    mascotte: 'pousse-sportive.png',
-  },
-  souffler: {
-    key: 'souffler',
-    label: 'Souffler',
-    subtitle: 'Espaces verts où respirer',
-    color: '#549f71',
-    labelColor: '#2f6b47',
-    iconFile: 'icon-souffler.svg',
-    mascotte: 'pousse-zen.png',
-  },
-  manger: {
-    key: 'manger',
-    label: 'Mieux manger',
-    subtitle: 'Marchés de plein-vent et couverts',
-    color: '#125b4a',
-    labelColor: '#125b4a',
-    iconFile: 'icon-marches.svg',
-    mascotte: 'pousse-panier.png',
-  },
-  // « Se soigner » : catégorie à part (page dédiée /se-soigner, données FINESS).
-  // Volontairement absente de CATEGORY_LIST : ce n'est pas un filtre de l'explorateur.
-  soin: {
-    key: 'soin',
-    label: 'Se soigner',
-    subtitle: 'Pharmacies et centres de santé',
-    color: '#1e6f70',
-    labelColor: '#1e6f70',
-    iconFile: 'icon-soin.svg',
-    mascotte: 'pousse-soin.png',
-  },
+  bouger: { key: 'bouger', label: 'Bouger', icone: 'bouger', illustration: 'generique-sport' },
+  souffler: { key: 'souffler', label: 'Souffler', icone: 'souffler', illustration: 'generique-parc-jardin' },
+  manger: { key: 'manger', label: 'Manger', icone: 'manger', illustration: 'generique-marche' },
+  soin: { key: 'soin', label: 'Soin', icone: 'soin', illustration: 'generique-centre-soin' },
 };
 
-// Les trois catégories filtrables de l'explorateur (sans « soin »).
-export const CATEGORY_LIST = [CATEGORIES.bouger, CATEGORIES.souffler, CATEGORIES.manger];
+export const CATEGORY_LIST = Object.values(CATEGORIES);
 
 export function categoryOf(key) {
   return CATEGORIES[key] ?? null;
+}
+
+// Illustration générique d'un lieu : une pharmacie a la sienne, les autres
+// lieux de soin (centres et maisons de santé) partagent « centre de soin ».
+export function illustrationDe(lieu, { vignette = false } = {}) {
+  const nom =
+    lieu.cat === 'soin' && lieu.type === 'Pharmacie'
+      ? 'generique-pharmacie'
+      : (categoryOf(lieu.cat)?.illustration ?? 'generique-parc-jardin');
+  return `/assets/v5/illustrations/${nom}${vignette ? '-vignette' : ''}.jpg`;
+}
+
+// Sous-titre d'une ligne de liste, au format Figma « Bouger · agrès de fitness ».
+export function sousTitreLieu(lieu) {
+  const label = categoryOf(lieu.cat)?.label ?? '';
+  const type = (lieu.type ?? '').trim();
+  return type ? `${label} · ${type.charAt(0).toLowerCase()}${type.slice(1)}` : label;
 }
