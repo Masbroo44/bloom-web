@@ -289,6 +289,54 @@ button {
   font: var(--texte-petit);
 }
 
+/* ---------- Barre de recherche « Où faire ta pause ? » ---------- */
+.barre-recherche {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-12);
+  height: 56px;
+  padding: 0 6px 0 16px;
+  border-radius: var(--rayon-carte);
+  background: var(--surface);
+  color: var(--texte);
+  box-shadow: var(--ombre);
+  backdrop-filter: var(--flou-givre);
+  -webkit-backdrop-filter: var(--flou-givre);
+}
+.barre-recherche__champ {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: var(--texte-corps);
+  color: var(--texte);
+}
+.barre-recherche__champ::placeholder {
+  color: var(--texte-doux);
+  opacity: 1;
+}
+.barre-recherche__champ:focus {
+  outline: none;
+}
+.barre-recherche:focus-within {
+  outline: var(--focus);
+  outline-offset: 2px;
+}
+.barre-recherche__loupe {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cible-min);
+  height: var(--cible-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--rayon-rond);
+  background: transparent;
+  color: var(--texte-accent);
+}
+
 /* ---------- Interrupteur (case à cocher accessible) ---------- */
 .interrupteur {
   flex-shrink: 0;

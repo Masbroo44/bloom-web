@@ -326,8 +326,7 @@
  * Vague décorative (150 × 220, fondue aux extrémités par deux masques)
  * ------------------------------------------------------------------ */
 .vague {
-  position: absolute;
-  z-index: 0;
+  position: absolute; /* z-index et position réglés par chaque page */
   width: 150px;
   height: 220px;
   pointer-events: none;

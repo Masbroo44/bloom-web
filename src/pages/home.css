@@ -1,351 +1,311 @@
-/* Accueil Bloom — Figma V2 · W00 (desktop) / W11 (mobile). Un seul code
-   responsive. Aucune couleur en dur : jetons --bloom-*. Illustrations entières
-   (width 100 %, hauteur auto selon le ratio natif), jamais rognées. */
+/* Accueil V5 — W01 (desktop 1440) et M01 (mobile 390). */
 
-.home {
-  width: min(1120px, 100% - 32px);
-  margin-inline: auto;
-  padding-block: 44px 48px;
+.accueil {
+  padding-bottom: 60px; /* bloc app à 60 px du pied de page */
 }
 
-/* Illustration : ratio natif conservé, coins arrondis, jamais rognée. */
-.illus {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--bloom-radius-card);
+/* Vagues : haut droite et bas gauche sur desktop, haut droite sur mobile */
+.accueil__vague-haut {
+  top: -40px;
+  right: -30px;
+  z-index: 2;
+}
+.accueil__vague-bas {
+  top: 440px;
+  left: -40px;
+  z-index: 2;
+}
+.accueil__vague-haut-mobile {
+  display: none;
 }
 
-/* ---------- Accroche illustrée ---------- */
-.home-hero {
-  display: flex;
-  align-items: center;
-  gap: 40px;
-  background: var(--bloom-fond-vert-tendre-pale);
-  border-radius: var(--bloom-radius-blob); /* 32px */
-  padding: 40px;
-}
-.home-hero__text {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--bloom-space-8);
-}
-.home-hero__title {
-  margin: 0;
-  font-family: var(--bloom-font-title);
-  font-weight: 400;
-  font-size: 2.75rem; /* 44px */
-  line-height: 1.2;
-  color: var(--bloom-texte-fort);
-}
-.home-hero__sub {
-  margin: 0;
-  font-size: var(--bloom-fs-lead); /* 20px → ajusté mobile */
-  font-size: 1.25rem;
-  line-height: 1.5;
-  color: var(--bloom-texte-secondaire);
-}
-.home-hero__media {
-  flex-shrink: 0;
-  width: 540px;
-  max-width: 100%;
-}
-.home-hero__media .illus {
-  border-radius: var(--bloom-radius-panel); /* 24px */
-}
-
-/* ---------- Présentation + carte ---------- */
-.home-present {
-  display: flex;
-  align-items: stretch;
-  gap: 26px;
-  margin-top: 27px;
-}
-.home-present__card {
-  flex-shrink: 0;
-  width: 520px;
-  max-width: 100%;
-  background: var(--bloom-vert-tendre);
-  border-radius: var(--bloom-radius-panel);
-  padding: 26px 42px 24px;
-  display: flex;
-  flex-direction: column;
-}
-.home-present__envies {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  font-family: var(--bloom-font-title);
-  font-size: var(--bloom-fs-title-md); /* 22px */
-  line-height: 1.05;
-  color: var(--bloom-texte-fort);
-}
-.home-present__envies .is-forest {
-  color: var(--bloom-vert-bloom);
-}
-.home-present__text {
-  margin: 16px 0 22px;
-  font-size: var(--bloom-fs-body-lg); /* 18px */
-  line-height: 1.5;
-  color: var(--bloom-texte-fort);
-}
-.home-present__actions {
-  display: flex;
-  flex-direction: column;
-  gap: var(--bloom-space-6);
-}
-.home-present__actions .bloom-btn {
-  width: 100%;
-}
-.home-present__map {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--bloom-space-8);
-}
-.home-present__mapframe {
+/* ---------- Grande photo (Photo + Ombre, 1440 × 620) ---------- */
+.accueil-hero {
   position: relative;
-  height: 420px;
-  border-radius: var(--bloom-radius-card);
+  height: 620px;
   overflow: hidden;
-  background: var(--bloom-fond-vert-pale);
 }
-.home-present__mapframe .map-canvas {
+.accueil-hero__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.accueil-hero__voile {
+  position: absolute;
+  inset: 0;
+  background: var(--voile-accueil);
+}
+.accueil-hero__contenu {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: calc(760px + 2 * var(--marge-page));
+  padding: 220px var(--marge-page) 0;
+  color: var(--couleur-creme);
+}
+.accueil-hero__titre {
+  font: var(--texte-titre-web);
+  color: var(--couleur-creme);
+}
+.accueil-hero__texte--mobile {
+  display: none;
+}
+.accueil-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-16);
+}
+.accueil-hero__actions .barre-recherche {
+  width: 358px;
+  max-width: 100%;
+}
+
+/* ---------- Que cherches-tu ? + carte Activités ---------- */
+.accueil-envies {
+  display: grid;
+  grid-template-columns: 1fr minmax(320px, 460px);
+  gap: 40px;
+  max-width: calc(var(--largeur-contenu) + 2 * var(--marge-page));
+  margin: 30px auto 0;
+  padding: 0 var(--marge-page);
+}
+.accueil-usages {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 10px;
+}
+.accueil-usages__titre {
+  font: var(--texte-titre-m);
+  color: var(--texte);
+}
+.accueil-usages__bulles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-12);
+}
+
+.accueil-activites {
+  position: relative;
+  display: block;
+  height: 180px;
+  overflow: hidden;
+  border-radius: var(--rayon-photo);
+  background: var(--couleur-vert-bloom);
+  color: var(--couleur-creme);
+  text-decoration: none;
+}
+.accueil-activites__photo,
+.accueil-activites__voile {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
-.home-present__mapskel {
-  width: 100%;
-  height: 100%;
-  background: var(--bloom-fond-vert-pale);
+.accueil-activites__photo {
+  object-fit: cover;
 }
-.home-present__mapcap {
-  margin: 0;
-  font-size: var(--bloom-fs-body);
-  color: var(--bloom-texte-secondaire);
+.accueil-activites__voile {
+  background: var(--voile-carte-photo);
 }
-
-/* ---------- Les trois envies (catégories) ---------- */
-.home-cats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-top: 36px;
+.accueil-activites__titre {
+  position: absolute;
+  left: 24px;
+  top: 112px;
+  font: var(--texte-titre-m);
 }
-.catcard {
-  display: flex;
-  flex-direction: column;
-  gap: var(--bloom-space-6);
-  background: var(--bloom-fond-vert-pale-2);
-  border-radius: var(--bloom-radius-card);
-  padding: 22px 26px;
-  text-decoration: none;
-  color: inherit;
-}
-.catcard:hover {
-  background: var(--bloom-fond-vert-pale-3);
-}
-.catcard__img {
-  border-radius: 23px;
-}
-.catcard__head {
-  display: flex;
-  align-items: center;
-  gap: var(--bloom-space-5);
-}
-.catcard__icon {
-  flex-shrink: 0;
-  width: 28px;
-  height: 28px;
-}
-.catcard__title {
-  font-family: var(--bloom-font-title);
-  font-size: var(--bloom-fs-title-xs); /* 18px */
-  line-height: 1.25;
-  color: var(--bloom-texte-fort);
-}
-.catcard__desc {
-  font-size: var(--bloom-fs-body);
-  line-height: 1.5;
-  color: var(--bloom-texte-secondaire);
+.accueil-activites__texte {
+  position: absolute;
+  left: 24px;
+  top: 142px;
+  font: var(--texte-petit);
 }
 
-/* ---------- CTA application ---------- */
-.home-app {
+/* Lien « Télécharger l'app » : seulement sur mobile (M01) */
+.accueil__lien-app {
+  display: none;
+}
+
+/* ---------- Bloc « L'application BLOOM » (1120 de large) ---------- */
+.accueil-app {
   display: flex;
   align-items: center;
   gap: 56px;
-  background: var(--bloom-fond-sable);
-  border-radius: var(--bloom-radius-panel);
+  max-width: 1120px;
+  margin: 54px auto 0;
   padding: 40px 48px;
-  margin-top: 40px;
+  border-radius: var(--rayon-bloc);
+  background: var(--surface-sable);
+  scroll-margin-top: 24px;
 }
-.home-app__media {
+.accueil-app__visuel {
   flex-shrink: 0;
   width: 330px;
-  max-width: 100%;
 }
-.home-app__media .illus {
-  border-radius: var(--bloom-radius-card);
+/* Illustration entière, jamais rognée (ratio 3:4 natif) */
+.accueil-app__visuel img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--rayon-carte);
 }
-.home-app__text {
+.accueil-app__texte {
+  display: flex;
   flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--espace-16);
   min-width: 0;
+  color: var(--texte-fort);
+}
+.accueil-app__surtitre {
+  font: 400 16px/normal var(--police);
+  color: var(--texte-accent);
+}
+.accueil-app__titre {
+  font: 800 36px/normal var(--police);
+  color: var(--texte-fort);
+}
+.accueil-app__intro {
+  font: 400 18px/normal var(--police);
+}
+.accueil-app__atouts {
   display: flex;
   flex-direction: column;
-  gap: var(--bloom-space-8);
-}
-.home-app__kicker {
-  margin: 0;
-  font-size: var(--bloom-fs-body);
-  letter-spacing: 0.04em;
-  color: var(--bloom-vert-bloom);
-}
-.home-app__title {
-  margin: 0;
-  font-family: var(--bloom-font-title);
-  font-weight: 400;
-  font-size: var(--bloom-fs-title-4xl); /* 36px */
-  line-height: 1.1;
-  color: var(--bloom-texte-fort);
-}
-.home-app__lead {
-  margin: 0;
-  font-size: var(--bloom-fs-body-lg);
-  color: var(--bloom-texte-fort);
-}
-.home-app__atouts {
-  list-style: none;
+  gap: var(--espace-16);
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--bloom-space-8);
+  list-style: none;
 }
-.home-app__atout {
+.accueil-app__atout {
   display: flex;
   align-items: flex-start;
-  gap: var(--bloom-space-6);
-  font-size: var(--bloom-fs-body);
-  line-height: 1.4;
-  color: var(--bloom-texte-fort);
+  gap: var(--espace-12);
+  font: 400 16px/normal var(--police);
 }
-.home-app__puce {
+.accueil-app__atout img {
   flex-shrink: 0;
   width: 12px;
   height: 24px;
-}
-.home-app__badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--bloom-space-6);
-  margin-top: var(--bloom-space-2);
-}
-.bloom-store-badge .store-badge__text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.1;
-  text-align: left;
-  white-space: nowrap;
-}
-.store-badge__text small {
-  font-family: var(--bloom-font-body);
-  font-size: var(--bloom-fs-body);
-}
-.store-badge__text strong {
-  font-family: var(--bloom-font-title);
-  font-weight: 400;
-  font-size: var(--bloom-fs-title-sm); /* 20px */
+  margin-top: -2px;
 }
 
-/* ===================== Tablette ===================== */
-@media (max-width: 960px) {
-  .home-hero {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 20px;
+/* ---------- Écrans intermédiaires ---------- */
+@media (max-width: 1279px) {
+  .accueil-hero__contenu,
+  .accueil-envies {
+    padding-inline: clamp(24px, 4vw, 80px);
   }
-  .home-hero__media {
+  .accueil-app {
+    margin-inline: clamp(24px, 4vw, 80px);
+  }
+}
+
+/* ---------- Mobile (M01) ---------- */
+@media (max-width: 959px) {
+  .accueil {
+    padding-bottom: 32px;
+  }
+  .accueil__vague-haut,
+  .accueil__vague-bas {
+    display: none;
+  }
+  .accueil__vague-haut-mobile {
+    display: block;
+    top: -30px;
+    right: -36px;
+    z-index: 2;
+  }
+
+  .accueil-hero {
+    height: auto;
+    min-height: 470px;
+    display: flex;
+    flex-direction: column;
+  }
+  .accueil-hero__voile {
+    background: var(--voile-accueil-mobile);
+  }
+  .accueil-hero__contenu {
+    flex: 1;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 236px 16px 14px;
+  }
+  .accueil-hero__titre {
+    font: var(--texte-titre-xl);
+  }
+  .accueil-hero__texte--desktop {
+    display: none;
+  }
+  .accueil-hero__texte--mobile {
+    display: block;
+  }
+  .accueil-hero__actions {
+    margin-top: 16px; /* barre de recherche à 26 px du texte */
+  }
+  .accueil-hero__actions .barre-recherche {
     width: 100%;
   }
-  .home-present {
-    flex-direction: column;
-  }
-  .home-present__card {
-    width: 100%;
-  }
-}
-
-/* ===================== Mobile ===================== */
-@media (max-width: 720px) {
-  .home {
-    padding-block: 36px 40px;
-  }
-  /* Accroche : plus de bloc coloré, texte puis visuel (Figma W11). */
-  .home-hero {
-    background: transparent;
-    border-radius: 0;
-    padding: 0;
-    gap: 16px;
-  }
-  .home-hero__title {
-    font-size: var(--bloom-fs-title-lg); /* 24px */
-  }
-  .home-hero__sub {
-    font-size: 1rem; /* 16px */
-  }
-  .home-hero__media .illus {
-    border-radius: var(--bloom-radius-card);
-  }
-
-  .home-present {
-    margin-top: 24px;
-    gap: 26px;
-  }
-  .home-present__card {
-    padding: 26px 26px 24px;
-  }
-  .home-present__mapframe {
-    height: 300px;
-  }
-
-  /* Catégories empilées, sans vignette ni icône (Figma W11). */
-  .home-cats {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    margin-top: 32px;
-  }
-  .catcard {
-    gap: var(--bloom-space-4);
-  }
-  .catcard__img,
-  .catcard__icon {
+  .accueil-hero__explorer {
     display: none;
   }
 
-  /* CTA app empilé, illustration centrée, badges pleine largeur. */
-  .home-app {
+  .accueil-envies {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 26px;
+    padding: 0 16px;
+  }
+  .accueil-usages {
+    gap: var(--espace-12);
+    padding-top: 0;
+  }
+  .accueil-usages__bulles {
+    gap: var(--espace-8);
+  }
+  .accueil-activites {
+    height: 130px;
+    border-radius: var(--rayon-bloc);
+  }
+  .accueil-activites__titre {
+    left: 16px;
+    top: 84px;
+  }
+  .accueil-activites__texte {
+    display: none;
+  }
+
+  .accueil__lien-app {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--cible-min);
+    margin: 8px 16px 0;
+    color: var(--texte-accent);
+    font: var(--texte-petit-fort);
+    text-decoration: none;
+  }
+
+  .accueil-app {
     flex-direction: column;
     align-items: stretch;
     gap: 20px;
+    margin: 8px 16px 0;
     padding: 24px 20px;
   }
-  .home-app__media {
+  .accueil-app__visuel {
     width: 225px;
-    margin-inline: auto;
+    align-self: center;
   }
-  .home-app__title {
-    font-size: var(--bloom-fs-title-xl); /* 28px */
+  .accueil-app__titre {
+    font-size: 28px;
   }
-  .home-app__badges {
+  .accueil-app__badges {
     flex-direction: column;
   }
-  .home-app__badges .bloom-store-badge {
+  .accueil-app__badges .badge-store {
     width: 100%;
   }
 }
