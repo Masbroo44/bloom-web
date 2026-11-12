@@ -1,108 +1,100 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { isFull, spotsLeft } from '../lib/activities.js';
-import { useActivities } from '../services/useActivities.js';
+import Icone from '../components/Icone.jsx';
+import { useEntete } from '../components/EnteteContext.jsx';
 import { useInscriptions } from '../activities/InscriptionsContext.jsx';
-import { categoryOf } from '../lib/categories.js';
-import CategoryIcon from '../components/CategoryIcon.jsx';
-import InscriptionButton from '../components/InscriptionButton.jsx';
+import { useActivities } from '../services/useActivities.js';
+import { estLeMidi, heureTexte, isFull, jourTexte, spotsLeft } from '../lib/activities.js';
 import './activities.css';
 
-const BASE = import.meta.env.BASE_URL;
+// Activités V5 (Figma W05 desktop, M05 mobile) : bandeau photo, filtres
+// « Cette semaine / Aujourd'hui / Le midi », liste. Activités d'exemple : leur
+// titre commence toujours par « Exemple · ».
 
-function formatDate(iso) {
-  try {
-    return new Date(iso + 'T00:00:00').toLocaleDateString('fr-FR', {
-      weekday: 'long',
-      day: 'numeric',
-      month: 'long',
-    });
-  } catch {
-    return iso;
-  }
-}
+const FILTRES = [
+  { cle: 'semaine', label: 'Cette semaine', garde: () => true },
+  { cle: 'aujourdhui', label: 'Aujourd’hui', garde: (a) => a.jour === 0 },
+  { cle: 'midi', label: 'Le midi', garde: estLeMidi },
+];
 
 export default function Activities() {
-  const { status, data: activities, error } = useActivities();
+  useEntete({ surPhoto: true });
+  const { status, data } = useActivities();
   const { isRegistered } = useInscriptions();
+  const [filtre, setFiltre] = useState('semaine');
+  const garde = FILTRES.find((f) => f.cle === filtre).garde;
+  const liste = data.filter(garde);
 
   return (
-    <div className="acts">
-      <section className="acts__intro">
-        <div className="acts__intro-text">
-          <h1 className="acts__title">Activités</h1>
-          <p className="acts__lead">
-            Des pauses et balades collectives, sans performance ni classement. Inscription et
-            désinscription directement sur la page.
-          </p>
-        </div>
-        <div className="acts__intro-media">
-          <img
-            className="illus"
-            src={`${BASE}assets/v2/illustrations/activites-marche-collective.webp`}
-            alt="Un petit groupe marche ensemble sur une allée bordée d’arbres"
-          />
-        </div>
-      </section>
+    <div className="activites">
+      <div className="activites__bandeau">
+        <img src="/assets/v5/photos/activites.jpg" alt="" />
+        <span className="activites__voile" aria-hidden="true" />
+        <h1 className="activites__titre">Activités</h1>
+      </div>
 
-      {/* Mention honnête : ces activités sont des exemples, pas des événements réels. */}
-      <p className="acts__notice">
-        Activités fictives — exemples d’affichage, aucun partenaire ni événement réel. Les
-        inscriptions sont enregistrées sur cet appareil et transmises à personne. Les lieux cités
-        proviennent des données ouvertes de Toulouse Métropole.
-      </p>
-
-      {status === 'loading' ? (
-        <p className="acts__state">Chargement des activités…</p>
-      ) : status === 'error' ? (
-        <p className="acts__state acts__state--error" role="alert">
-          Impossible de charger les activités{error ? ` (${error})` : ''}.
-        </p>
-      ) : status === 'empty' ? (
-        <p className="acts__state">Aucune activité proposée pour le moment.</p>
-      ) : (
-        <ul className="acts__list">
-          {activities.map((a) => {
-            const meta = categoryOf(a.cat);
-            const registered = isRegistered(a.id);
-            const full = isFull(a, registered);
-            const left = spotsLeft(a, registered);
-            return (
-              <li key={a.id} className="actcard">
-                <span className="actcard__cat" style={{ color: meta.labelColor }}>
-                  <CategoryIcon cat={a.cat} size={24} color={meta.color} />
-                  {meta.label.toUpperCase()}
+      <div className="activites__colonnes">
+        <div className="activites__contenu">
+          <div className="activites__filtres" role="group" aria-label="Quand ?">
+            {FILTRES.map((f) => (
+              <button
+                key={f.cle}
+                type="button"
+                className="filtre"
+                aria-pressed={filtre === f.cle}
+                onClick={() => setFiltre(f.cle)}
+              >
+                <span className={`etiquette ${filtre === f.cle ? 'etiquette--vert' : 'etiquette--contour'}`}>
+                  {f.label}
                 </span>
+              </button>
+            ))}
+          </div>
 
-                <h2 className="actcard__title">
-                  <Link to={`/activites/${a.id}`}>{a.titre}</Link>
-                </h2>
-
-                <p className="actcard__format">
-                  {a.duree}
-                  {a.effort ? ` · Effort ${a.effort}` : ''}
-                </p>
-
-                <p className="actcard__info">
-                  {formatDate(a.date)} · {a.heure}
-                  <br />
-                  {a.zone}
-                </p>
-
-                <p className="actcard__places">
-                  {full ? 'Complet' : `${left} place${left > 1 ? 's' : ''} sur ${a.capacite}`}
-                </p>
-
-                <div className="actcard__foot">
-                  <InscriptionButton activity={a} returnTo={`/activites/${a.id}`} showSpots={false} />
-                  <Link to={`/activites/${a.id}`} className="actcard__detail">
-                    Détails
+          {status === 'loading' ? <p className="activites__note">Chargement…</p> : null}
+          {status === 'ready' && liste.length === 0 ? (
+            <p className="activites__note">Aucune activité sur ce créneau.</p>
+          ) : null}
+          <ul className="activites__liste">
+            {liste.map((a) => {
+              const inscrit = isRegistered(a.id);
+              const complet = isFull(a, inscrit) && !inscrit;
+              return (
+                <li key={a.id}>
+                  <Link to={`/activites/${a.id}`} className="ligne">
+                    <span className="ligne__textes">
+                      <span className="ligne__titre">
+                        Exemple · {a.titre}
+                        {complet ? ' · Complet' : ''}
+                      </span>
+                      <span className="ligne__sous-titre">
+                        {jourTexte(a)} · {heureTexte(a)} · {a.lieu}
+                        {complet ? null : (
+                          <span className="seulement-desktop"> · {spotsLeft(a, inscrit)} places</span>
+                        )}
+                      </span>
+                    </span>
+                    <Icone nom="chevron" className="ligne__chevron" />
                   </Link>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+                </li>
+              );
+            })}
+          </ul>
+          <p className="activites__note seulement-mobile">L’inscription se fait dans l’app.</p>
+        </div>
+
+        <div className="activites__cote">
+          <div className="givree seulement-desktop">
+            <p className="givree__titre">S’inscrire</p>
+            <p className="givree__texte">
+              L’inscription se fait dans l’app BLOOM. L’organisateur voit seulement le nombre d’inscrits.
+            </p>
+          </div>
+          <Link to="/#application" className="activites__lien-app">
+            Télécharger l’app
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }

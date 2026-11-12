@@ -248,6 +248,17 @@
   align-items: flex-start;
   margin-top: 18px;
 }
+.pied__colonnes {
+  display: flex;
+  gap: 56px;
+}
+.pied__colonnes ul {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 .pied__lien {
   color: var(--texte-doux);
   font: 500 14px/26px var(--police);

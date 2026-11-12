@@ -5,7 +5,7 @@ import Icone from './Icone.jsx';
 import Vague from './Vague.jsx';
 import { useReglagesEntete } from './EnteteContext.jsx';
 
-// En-tête V5. Desktop (W01–W20) : logo, 5 onglets, puis « Paramètres et données »
+// En-tête V5. Desktop (W01–W24) : logo, 6 onglets, puis « Paramètres et données »
 // et « Télécharger l'app » à droite. Mobile (M00–M17) : logo (ou ←) et bouton ☰
 // qui ouvre le menu plein écran M00. Aucun bouton n'en recouvre un autre.
 
@@ -15,6 +15,7 @@ const ONGLETS = [
   { to: '/se-soigner', label: 'Se soigner', actif: (p) => p === '/se-soigner' || p.startsWith('/soin/') },
   { to: '/activites', label: 'Activités', actif: (p) => p.startsWith('/activites') || p.startsWith('/partenaire') },
   { to: '/infos', label: 'Infos', actif: (p) => p === '/infos' },
+  { to: '/donnees', label: 'Données', actif: (p) => p === '/donnees' },
 ];
 
 // « Télécharger l'app » mène au bloc « L'application BLOOM » de l'accueil :
@@ -151,6 +152,9 @@ function MenuMobile({ pathname, onFermer, onChoisir }) {
         ))}
         <Link to="/parametres" className="menu-mobile__lien" onClick={onChoisir}>
           Paramètres et données
+        </Link>
+        <Link to="/connexion" className="menu-mobile__lien menu-mobile__lien--petit" onClick={onChoisir}>
+          Se connecter
         </Link>
         <Link to={LIEN_APP} className="menu-mobile__lien menu-mobile__lien--petit" onClick={onChoisir}>
           Télécharger l’app

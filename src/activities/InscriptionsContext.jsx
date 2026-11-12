@@ -3,6 +3,8 @@ import {
   fetchMyInscriptions,
   registerInscription,
   cancelInscription,
+  fetchMyAlertes,
+  enableAlerte,
 } from '../services/activitiesService.js';
 
 // État partagé et réactif des inscriptions. Toute la persistance passe par le
@@ -13,11 +15,13 @@ const InscriptionsContext = createContext(null);
 
 export function InscriptionsProvider({ children }) {
   const [ids, setIds] = useState([]);
+  const [alertes, setAlertes] = useState([]);
 
   // Chargement initial via le service (état « chargement » implicite : liste vide).
   useEffect(() => {
     let alive = true;
     fetchMyInscriptions().then((list) => alive && setIds(list));
+    fetchMyAlertes().then((list) => alive && setAlertes(list));
     return () => {
       alive = false;
     };
@@ -38,9 +42,16 @@ export function InscriptionsProvider({ children }) {
     return res;
   }, []);
 
+  // Alerte « place libérée » : mémorisée sur l'appareil, aucun e-mail envoyé.
+  const activerAlerte = useCallback(async (id) => {
+    const res = await enableAlerte(id);
+    setAlertes(res.ids);
+    return res;
+  }, []);
+
   const value = useMemo(
-    () => ({ ids, isRegistered, register, unregister }),
-    [ids, isRegistered, register, unregister],
+    () => ({ ids, alertes, isRegistered, register, unregister, activerAlerte }),
+    [ids, alertes, isRegistered, register, unregister, activerAlerte],
   );
   return <InscriptionsContext.Provider value={value}>{children}</InscriptionsContext.Provider>;
 }

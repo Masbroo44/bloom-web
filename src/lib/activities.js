@@ -1,75 +1,82 @@
-// Activités de DÉMONSTRATION uniquement. Aucune n'est réelle : pas de partenaire
-// réel, pas d'événement réel. Toutes portent l'étiquette « Démonstration » dans l'UI.
-// Les lieux sont des zones génériques de Toulouse (territoire test des données),
-// pas des adresses de partenaires inventés.
+// Activités d'EXEMPLE (maquette V5, frames W05/W06/W11). Aucune n'est réelle :
+// pas de partenaire, pas de créneau réel. Elles s'affichent toujours avec le
+// préfixe « Exemple · ». Les dates sont calculées à partir d'aujourd'hui
+// (`jour` = nombre de jours à ajouter) pour ne jamais montrer un créneau passé.
+// `lieuId` relie l'activité à un vrai lieu des données publiques (carte).
 //
-// L'inscription/désinscription et l'état « complet » fonctionnent réellement, mais
-// le stockage est LOCAL (navigateur) tant que la Phase 4 (serveur + comptes validés
-// par la cyber) n'est pas en place.
+// L'inscription et l'alerte « place libérée » sont enregistrées dans le
+// navigateur seulement (aucun envoi) tant que la cyber n'a pas validé les comptes.
 
 export const ACTIVITIES = [
   {
-    id: 'demo-marche-collective',
-    titre: 'Marche douce collective',
-    cat: 'souffler',
-    zone: 'Jardin des Plantes (secteur)',
-    date: '2026-11-15',
-    heure: '10:00',
-    duree: '45 min',
-    effort: 'doux',
-    capacite: 12,
-    deja: 5, // places déjà réservées (démo)
-    resume: 'Une boucle tranquille pour couper mentalement, sans performance ni chrono.',
-    details:
-      "Rendez-vous pour une marche lente en petit groupe, pensée pour les personnes qui " +
-      "passent la journée assises. On avance à son rythme. Prévoir de l'eau et des chaussures confortables.",
-  },
-  {
-    id: 'demo-pause-active',
-    titre: 'Pause active 15 minutes',
+    id: 'marche-du-midi',
+    titre: 'La marche du midi',
     cat: 'bouger',
-    zone: 'Quartier Compans-Caffarelli',
-    date: '2026-11-16',
+    jour: 0,
     heure: '12:30',
-    duree: '15 min',
-    effort: 'modéré',
-    capacite: 8,
-    deja: 3,
-    resume: 'Micro-pause d’étirements et de mobilité entre deux créneaux de télétravail.',
-    details:
-      'Quelques mouvements simples de mobilité pour le dos et la nuque, à faire en tenue de ville. ' +
-      'Idéal pour couper une longue période assise, au travail comme à la maison.',
-  },
-  {
-    id: 'demo-decouverte-marche',
-    titre: 'Découverte d’un marché de quartier',
-    cat: 'manger',
-    zone: 'Marché Saint-Aubin (secteur)',
-    date: '2026-11-17',
-    heure: '09:30',
-    duree: '1 h',
-    capacite: 10,
-    deja: 10, // COMPLET pour démontrer l'état « complet »
-    resume: 'Balade gourmande pour repérer les étals de produits frais de saison.',
-    details:
-      'Petit tour collectif d’un marché de plein-vent pour apprendre à composer un panier de saison ' +
-      'à petit budget. Les jours et horaires des marchés proviennent des données publiques de la ville.',
-  },
-  {
-    id: 'demo-footing-debutant',
-    titre: 'Footing débutant très lent',
-    cat: 'bouger',
-    zone: 'Prairie des Filtres (secteur)',
-    date: '2026-11-18',
-    heure: '18:15',
     duree: '30 min',
-    effort: 'doux',
+    niveau: 'Facile',
+    lieu: 'Square Charles de Gaulle',
+    rendezVous: 'Rendez-vous à l’entrée du square',
+    lieuId: 'espaces-verts-4020',
+    capacite: 12,
+    deja: 6,
+    description: 'Une marche lente de 30 minutes, à ton rythme. Rien à apporter.',
+  },
+  {
+    id: 'yoga-doux',
+    titre: 'Yoga doux',
+    cat: 'souffler',
+    jour: 1,
+    heure: '12:15',
+    lieu: 'Prairie des Filtres',
+    lieuId: 'espaces-verts-2038',
     capacite: 15,
-    deja: 7,
-    resume: 'Premier footing sans pression, alternance marche et course.',
-    details:
-      'Séance d’initiation en groupe, sans classement ni chrono. On s’arrête dès qu’on en a besoin. ' +
-      'Le parcours exact est choisi sur place (le site ne calcule pas d’itinéraire).',
+    deja: 15, // complet (W06)
+  },
+  {
+    id: 'etirements-meme-jour',
+    titre: 'Étirements en plein air',
+    cat: 'bouger',
+    jour: 1,
+    heure: '12:30',
+    lieu: 'Jardin des Plantes',
+    lieuId: 'espaces-verts-385',
+    capacite: 12,
+    deja: 8,
+  },
+  {
+    id: 'marche-lente',
+    titre: 'Marche lente',
+    cat: 'bouger',
+    jour: 1,
+    heure: '12:45',
+    lieu: 'Prairie des Filtres',
+    lieuId: 'espaces-verts-2038',
+    capacite: 12,
+    deja: 4,
+  },
+  {
+    id: 'etirements',
+    titre: 'Étirements en plein air',
+    cat: 'bouger',
+    jour: 2,
+    heure: '12:30',
+    lieu: 'Jardin des Plantes',
+    lieuId: 'espaces-verts-385',
+    capacite: 12,
+    deja: 8,
+  },
+  {
+    id: 'renfo-leger',
+    titre: 'Renfo léger',
+    cat: 'bouger',
+    jour: 5,
+    heure: '18:00',
+    lieu: 'Compans-Caffarelli',
+    lieuId: 'espaces-verts-3201',
+    capacite: 12,
+    deja: 4,
   },
 ];
 
@@ -77,26 +84,65 @@ export function getActivity(id) {
   return ACTIVITIES.find((a) => a.id === id) ?? null;
 }
 
-const KEY = 'bloom.demo.inscriptions';
+// ---------- Dates et heures au format Figma ----------
 
-export function readInscriptions() {
+export function dateDe(activite, aujourdhui = new Date()) {
+  const d = new Date(aujourdhui);
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() + activite.jour);
+  return d;
+}
+
+// « Aujourd’hui » ou « Jeu. 12 nov. » (majuscule) / « jeu. 12 nov. »
+export function jourTexte(activite, { majuscule = true } = {}) {
+  if (activite.jour === 0) return majuscule ? 'Aujourd’hui' : 'aujourd’hui';
+  const d = dateDe(activite);
+  const semaine = d.toLocaleDateString('fr-FR', { weekday: 'short' });
+  const mois = d.toLocaleDateString('fr-FR', { month: 'short' });
+  const texte = `${semaine} ${d.getDate()} ${mois}`;
+  return majuscule ? texte.charAt(0).toUpperCase() + texte.slice(1) : texte;
+}
+
+// « 12h30 », « 18h »
+export function heureTexte(activite) {
+  const [h, m] = activite.heure.split(':');
+  return m === '00' ? `${Number(h)}h` : `${Number(h)}h${m}`;
+}
+
+// Le midi = créneau qui commence entre 11 h 30 et 14 h.
+export function estLeMidi(activite) {
+  const [h, m] = activite.heure.split(':').map(Number);
+  const minutes = h * 60 + m;
+  return minutes >= 11 * 60 + 30 && minutes <= 14 * 60;
+}
+
+// ---------- Inscriptions et alertes (stockage local) ----------
+
+const CLE_INSCRIPTIONS = 'bloom.demo.inscriptions';
+const CLE_ALERTES = 'bloom.demo.alertes';
+
+function lire(cle) {
   try {
-    const raw = localStorage.getItem(KEY);
-    return raw ? JSON.parse(raw) : [];
+    const brut = localStorage.getItem(cle);
+    return brut ? JSON.parse(brut) : [];
   } catch {
     return [];
   }
 }
-
-export function writeInscriptions(ids) {
+function ecrire(cle, valeur) {
   try {
-    localStorage.setItem(KEY, JSON.stringify(ids));
+    localStorage.setItem(cle, JSON.stringify(valeur));
   } catch {
-    /* stockage indisponible : on garde l'état en mémoire pour la session */
+    /* stockage indisponible : l'état reste en mémoire pour la session */
   }
 }
 
-// Nombre de places occupées = base de démo + 1 si l'utilisateur est inscrit.
+export const readInscriptions = () => lire(CLE_INSCRIPTIONS);
+export const writeInscriptions = (ids) => ecrire(CLE_INSCRIPTIONS, ids);
+export const readAlertes = () => lire(CLE_ALERTES);
+export const writeAlertes = (ids) => ecrire(CLE_ALERTES, ids);
+
+// Places occupées = places d'exemple + 1 si l'utilisateur est inscrit.
 export function occupancy(activity, registered) {
   return activity.deja + (registered ? 1 : 0);
 }

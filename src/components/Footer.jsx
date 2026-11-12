@@ -4,11 +4,19 @@ import BadgesStores from './BadgesStores.jsx';
 
 // Pied de page V5 (Figma « Pied de page », présent sur toutes les frames desktop,
 // absent des frames mobiles : sur mobile, ces liens sont dans le menu ☰ et Infos).
-const LIENS = [
-  { to: '/infos', label: 'Sources et licences' },
-  { to: '/confidentialite', label: 'Confidentialité' },
-  { to: '/parametres', label: 'Paramètres et données' },
-  { to: '/#application', label: 'Télécharger l’app' },
+// Deux colonnes de liens, comme la frame « Liens pied ».
+const COLONNES = [
+  [
+    { to: '/infos', label: 'Sources et licences' },
+    { to: '/confidentialite', label: 'Confidentialité' },
+    { to: '/credits-photos', label: 'Crédits photos' },
+    { to: '/#application', label: 'Télécharger l’app' },
+  ],
+  [
+    { to: '/donnees', label: 'Données de la ville' },
+    { to: '/parametres', label: 'Paramètres et données' },
+    { to: '/connexion', label: 'Se connecter' },
+  ],
 ];
 
 export default function Footer() {
@@ -20,11 +28,19 @@ export default function Footer() {
             <Wordmark />
           </Link>
           <nav className="pied__liens" aria-label="Liens de bas de page">
-            {LIENS.map((l) => (
-              <Link key={l.label} to={l.to} className="pied__lien">
-                {l.label}
-              </Link>
-            ))}
+            <div className="pied__colonnes">
+              {COLONNES.map((colonne, i) => (
+                <ul key={i}>
+                  {colonne.map((l) => (
+                    <li key={l.label}>
+                      <Link to={l.to} className="pied__lien">
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
             <Link to="/partenaire" className="pied__lien pied__lien--partenaire">
               Espace partenaire
             </Link>

@@ -43,6 +43,12 @@
     rgba(18, 91, 74, 0.94) 100%
   );
   --voile-carte-photo: linear-gradient(180deg, rgba(17, 17, 17, 0.06) 0%, rgba(17, 17, 17, 0.82) 100%);
+  --voile-activites: linear-gradient(
+    180deg,
+    rgba(17, 17, 17, 0.63) 0%,
+    rgba(17, 17, 17, 0.13) 40%,
+    rgba(18, 91, 74, 0.88) 100%
+  );
   --voile-haut-photo: linear-gradient(180deg, rgba(17, 17, 17, 0.63) 0%, rgba(17, 17, 17, 0) 100%);
 
   /* ---- Rayons (variables « rayon/… ») ---- */

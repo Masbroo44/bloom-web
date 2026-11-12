@@ -21,6 +21,8 @@ import {
   getActivity as getLocalActivity,
   readInscriptions,
   writeInscriptions,
+  readAlertes,
+  writeAlertes,
   isFull,
 } from '../lib/activities.js';
 
@@ -58,5 +60,18 @@ export async function cancelInscription(id) {
   // FUTUR : DELETE /api/activites/:id/inscription
   const next = readInscriptions().filter((x) => x !== id);
   writeInscriptions(next);
+  return local({ ok: true, ids: next });
+}
+
+// Alerte « me prévenir si une place se libère » (W06 → W13).
+// FUTUR : POST /api/activites/:id/alerte — aujourd'hui, rien n'est envoyé.
+export async function fetchMyAlertes() {
+  return local(readAlertes());
+}
+
+export async function enableAlerte(id) {
+  const ids = readAlertes();
+  const next = ids.includes(id) ? ids : [...ids, id];
+  writeAlertes(next);
   return local({ ok: true, ids: next });
 }
