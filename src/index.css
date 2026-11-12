@@ -356,6 +356,19 @@ button {
 }
 
 /* ---------- Utilitaires ---------- */
+/* Quand Figma donne un texte différent sur ordinateur et sur mobile */
+.seulement-mobile {
+  display: none;
+}
+@media (max-width: 959px) {
+  .seulement-mobile {
+    display: block;
+  }
+  .seulement-desktop {
+    display: none !important;
+  }
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

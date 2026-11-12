@@ -1,0 +1,238 @@
+/* Fiches V5 : fiche lieu (W03/W17, M03), itinéraire (W09, M09) et fiche lieu de
+   soin (W10, M10). Même grille : visuel ou carte à gauche, contenu à droite. */
+
+.fiche {
+  display: grid;
+  grid-template-columns: 640fr 580fr;
+  column-gap: 60px;
+  align-items: start;
+  width: 100%;
+  max-width: calc(var(--largeur-contenu) + 2 * var(--marge-page));
+  margin: 0 auto;
+  padding: 24px var(--marge-page) 32px;
+}
+.fiche__vague {
+  top: 640px;
+  left: 40px;
+  z-index: 2;
+}
+
+/* Visuel 640 × 700 : illustration générique, mention « Illustration » en coin */
+.fiche__visuel {
+  position: relative;
+  height: 700px;
+  overflow: hidden;
+  border-radius: var(--rayon-photo);
+  background: var(--surface-sable);
+}
+.fiche__visuel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fiche__mention {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+}
+
+.fiche__feuille {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  min-width: 0;
+}
+.fiche__feuille > .givree {
+  align-self: stretch;
+}
+.fiche__retour {
+  margin-left: -12px; /* le texte s'aligne sur la colonne, comme dans Figma */
+}
+.fiche__titres {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.fiche__titre {
+  font: var(--texte-titre-xl);
+  color: var(--texte);
+}
+.fiche__sous-titre {
+  font: var(--texte-corps);
+  color: var(--texte-doux);
+}
+.fiche__etiquettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-8);
+}
+.fiche__source {
+  font: var(--texte-petit);
+  color: var(--texte-doux);
+}
+.fiche__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-12);
+}
+.fiche--introuvable {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-16);
+}
+
+/* ---------- Itinéraire (W09) : contenu 560 + carte 660 ---------- */
+.itineraire {
+  display: grid;
+  grid-template-columns: 560fr 660fr;
+  column-gap: 60px;
+  align-items: start;
+  width: 100%;
+  max-width: calc(var(--largeur-contenu) + 2 * var(--marge-page));
+  margin: 0 auto;
+  padding: 24px var(--marge-page) 64px;
+}
+.itineraire__contenu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  min-width: 0;
+}
+.itineraire__contenu > .givree,
+.itineraire__trajet {
+  align-self: stretch;
+}
+.itineraire__carte {
+  height: 700px;
+}
+.itineraire__trajet {
+  overflow: hidden;
+  border-radius: var(--rayon-bloc);
+  background: var(--surface);
+}
+.itineraire__trajet .ligne {
+  border-radius: 0;
+  background: transparent;
+}
+.itineraire__champ {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: var(--texte-petit);
+  color: var(--texte);
+}
+.itineraire__champ::placeholder {
+  color: var(--texte-doux);
+  opacity: 1;
+}
+
+/* ---------- Écrans intermédiaires ---------- */
+@media (max-width: 1279px) {
+  .fiche,
+  .itineraire {
+    column-gap: 32px;
+    padding-inline: clamp(24px, 4vw, 80px);
+  }
+}
+
+/* ---------- Mobile (M03, M09) ---------- */
+@media (max-width: 959px) {
+  .fiche {
+    display: block;
+    padding: 0; /* le bouton « Y aller » est fixé en bas de l'écran */
+  }
+  .fiche__vague {
+    display: none;
+  }
+  .fiche__visuel {
+    height: 300px;
+    border-radius: 0;
+  }
+  /* Ombre en haut de la photo pour garder les boutons ← et ☰ lisibles */
+  .fiche__visuel::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 140px;
+    background: var(--voile-haut-photo);
+  }
+  .fiche__mention {
+    bottom: 56px;
+  }
+  /* Feuille crème qui remonte sur la photo, avec sa poignée */
+  .fiche__feuille {
+    position: relative;
+    gap: 14px;
+    min-height: calc(100vh - 260px); /* la feuille descend jusqu'en bas */
+    margin-top: -40px;
+    padding: 32px 16px 100px;
+    border-radius: var(--rayon-photo) var(--rayon-photo) 0 0;
+    background: var(--fond-feuille);
+  }
+  .fiche__feuille::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    width: 40px;
+    height: 4px;
+    margin-left: -20px;
+    border-radius: 2px;
+    background: var(--couleur-ligne);
+  }
+  .fiche__retour {
+    display: none;
+  }
+  .fiche__titre {
+    font: var(--texte-titre-l);
+  }
+  .fiche__sous-titre {
+    font: var(--texte-petit);
+  }
+  .fiche__actions {
+    position: fixed;
+    right: 16px;
+    bottom: 24px;
+    left: 16px;
+    z-index: 30;
+    flex-direction: column;
+  }
+  .fiche__y-aller {
+    width: 100%;
+  }
+  .fiche--introuvable {
+    padding: 16px;
+  }
+
+  .itineraire {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    padding: 0 16px 150px;
+  }
+  .itineraire__carte {
+    order: -1; /* la carte passe avant le texte (M09) */
+    height: 360px;
+  }
+  .itineraire__contenu {
+    gap: 14px;
+  }
+  .itineraire__titre {
+    position: absolute; /* titre déjà affiché dans l'en-tête mobile */
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .itineraire__actions {
+    flex-direction: column-reverse; /* « Retour à la fiche » au-dessus */
+  }
+  .itineraire__actions .bouton {
+    width: 100%;
+  }
+}

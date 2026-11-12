@@ -1,5 +1,5 @@
-/* Explorer V5 — W02 (desktop) et M02 (mobile). Le bloc carte (.carte-bloc) est
-   partagé avec Se soigner, la fiche soin et l'itinéraire. */
+/* Explorer V5 — W02 (desktop) et M02 (mobile). Le bloc carte est dans
+   components/carte.css (partagé avec Se soigner, la fiche soin, l'itinéraire). */
 
 .explorer {
   display: grid;
@@ -57,64 +57,6 @@
 .explorer--erreur {
   display: block;
   height: auto;
-}
-
-/* ---------- Bloc carte (Carte OpenFreeMap adoucie) ---------- */
-.carte-bloc {
-  position: relative;
-  min-height: 0;
-  overflow: hidden;
-  border-radius: var(--rayon-photo);
-  background: var(--carte-fond);
-  isolation: isolate;
-}
-.carte-maplibre {
-  position: absolute;
-  inset: 0;
-}
-.carte-bloc__voile {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: var(--carte-voile);
-  pointer-events: none;
-}
-.carte-bloc__erreur {
-  position: absolute;
-  inset: 24px;
-  height: fit-content;
-}
-
-/* Bouton ⓘ d'attribution (32 px, crème, en bas à gauche comme Figma) */
-.carte-bloc .maplibregl-ctrl-bottom-left {
-  z-index: 2;
-}
-.carte-bloc .maplibregl-ctrl-bottom-left .maplibregl-ctrl {
-  margin: 0 0 12px 12px;
-}
-.carte-bloc .maplibregl-ctrl-attrib.maplibregl-compact {
-  min-height: 32px;
-  padding: 0;
-  border-radius: 16px;
-  background: var(--carte-bouton);
-  color: var(--texte);
-  font: var(--texte-libelle);
-  opacity: 0.95;
-  box-shadow: var(--carte-bouton-ombre);
-}
-.carte-bloc .maplibregl-ctrl-attrib.maplibregl-compact-show {
-  padding: 6px 12px 6px 36px;
-}
-.carte-bloc .maplibregl-ctrl-attrib a {
-  color: var(--texte);
-}
-.carte-bloc .maplibregl-ctrl-attrib-button {
-  left: 0;
-  right: auto;
-  width: 32px;
-  height: 32px;
-  border-radius: 16px;
-  background: var(--carte-bouton) url('/assets/v5/icons/info.svg') center / 24px no-repeat;
 }
 
 /* ---------- Écrans intermédiaires ---------- */

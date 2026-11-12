@@ -43,6 +43,7 @@
     rgba(18, 91, 74, 0.94) 100%
   );
   --voile-carte-photo: linear-gradient(180deg, rgba(17, 17, 17, 0.06) 0%, rgba(17, 17, 17, 0.82) 100%);
+  --voile-haut-photo: linear-gradient(180deg, rgba(17, 17, 17, 0.63) 0%, rgba(17, 17, 17, 0) 100%);
 
   /* ---- Rayons (variables « rayon/… ») ---- */
   --rayon-pilule: 999px;
@@ -105,6 +106,7 @@
   --surface: var(--couleur-blanc); /* cartes, champs, bulles */
   --surface-sable: var(--couleur-sable);
   --surface-givree: var(--couleur-givre-clair);
+  --fond-feuille: var(--couleur-creme); /* feuille qui remonte sur la photo (mobile) */
   --texte: var(--couleur-noir);
   --texte-fort: var(--couleur-encre);
   --texte-doux: var(--couleur-texte-secondaire);
@@ -132,6 +134,7 @@
     --surface: rgba(17, 17, 17, 0.32);
     --surface-sable: rgba(17, 17, 17, 0.32);
     --surface-givree: var(--couleur-givre-sombre);
+    --fond-feuille: rgba(17, 17, 17, 0.92);
     --texte: var(--couleur-creme);
     --texte-fort: var(--couleur-creme);
     --texte-doux: rgba(251, 243, 232, 0.78);

@@ -15,6 +15,8 @@ const Dashboard = lazy(() => import('./pages/Dashboard.jsx'));
 const Activities = lazy(() => import('./pages/Activities.jsx'));
 const ActivityDetail = lazy(() => import('./pages/ActivityDetail.jsx'));
 const Informations = lazy(() => import('./pages/Informations.jsx'));
+const FicheLieu = lazy(() => import('./pages/FicheLieu.jsx'));
+const Itineraire = lazy(() => import('./pages/Itineraire.jsx'));
 
 function Loading() {
   return <div className="route-loading">Chargement…</div>;
@@ -48,7 +50,9 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/explorer" element={<Explorer />} />
-            <Route path="/lieu/:id" element={<Explorer />} />
+            <Route path="/lieu/:id" element={<FicheLieu />} />
+            <Route path="/lieu/:id/itineraire" element={<Itineraire />} />
+            <Route path="/soin/:id/itineraire" element={<Itineraire />} />
             <Route path="/se-soigner" element={<SeSoigner />} />
             {/* Crédits (W26) = carte + fenêtre « Informations et crédits » ouverte */}
             <Route path="/credits" element={<Explorer />} />

@@ -1,4 +1,5 @@
 import MapView from './MapView.jsx';
+import './carte.css';
 
 // Bloc Figma « Carte OpenFreeMap adoucie » : carte arrondie, voile crème léger
 // par-dessus le fond. Si le fournisseur de carte ne répond pas, un message
