@@ -67,6 +67,11 @@ export default function MapView({
     // dépliée au départ, repliable derrière le bouton ⓘ comme dans Figma.
     carte.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
 
+    // La carte suit la taille de son bloc (styles chargés après elle, rotation
+    // du téléphone, fenêtre redimensionnée…).
+    const observateur = new ResizeObserver(() => carte.resize());
+    observateur.observe(conteneur.current);
+
     const minuteur = setTimeout(() => {
       if (!pret.current) rappels.current.onErreur?.('Le fond de carte n’a pas répondu.');
     }, DELAI_CHARGEMENT_MS);
@@ -189,6 +194,7 @@ export default function MapView({
 
     return () => {
       clearTimeout(minuteur);
+      observateur.disconnect();
       media.removeEventListener('change', surChangementTheme);
       pret.current = false;
       carte.remove();

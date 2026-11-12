@@ -1,219 +1,90 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import MapView from '../components/MapView.jsx';
-import SearchBar from '../components/SearchBar.jsx';
-import InfoCredits from '../components/InfoCredits.jsx';
-import CategoryIcon from '../components/CategoryIcon.jsx';
-import PlaceCard from '../components/PlaceCard.jsx';
-import { CATEGORY_LIST } from '../lib/categories.js';
-import { filterPlaces, rankPlaces } from '../lib/places.js';
-import './explorer.css';
+import { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import CarteBloc from '../components/CarteBloc.jsx';
+import Icone from '../components/Icone.jsx';
+import LigneLieu from '../components/LigneLieu.jsx';
+import { useData } from '../data/DataContext.jsx';
+import { distanceKm } from '../lib/places.js';
 import './sesoigner.css';
 
-const BASE = import.meta.env.BASE_URL;
-const TOULOUSE_CENTER = { lon: 1.4442, lat: 43.6045 };
-const RESULT_LIMIT = 80;
+// Se soigner V5 (Figma W04 desktop, M04 mobile) : vraies données FINESS
+// (pharmacies, centres et maisons de santé de Toulouse), horaires « à vérifier »
+// car la source ne les fournit pas, aucune note. Rappel d'urgence 15 / 112.
 
-// Charge le jeu « Se soigner » (FINESS filtré Toulouse, produit par le pipeline,
-// servi en statique — aucun appel direct à data.gouv.fr depuis le navigateur).
-function useSoin() {
-  const [state, setState] = useState({ status: 'loading', places: [], error: null });
-  useEffect(() => {
-    let alive = true;
-    fetch(`${BASE}data/soin.geojson`)
-      .then((r) => {
-        if (!r.ok) throw new Error(`soin.geojson : HTTP ${r.status}`);
-        return r.json();
-      })
-      .then((j) => {
-        if (!alive) return;
-        const places = j.features.map((f) => ({
-          ...f.properties,
-          lon: f.geometry.coordinates[0],
-          lat: f.geometry.coordinates[1],
-        }));
-        setState({ status: 'ready', places, error: null });
-      })
-      .catch((e) => alive && setState({ status: 'error', places: [], error: e.message }));
-    return () => {
-      alive = false;
-    };
-  }, []);
-  return state;
-}
-
-function fmtDist(d) {
-  return d < 1 ? `${Math.round(d * 1000)} m` : `${d.toFixed(1)} km`;
-}
+const TOULOUSE = { lon: 1.4442, lat: 43.6045 };
+const NB_LIGNES = 8; // lieux de soin les plus proches du centre de la carte
 
 export default function SeSoigner() {
-  const { status, places, error } = useSoin();
-  const [q, setQ] = useState('');
-  const [selectedId, setSelectedId] = useState(null);
-  const [userLocation, setUserLocation] = useState(null);
-  const [mapCenter, setMapCenter] = useState(TOULOUSE_CENTER);
-  const [mapError, setMapError] = useState(null);
-  const [geoMsg, setGeoMsg] = useState('');
-  const [sheetOpen, setSheetOpen] = useState(true);
-  const [infoOpen, setInfoOpen] = useState(false);
+  const { status, soins } = useData();
+  const navigate = useNavigate();
+  const [centre, setCentre] = useState(TOULOUSE);
+  const [erreurCarte, setErreurCarte] = useState(null);
 
-  const filtered = useMemo(() => filterPlaces(places, { q }), [places, q]);
-  const origin = userLocation ?? mapCenter;
-  const { visible, total } = useMemo(() => rankPlaces(filtered, origin, RESULT_LIMIT), [filtered, origin]);
-  const selected = useMemo(() => places.find((p) => p.id === selectedId) ?? null, [places, selectedId]);
-
-  function handleSelect(id) {
-    setSelectedId((cur) => (cur === id ? null : id));
-    setSheetOpen(true);
-  }
-
-  // Géolocalisation demandée explicitement, jamais stockée ni journalisée.
-  function locate() {
-    if (!('geolocation' in navigator)) {
-      setGeoMsg('La géolocalisation n’est pas disponible sur cet appareil.');
-      return;
-    }
-    setGeoMsg('Localisation en cours…');
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setUserLocation({ lon: pos.coords.longitude, lat: pos.coords.latitude });
-        setGeoMsg('');
-      },
-      () => setGeoMsg('Position refusée ou indisponible. Vous pouvez chercher manuellement.'),
-      { enableHighAccuracy: false, timeout: 8000, maximumAge: 0 },
-    );
-  }
+  const proches = useMemo(
+    () =>
+      [...soins]
+        .map((l) => ({ l, d: distanceKm(centre.lon, centre.lat, l.lon, l.lat) }))
+        .sort((a, b) => a.d - b.d)
+        .slice(0, NB_LIGNES)
+        .map((x) => x.l),
+    [soins, centre],
+  );
 
   return (
-    <div className="explorer">
-      {mapError ? (
-        <div className="explorer__mapfail" role="status">
-          <div>
-            <h2>Carte momentanément indisponible</h2>
-            <p>{mapError} La liste des lieux ci-dessous reste utilisable.</p>
-          </div>
-        </div>
-      ) : status === 'ready' ? (
-        <MapView
-          places={filtered}
-          selected={selected}
-          onSelect={handleSelect}
-          onError={(m) => setMapError(m)}
-          userLocation={userLocation}
-          onMoveEnd={setMapCenter}
-        />
-      ) : (
-        <div className="explorer__maploading">Chargement de la carte…</div>
-      )}
+    <div className="soigner">
+      <div className="soigner__colonne">
+        <img className="soigner__photo" src="/assets/v5/photos/se-soigner.jpg" alt="" />
 
-      <div className="explorer__top">
-        <SearchBar
-          value={q}
-          onChange={setQ}
-          onLocate={locate}
-          locating={geoMsg === 'Localisation en cours…'}
-          onInfo={() => setInfoOpen(true)}
-        />
-        <div className="filterbar" role="group" aria-label="Catégories">
-          <div className="filterbar__row">
-            {CATEGORY_LIST.map((c) => (
-              <Link key={c.key} to={`/explorer?cat=${c.key}`} className="ex-chip">
-                <CategoryIcon cat={c.key} size={20} color={c.color} />
-                {c.label}
-              </Link>
+        <div className="soigner__contenu">
+          <h1 className="soigner__titre">Se soigner</h1>
+          <p className="soigner__accroche">Une douleur qui dure mérite un avis, sans attendre que ça s’aggrave.</p>
+
+          {status === 'loading' ? <p className="soigner__source">Chargement des lieux de soin…</p> : null}
+          <ul className="soigner__liste">
+            {proches.map((l) => (
+              <li key={l.id}>
+                <LigneLieu
+                  lieu={l}
+                  to={`/soin/${l.id}`}
+                  icone="soin"
+                  sousTitre={`${l.address} · Horaires : à vérifier`}
+                />
+              </li>
             ))}
-            <span className="ex-chip ex-chip--on" aria-current="page" style={{ background: 'var(--bloom-vert-bloom)', borderColor: 'var(--bloom-vert-bloom)' }}>
-              <CategoryIcon cat="soin" size={20} color="#fff" />
-              Se soigner
-            </span>
-          </div>
-        </div>
-        {geoMsg ? (
-          <p className="explorer__geomsg" role="status">
-            {geoMsg}
+          </ul>
+
+          <p className="soigner__source seulement-desktop">
+            Source : FINESS, data.gouv.fr (extraction du 04/05/2026). Pas de note. Rien n’est enregistré.
           </p>
-        ) : null}
-      </div>
-
-      <div className={'explorer__panel' + (sheetOpen ? ' is-open' : '')}>
-        <button
-          className="explorer__handle"
-          onClick={() => setSheetOpen((o) => !o)}
-          aria-expanded={sheetOpen}
-          aria-label={sheetOpen ? 'Réduire le panneau' : 'Ouvrir le panneau'}
-        >
-          <span />
-        </button>
-        {!selected ? (
-          <img
-            className="explorer__mascotte soin__mascotte"
-            src={`${BASE}assets/v2/mascotte/pousse-soin.png`}
-            alt=""
-            aria-hidden="true"
-          />
-        ) : null}
-        <div className="explorer__panel-scroll">
-          <div className="soin">
-            {!selected ? (
-              <p className="results__head soin__head">
-                Se soigner · pharmacies et centres de santé proches
-              </p>
-            ) : null}
-            <p className="soin__urgence" role="note">
-              Urgence : appelez le 15 (ou le 112)
-            </p>
-            {selected ? (
-              <PlaceCard place={selected} onClose={() => setSelectedId(null)} />
-            ) : (
-            <div className="soin__body">
-              {status === 'loading' ? (
-                <p className="soin__state">Chargement de l’annuaire santé…</p>
-              ) : status === 'error' ? (
-                <p className="soin__state">
-                  Annuaire santé momentanément indisponible ({error}). En cas d’urgence, appelez le
-                  15 (ou le 112).
-                </p>
-              ) : (
-                <>
-                  <ul className="soin__list">
-                    {visible.map((p) => (
-                      <li key={p.id}>
-                        <button
-                          type="button"
-                          className={'soin-row' + (selectedId === p.id ? ' soin-row--on' : '')}
-                          onClick={() => handleSelect(p.id)}
-                        >
-                          <span className="soin-row__dot">
-                            <CategoryIcon cat="soin" size={20} color="var(--bloom-vert-bloom)" />
-                          </span>
-                          <span className="soin-row__text">
-                            <span className="soin-row__name">{p.name}</span>
-                            <span className="soin-row__meta">
-                              {p.type}
-                              {p.address ? ` · ${p.address}` : ''}
-                            </span>
-                            <span className="soin-row__hours">Horaires : à vérifier</span>
-                          </span>
-                          {typeof p._d === 'number' ? (
-                            <span className="soin-row__dist">{fmtDist(p._d)}</span>
-                          ) : null}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="soin__source">
-                    Source : FINESS, data.gouv.fr (04/05/2026). Horaires non fournis par la source.
-                    {total > visible.length ? ` · ${visible.length} lieux les plus proches sur ${total}.` : ''}
-                  </p>
-                </>
-              )}
-            </div>
-            )}
-          </div>
+          <p className="soigner__source soigner__source--mobile seulement-mobile">
+            Source : FINESS, data.gouv.fr (04/05/2026). Rien n’est enregistré.
+          </p>
         </div>
       </div>
 
-      {infoOpen ? <InfoCredits onClose={() => setInfoOpen(false)} /> : null}
+      <div className="soigner__droite">
+        <CarteBloc
+          className="soigner__carte"
+          label="Carte des lieux de soin"
+          erreur={erreurCarte}
+          onErreur={setErreurCarte}
+          lieux={soins}
+          onChoisir={(l) => navigate(`/soin/${l.id}`)}
+          onDeplacement={setCentre}
+        />
+        <div className="givree soigner__urgence">
+          <p className="givree__titre">Urgence</p>
+          <p className="givree__texte">
+            Appelle le <a href="tel:15">15</a> (Samu) ou le <a href="tel:112">112</a>.
+          </p>
+        </div>
+      </div>
+
+      {/* Mobile : bouton d'urgence fixé en bas (M04), appel direct */}
+      <a href="tel:15" className="bouton bouton--contour soigner__appel">
+        <Icone nom="telephone" />
+        Urgence : 15 ou 112
+      </a>
     </div>
   );
 }

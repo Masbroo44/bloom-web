@@ -1,100 +1,111 @@
-/* Page « Se soigner » (Figma V2 · W40 / W41). Réutilise la mise en page de
-   l'explorateur (explorer.css) ; ici, seulement les éléments propres : rappel
-   d'urgence toujours visible, liste des lieux santé, source FINESS. */
+/* Se soigner V5 — W04 (desktop) et M04 (mobile). */
 
-.soin__head {
-  position: static; /* le rappel d'urgence juste dessous prend le rôle collant */
-}
-
-/* Rappel d'urgence — toujours visible (collé en haut du panneau pendant le défilement). */
-.soin__urgence {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  margin: 0 14px 8px;
-  padding: 10px 14px;
-  border-radius: var(--bloom-radius-lg);
-  background: var(--bloom-erreur-fond);
-  color: var(--bloom-erreur);
-  font-size: var(--bloom-fs-body);
-}
-
-.soin__body {
-  padding: 0 14px 8px;
-}
-.soin__state {
-  margin: 8px 0;
-  color: var(--bloom-texte-secondaire);
-}
-
-.soin__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.soin-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  text-align: left;
-  background: transparent;
-  border: none;
-  border-radius: var(--bloom-radius-md);
-  padding: 8px 6px;
-  min-height: 56px;
-  cursor: pointer;
-}
-.soin-row:hover {
-  background: var(--bloom-fond-vert-pale-3);
-}
-.soin-row--on {
-  background: var(--bloom-fond-vert-tendre-pale);
-}
-.soin-row__dot {
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--bloom-radius-3xl); /* ~rond sur 36px */
-  background: var(--bloom-vert-tendre);
+.soigner {
   display: grid;
-  place-items: center;
+  grid-template-columns: 640fr 580fr;
+  column-gap: 60px;
+  align-items: start;
+  width: 100%;
+  max-width: calc(var(--largeur-contenu) + 2 * var(--marge-page));
+  margin: 0 auto;
+  padding: 24px var(--marge-page) 64px;
 }
-.soin-row__text {
-  flex: 1;
-  min-width: 0;
+.soigner__colonne,
+.soigner__droite {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  min-width: 0;
 }
-.soin-row__name {
-  color: var(--bloom-texte-fort);
-  font-size: var(--bloom-fs-body);
-  line-height: 1.35;
+.soigner__colonne {
+  gap: 24px;
 }
-.soin-row__meta,
-.soin-row__hours {
-  color: var(--bloom-texte-tertiaire);
-  font-size: var(--bloom-fs-body);
-  line-height: 1.35;
+.soigner__droite {
+  gap: 28px;
 }
-.soin-row__dist {
-  flex-shrink: 0;
-  margin-left: 4px;
-  align-self: flex-start;
-  padding-top: 2px;
-  font-size: var(--bloom-fs-body);
-  color: var(--bloom-sarcelle-fonce);
-  font-variant-numeric: tabular-nums;
+.soigner__photo {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: var(--rayon-photo);
 }
-.soin__source {
-  margin: 10px 0 4px;
-  font-size: var(--bloom-fs-body);
-  color: var(--bloom-texte-tertiaire);
+.soigner__contenu {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.soigner__titre {
+  font: var(--texte-titre-xl);
+}
+.soigner__accroche {
+  font: var(--texte-corps-fort);
+  color: var(--texte-accent);
+}
+/* Composant « Lieux de soin » : un seul bloc blanc arrondi, lignes sans fond */
+.soigner__liste {
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--rayon-bloc);
+  background: var(--surface);
+  list-style: none;
+}
+.soigner__liste .ligne {
+  border-radius: 0;
+  background: transparent;
+}
+.soigner__source {
+  font: var(--texte-petit);
+  color: var(--texte-doux);
+}
+.soigner__carte {
+  height: 520px;
+}
+.soigner__urgence a {
+  color: inherit;
+}
+.soigner__appel {
+  display: none;
 }
 
-/* La mascotte « Pousse soin » est un peu plus étroite que la loupe. */
-.soin__mascotte {
-  height: 86px;
-  right: 10px;
+@media (max-width: 1279px) {
+  .soigner {
+    column-gap: 32px;
+    padding-inline: clamp(24px, 4vw, 80px);
+  }
+}
+
+/* Mobile (M04) : pas de carte, bouton d'urgence fixé en bas */
+@media (max-width: 959px) {
+  .soigner {
+    display: block;
+    padding: 0 16px 104px;
+  }
+  .soigner__colonne {
+    gap: 20px;
+  }
+  .soigner__photo {
+    height: 140px;
+    border-radius: var(--rayon-bloc);
+  }
+  .soigner__contenu {
+    gap: 12px;
+  }
+  .soigner__titre {
+    font: var(--texte-titre-l);
+  }
+  .soigner__source--mobile {
+    font: var(--texte-libelle);
+  }
+  .soigner__droite {
+    display: none;
+  }
+  .soigner__appel {
+    position: fixed;
+    right: 16px;
+    bottom: 24px;
+    left: 16px;
+    z-index: 30;
+    display: flex;
+    background: var(--fond-page);
+  }
 }

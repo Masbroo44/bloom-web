@@ -236,3 +236,41 @@
     width: 100%;
   }
 }
+
+/* ---------- Fiche lieu de soin (W10, M10) : carte à la place du visuel ---------- */
+.fiche__carte {
+  height: 700px;
+}
+@media (max-width: 959px) {
+  .fiche--soin {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    padding: 0 16px 150px;
+  }
+  .fiche__carte {
+    height: 200px;
+  }
+  .fiche__feuille--simple {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+  .fiche__feuille--simple::before {
+    display: none;
+  }
+  .fiche__source--soin {
+    font: var(--texte-libelle);
+  }
+  .fiche__actions--soin {
+    flex-direction: column-reverse; /* « Urgence » au-dessus de « Y aller » (M10) */
+  }
+  .fiche__actions--soin .bouton {
+    width: 100%;
+  }
+  .fiche__urgence {
+    background: var(--fond-page);
+  }
+}
