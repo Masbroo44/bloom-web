@@ -268,6 +268,20 @@ button {
   color: var(--texte-accent);
 }
 
+/* Bloc blanc arrondi qui regroupe plusieurs lignes sans fond propre */
+.bloc-liste {
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--rayon-bloc);
+  background: var(--surface);
+  list-style: none;
+}
+.bloc-liste .ligne {
+  border-radius: 0;
+  background: transparent;
+}
+
 /* ---------- Carte givrée (verre dépoli) ---------- */
 .givree {
   display: flex;
@@ -412,6 +426,20 @@ button {
 .btn-primary {
   background: var(--fond-accent);
   color: var(--sur-accent);
+}
+
+/* Réglages « Réduire les animations » et « Contraste renforcé » (Paramètres) */
+html.reduire-animations *,
+html.reduire-animations *::before,
+html.reduire-animations *::after {
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
+html.contraste-renforce {
+  --texte-doux: var(--texte); /* textes secondaires aussi foncés que le texte */
+  --surface-givree: var(--surface); /* cartes givrées opaques */
+  --bordure: var(--texte-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {

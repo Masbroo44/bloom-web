@@ -20,6 +20,16 @@ const Itineraire = lazy(() => import('./pages/Itineraire.jsx'));
 const FicheSoin = lazy(() => import('./pages/FicheSoin.jsx'));
 const Confidentialite = lazy(() => import('./pages/Confidentialite.jsx'));
 const CreditsPhotos = lazy(() => import('./pages/CreditsPhotos.jsx'));
+const Parametres = lazy(() => import('./pages/Parametres.jsx'));
+const ParametresCompte = lazy(() =>
+  import('./pages/Parametres.jsx').then((m) => ({ default: m.ParametresCompte })),
+);
+const ParametresDonnees = lazy(() =>
+  import('./pages/Parametres.jsx').then((m) => ({ default: m.ParametresDonnees })),
+);
+const ParametresSupprimer = lazy(() =>
+  import('./pages/Parametres.jsx').then((m) => ({ default: m.ParametresSupprimer })),
+);
 
 function Loading() {
   return <div className="route-loading">Chargement…</div>;
@@ -67,6 +77,10 @@ export default function App() {
             <Route path="/infos" element={<Informations />} />
             <Route path="/confidentialite" element={<Confidentialite />} />
             <Route path="/credits-photos" element={<CreditsPhotos />} />
+            <Route path="/parametres" element={<Parametres />} />
+            <Route path="/parametres/compte" element={<ParametresCompte />} />
+            <Route path="/parametres/donnees" element={<ParametresDonnees />} />
+            <Route path="/parametres/supprimer" element={<ParametresSupprimer />} />
             <Route path="/connexion" element={<Login />} />
             {/* Redirections depuis les anciens chemins V1 */}
             <Route path="/tableau-de-bord" element={<Navigate to="/donnees" replace />} />

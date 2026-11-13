@@ -15,6 +15,10 @@ import { DataProvider } from './data/DataContext.jsx';
 import { AuthProvider } from './auth/AuthContext.jsx';
 import { InscriptionsProvider } from './activities/InscriptionsContext.jsx';
 import { EnteteProvider } from './components/EnteteContext.jsx';
+import { appliquerAccessibilite, lirePreferences } from './lib/preferences.js';
+
+// Réglages d'accessibilité mémorisés sur cet appareil (Paramètres et données).
+appliquerAccessibilite(lirePreferences());
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

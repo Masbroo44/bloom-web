@@ -1,18 +1,5 @@
 /* Infos (W07/M07), Confidentialité (W23/M20) et Crédits photos (W24/M21). */
 
-/* Bloc blanc arrondi qui regroupe plusieurs lignes (« Sources », « Infos »…) */
-.bloc-liste {
-  overflow: hidden;
-  margin: 0;
-  padding: 0;
-  border-radius: var(--rayon-bloc);
-  background: var(--surface);
-  list-style: none;
-}
-.bloc-liste .ligne {
-  border-radius: 0;
-  background: transparent;
-}
 
 /* ---------- Infos (W07) : photo 420 + contenu 800 ---------- */
 .infos {
