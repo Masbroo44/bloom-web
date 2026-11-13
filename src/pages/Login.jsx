@@ -1,114 +1,100 @@
 import { useState } from 'react';
-import { useNavigate, useLocation, Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import Icone from '../components/Icone.jsx';
+import { useEntete } from '../components/EnteteContext.jsx';
 import { useAuth } from '../auth/AuthContext.jsx';
 import './login.css';
 
-const BASE = import.meta.env.BASE_URL;
-
-// Connexion (Figma V2 · W04/W19). Écran d'interface UNIQUEMENT : rien n'est
-// envoyé sur le réseau (les vrais comptes attendent la validation cyber). Le
-// profil éventuel reste sur cet appareil. Aucune mention d'âge.
+// Connexion V5 (Figma W22 desktop, M19 mobile). Interface UNIQUEMENT : rien
+// n'est envoyé sur le réseau, les vrais comptes attendent la validation cyber.
+// Le mot de passe n'est ni stocké ni transmis ; seul un pseudo local est gardé
+// sur cet appareil pour afficher le compte dans Paramètres.
 
 export default function Login() {
+  useEntete({ retour: { to: '/parametres', label: 'Retour' }, titre: 'Connexion' });
   const { signInDemo } = useAuth();
   const navigate = useNavigate();
-  const location = useLocation();
-  const from = location.state?.from ?? '/';
-
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [showPw, setShowPw] = useState(false);
-  const [err, setErr] = useState('');
+  const [motDePasse, setMotDePasse] = useState('');
+  const [erreur, setErreur] = useState('');
 
-  function submit(e) {
+  function valider(e) {
     e.preventDefault();
-    if (!email.trim()) return setErr('Indiquez votre adresse e-mail.');
-    if (!password) return setErr('Indiquez votre mot de passe.');
-    // Aucun envoi réseau : on ouvre seulement un profil local pour essayer le
-    // parcours. Le mot de passe n'est ni stocké ni transmis.
-    setErr('');
-    signInDemo({ name: email.split('@')[0] || 'Vous', email });
-    navigate(from === '/connexion' ? '/' : from, { replace: true });
+    if (!email.trim()) return setErreur('Indique ton adresse e-mail.');
+    if (motDePasse.length < 8) return setErreur('Le mot de passe doit faire 8 caractères minimum.');
+    setErreur('');
+    signInDemo({ name: email.split('@')[0], email });
+    navigate('/parametres/compte');
   }
 
   return (
-    <div className="login">
-      <div className="login__grid">
-        <div className="login__visual">
-          <img
-            className="login__pousse"
-            src={`${BASE}assets/v2/mascotte/pousse-coucou.png`}
-            alt=""
-            aria-hidden="true"
-          />
-        </div>
+    <form className="connexion" onSubmit={valider} noValidate>
+      <Link to="/parametres" className="bouton bouton--texte fiche__retour seulement-desktop">
+        <Icone nom="retour" />
+        Retour
+      </Link>
+      <h1 className="connexion__titre seulement-desktop">Connexion</h1>
+      <p className="connexion__intro">
+        Un compte sert à garder tes lieux favoris et tes préférences, sur tous tes appareils.
+      </p>
 
-        <form className="login__card" onSubmit={submit} noValidate>
-          <h1 className="login__title">Connexion</h1>
-
-          <label className="login__field">
-            <span className="login__label">Adresse e-mail</span>
-            <input
-              className="login__input"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="votre@adresse.fr"
-              autoComplete="email"
-            />
-          </label>
-
-          <label className="login__field">
-            <span className="login__label">Mot de passe</span>
-            <span className="login__pw">
-              <input
-                className="login__input login__input--bare"
-                type={showPw ? 'text' : 'password'}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                autoComplete="current-password"
-              />
-              <button
-                type="button"
-                className="login__toggle"
-                onClick={() => setShowPw((s) => !s)}
-                aria-pressed={showPw}
-              >
-                {showPw ? 'Masquer' : 'Afficher'}
-              </button>
-            </span>
-          </label>
-
-          <Link to="/mot-de-passe-oublie" className="login__link">
-            Mot de passe oublié ?
-          </Link>
-
-          {err ? (
-            <p className="login__error" role="alert">
-              {err}
-            </p>
-          ) : null}
-
-          <button type="submit" className="bloom-btn bloom-btn--primary login__btn">
-            Se connecter
-          </button>
-          <Link to="/inscription" className="bloom-btn bloom-btn--secondary login__btn">
-            Créer un compte
-          </Link>
-          <button
-            type="button"
-            className="login__link"
-            onClick={() => navigate('/', { replace: true })}
-          >
-            Continuer sans compte
-          </button>
-
-          <p className="login__note">
-            Vos identifiants ne sont pas envoyés : la connexion sert à essayer le parcours, et votre
-            profil reste sur cet appareil.
-          </p>
-        </form>
+      <div className="givree">
+        <p className="givree__titre">Version de démonstration</p>
+        <p className="givree__texte">
+          Rien n’est envoyé ni enregistré : aucune vraie donnée n’est collectée pour l’instant.
+        </p>
       </div>
-    </div>
+
+      <div className="champ">
+        <label className="champ__label" htmlFor="connexion-email">
+          E-mail
+        </label>
+        <input
+          id="connexion-email"
+          className="champ__saisie"
+          type="email"
+          autoComplete="email"
+          placeholder="ton.adresse@exemple.fr"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+      </div>
+      <div className="champ">
+        <label className="champ__label" htmlFor="connexion-mdp">
+          Mot de passe
+        </label>
+        <input
+          id="connexion-mdp"
+          className="champ__saisie"
+          type="password"
+          autoComplete="current-password"
+          placeholder="8 caractères minimum"
+          value={motDePasse}
+          onChange={(e) => setMotDePasse(e.target.value)}
+        />
+      </div>
+
+      {erreur ? (
+        <p className="connexion__erreur" role="alert">
+          {erreur}
+        </p>
+      ) : null}
+
+      <div className="connexion__actions">
+        <button type="submit" className="bouton bouton--primaire">
+          Se connecter
+        </button>
+        <button type="submit" className="bouton bouton--contour">
+          Créer un compte
+        </button>
+      </div>
+
+      <div className="connexion__sans-compte">
+        <Link to="/" className="bouton bouton--texte">
+          Continuer sans compte
+        </Link>
+        <p>La carte, la recherche et les données restent accessibles sans compte.</p>
+      </div>
+    </form>
   );
 }

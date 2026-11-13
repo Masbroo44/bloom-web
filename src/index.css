@@ -351,6 +351,33 @@ button {
   color: var(--texte-accent);
 }
 
+/* ---------- Champ de saisie (libellé vert + saisie arrondie) ---------- */
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.champ__label {
+  font: var(--texte-petit-fort);
+  color: var(--texte-accent);
+}
+.champ__saisie {
+  height: 52px;
+  padding: 14px 16px;
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  background: var(--surface);
+  font: var(--texte-petit);
+  color: var(--texte);
+}
+.champ__saisie::placeholder {
+  color: var(--texte-doux);
+  opacity: 1;
+}
+.champ__saisie--longue {
+  height: 120px;
+  resize: vertical;
+}
 /* ---------- Interrupteur (case à cocher accessible) ---------- */
 .interrupteur {
   flex-shrink: 0;
