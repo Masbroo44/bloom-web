@@ -27,6 +27,13 @@ const ParametresCompte = lazy(() =>
 const ParametresDonnees = lazy(() =>
   import('./pages/Parametres.jsx').then((m) => ({ default: m.ParametresDonnees })),
 );
+const Partenaire = lazy(() => import('./pages/Partenaire.jsx'));
+const PartenaireCreer = lazy(() =>
+  import('./pages/Partenaire.jsx').then((m) => ({ default: m.PartenaireCreer })),
+);
+const PartenaireEvenements = lazy(() =>
+  import('./pages/Partenaire.jsx').then((m) => ({ default: m.PartenaireEvenements })),
+);
 const ParametresSupprimer = lazy(() =>
   import('./pages/Parametres.jsx').then((m) => ({ default: m.ParametresSupprimer })),
 );
@@ -81,6 +88,9 @@ export default function App() {
             <Route path="/parametres/compte" element={<ParametresCompte />} />
             <Route path="/parametres/donnees" element={<ParametresDonnees />} />
             <Route path="/parametres/supprimer" element={<ParametresSupprimer />} />
+            <Route path="/partenaire" element={<Partenaire />} />
+            <Route path="/partenaire/creer" element={<PartenaireCreer />} />
+            <Route path="/partenaire/evenements" element={<PartenaireEvenements />} />
             <Route path="/connexion" element={<Login />} />
             {/* Redirections depuis les anciens chemins V1 */}
             <Route path="/tableau-de-bord" element={<Navigate to="/donnees" replace />} />

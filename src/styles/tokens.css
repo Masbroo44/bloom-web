@@ -24,6 +24,8 @@
   --couleur-separateur: rgba(18, 92, 74, 0.12); /* filet du pied de page */
   --couleur-verre-sombre: rgba(17, 17, 17, 0.35); /* boutons ronds sur photo */
   --couleur-vert-pale: #ddefcb; /* étiquette « Clair », pastille d'icône */
+  --couleur-vert-tendre-50: rgba(193, 228, 160, 0.5); /* menu partenaire actif, « Gratuit » */
+  --couleur-vert-tendre-40: rgba(193, 228, 160, 0.4); /* encadré des règles partenaire */
   --couleur-givre-clair: rgba(255, 255, 255, 0.52); /* carte givrée claire */
   --couleur-givre-sombre: rgba(17, 17, 17, 0.32); /* carte givrée sombre */
   --couleur-bord-givre: rgba(255, 255, 255, 0.3);
