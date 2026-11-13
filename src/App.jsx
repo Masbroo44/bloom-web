@@ -18,6 +18,8 @@ const Informations = lazy(() => import('./pages/Informations.jsx'));
 const FicheLieu = lazy(() => import('./pages/FicheLieu.jsx'));
 const Itineraire = lazy(() => import('./pages/Itineraire.jsx'));
 const FicheSoin = lazy(() => import('./pages/FicheSoin.jsx'));
+const Confidentialite = lazy(() => import('./pages/Confidentialite.jsx'));
+const CreditsPhotos = lazy(() => import('./pages/CreditsPhotos.jsx'));
 
 function Loading() {
   return <div className="route-loading">Chargement…</div>;
@@ -63,6 +65,8 @@ export default function App() {
             {/* Routes V2 (le découpage V1 reste accessible via des redirections) */}
             <Route path="/donnees" element={<Dashboard />} />
             <Route path="/infos" element={<Informations />} />
+            <Route path="/confidentialite" element={<Confidentialite />} />
+            <Route path="/credits-photos" element={<CreditsPhotos />} />
             <Route path="/connexion" element={<Login />} />
             {/* Redirections depuis les anciens chemins V1 */}
             <Route path="/tableau-de-bord" element={<Navigate to="/donnees" replace />} />

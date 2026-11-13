@@ -1,157 +1,183 @@
-/* Informations — Figma V2 · W22 (desktop) / W18 (mobile). Colonne de lecture
-   étroite (770 px). Vignette Pousse « intello » autorisée (page utilitaire). */
+/* Infos (W07/M07), Confidentialité (W23/M20) et Crédits photos (W24/M21). */
 
+/* Bloc blanc arrondi qui regroupe plusieurs lignes (« Sources », « Infos »…) */
+.bloc-liste {
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--rayon-bloc);
+  background: var(--surface);
+  list-style: none;
+}
+.bloc-liste .ligne {
+  border-radius: 0;
+  background: transparent;
+}
+
+/* ---------- Infos (W07) : photo 420 + contenu 800 ---------- */
 .infos {
-  width: min(770px, 100% - 32px);
-  margin-inline: auto;
-  padding-block: 40px 56px;
+  display: grid;
+  grid-template-columns: 420fr 800fr;
+  column-gap: 60px;
+  align-items: start;
+  width: 100%;
+  max-width: calc(var(--largeur-contenu) + 2 * var(--marge-page));
+  margin: 0 auto;
+  padding: 24px var(--marge-page) 64px;
+}
+.infos__vague {
+  top: -40px;
+  right: -30px;
+  z-index: 2;
+}
+.infos__visuel {
+  position: relative;
+  height: 700px;
+  overflow: hidden;
+  border-radius: var(--rayon-photo);
+}
+.infos__visuel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.infos__voile {
+  display: none;
+}
+.infos__contenu {
   display: flex;
   flex-direction: column;
-  gap: 28px;
-}
-.infos strong {
-  font-weight: 400; /* Belleza : un seul graisse, comme la maquette */
-}
-
-/* ---- Intro + vignette ---- */
-.infos__intro {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-}
-.infos__intro-text {
-  flex: 1 1 0;
+  gap: 18px;
   min-width: 0;
+}
+.infos__titre {
+  font: var(--texte-titre-web);
+}
+.infos__intro {
+  color: var(--texte-doux);
+}
+.infos__boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-12);
+}
+.infos__lignes {
   display: flex;
   flex-direction: column;
-  gap: var(--bloom-space-4);
-}
-.infos__title {
+  gap: 14px;
   margin: 0;
-  font-family: var(--bloom-font-title);
-  font-weight: 400;
-  font-size: var(--bloom-fs-title-xl); /* 28px */
-  line-height: 1.25;
-  color: var(--bloom-vert-bloom);
-}
-.infos__sub {
-  margin: 0;
-  font-size: var(--bloom-fs-body-lg); /* 18px */
-  line-height: 1.5;
-  color: var(--bloom-texte-fort);
-}
-.infos__vignette {
-  flex-shrink: 0;
-  width: 220px;
-  height: 220px;
-  background: var(--bloom-fond-sable);
-  border-radius: var(--bloom-radius-card);
-  display: grid;
-  place-items: center;
-}
-.infos__pousse {
-  height: 180px;
-  width: auto;
+  padding: 0;
+  list-style: none;
 }
 
-/* ---- Sections ---- */
-.infos__sec {
+/* ---------- Pages de texte (W23 : colonne 680 ; W24 : pleine largeur) ---------- */
+.page-texte {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  align-items: stretch;
+  gap: var(--espace-16);
+  width: 100%;
+  max-width: calc(680px + 2 * var(--marge-page));
+  margin: 0 auto;
+  padding: 24px var(--marge-page) 64px;
 }
-.infos__sec h2 {
-  margin: 0;
-  font-family: var(--bloom-font-title);
-  font-weight: 400;
-  font-size: var(--bloom-fs-title-md); /* 22px */
-  line-height: 1.25;
-  color: var(--bloom-vert-bloom);
+.page-texte .fiche__retour {
+  align-self: flex-start;
 }
-.infos__sec p {
-  margin: 0;
-  font-size: var(--bloom-fs-body);
-  line-height: 1.65;
-  color: var(--bloom-texte-fort);
+.page-texte--large {
+  max-width: calc(var(--largeur-contenu) + 2 * var(--marge-page));
+  gap: 20px;
 }
-.infos__list {
-  margin: 0;
-  padding-left: 1.2rem;
+.page-texte__titre {
+  font: var(--texte-titre-xl);
+}
+.page-texte__intro {
+  color: var(--texte-doux);
+}
+.page-texte__note {
+  font: var(--texte-petit);
+  color: var(--texte-doux);
+}
+.credits {
   display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  padding: 28px;
+  border-radius: var(--rayon-carte);
+  background: var(--surface);
+}
+.credits__colonne {
+  display: flex;
+  flex-direction: column;
   gap: 8px;
-}
-.infos__list li {
-  font-size: var(--bloom-fs-body);
-  line-height: 1.65;
-  color: var(--bloom-texte-fort);
-}
-.infos__list li a {
-  color: var(--bloom-sarcelle-fonce);
-}
-.infos__muted {
-  color: var(--bloom-texte-secondaire);
-}
-.infos code {
-  font-family: ui-monospace, Menlo, Consolas, monospace;
-  font-size: 0.9em;
-  background: var(--bloom-fond-vert-pale);
-  padding: 1px 5px;
-  border-radius: var(--bloom-radius-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--texte-petit);
+  color: var(--texte);
+  overflow-wrap: anywhere;
 }
 
-/* ---- Callout « Bouger ou souffler ? » ---- */
-.infos__callout {
-  background: var(--bloom-creme);
-  border-radius: var(--bloom-radius-2xl);
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.infos__callout-title {
-  margin: 0;
-  font-family: var(--bloom-font-title);
-  font-weight: 400;
-  font-size: var(--bloom-fs-title-sm); /* 20px */
-  color: var(--bloom-vert-bloom);
-}
-.infos__callout-line {
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: var(--bloom-fs-body);
-  color: var(--bloom-texte-fort);
-}
-
-.infos__back {
-  margin: 0;
-}
-.infos__back a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--bloom-sarcelle-fonce);
-  text-decoration: none;
-}
-.infos__back a:hover {
-  text-decoration: underline;
-}
-
-@media (max-width: 680px) {
+@media (max-width: 1279px) {
+  .infos,
+  .page-texte {
+    padding-inline: clamp(24px, 4vw, 80px);
+  }
   .infos {
-    padding-block: 32px 40px;
+    column-gap: 32px;
   }
-  .infos__intro {
-    flex-direction: column-reverse;
-    align-items: flex-start;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 959px) {
+  /* M07 : photo 220 pleine largeur, titre posé dessus */
+  .infos {
+    display: block;
+    padding: 0 0 32px;
+  }
+  .infos__vague {
+    display: none;
+  }
+  .infos__visuel {
+    height: 220px;
+    border-radius: 0;
+  }
+  .infos__voile {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: var(--voile-activites);
+  }
+  .infos__contenu {
+    gap: 14px;
+    padding: 24px 16px 0;
+  }
+  .infos__titre {
+    position: absolute;
+    top: 160px;
+    left: 16px;
+    z-index: 2;
+    font: var(--texte-titre-xl);
+    color: var(--couleur-creme);
+  }
+
+  .page-texte,
+  .page-texte--large {
     gap: 16px;
+    padding: 4px 16px 32px;
   }
-  .infos__vignette {
-    width: 160px;
-    height: 160px;
+  .page-texte__titre.seulement-mobile {
+    display: none;
   }
-  .infos__pousse {
-    height: 128px;
+  .page-texte .page-texte__titre {
+    display: none; /* le titre est dans l'en-tête mobile */
+  }
+  .credits {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 20px;
+  }
+  .credits__colonne {
+    font: 500 13px/18px var(--police);
   }
 }
