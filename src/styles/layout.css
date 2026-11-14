@@ -197,6 +197,7 @@
 }
 .menu-mobile__barre .entete__logo {
   margin-top: 0;
+  color: var(--texte-accent); /* toujours vert dans le menu, même ouvert depuis une photo */
 }
 .menu-mobile__liens {
   position: relative;

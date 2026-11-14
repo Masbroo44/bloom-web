@@ -14,9 +14,9 @@ const WIDTHS = [320, 390, 768];
 const PAGES = [
   { path: '/', nom: 'accueil' },
   { path: '/explorer', nom: 'explorer' },
-  { path: '/tableau-de-bord', nom: 'donnees' },
+  { path: '/donnees', nom: 'donnees' },
   { path: '/activites', nom: 'activites' },
-  { path: '/activites/demo-marche-collective', nom: 'fiche' },
+  { path: '/activites/marche-du-midi', nom: 'fiche' },
   { path: '/connexion', nom: 'connexion' },
 ];
 

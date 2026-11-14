@@ -1,4 +1,13 @@
-# Bloom — version web (V1)
+# Bloom — version web (V5 « Aurore »)
+
+> **Interface V5 (novembre 2026)** : le site suit la page Figma « V5 Aurore »
+> (frames web W01–W24 et mobiles M00–M21). Un seul code responsive (ordinateur ≥ 960 px,
+> mobile en dessous). Fond Aurore clair par défaut, mode sombre du système le soir
+> (`prefers-color-scheme`). Police Nunito auto-hébergée (`@fontsource/nunito`).
+> Jetons de design : `src/styles/tokens.css` (aucune couleur en dur ailleurs).
+> Captures de référence : `captures/v5/` (`node scripts/export-screens.mjs <url> captures/v5`).
+> Les sections plus bas décrivent encore en partie la V1 : elles restent valables pour les
+> données et la cybersécurité.
 
 Site web du projet **Bloom** (défi CareCity / DataCity, Groupe 6). Il réunit sur une carte
 les lieux de bien-être d'une ville — **bouger, souffler, mieux manger** — à partir de
@@ -42,8 +51,8 @@ transformés sont déjà présents dans `data/` (voir plus bas).
 |---|---|---|
 | Build / dev | Vite | Rapide, configuration minimale. |
 | Interface | React 19 + React Router | Composants lisibles, état d'interaction maîtrisé. |
-| Carte | MapLibre GL JS + style OpenFreeMap Liberty | Imposé ; attribution visible ; repli si indisponible. |
-| Graphiques | Chart.js | Léger, responsive, pour le tableau de bord. |
+| Carte | MapLibre GL JS + style OpenFreeMap (positron recoloré crème et sauge, sombre le soir) | Attribution visible (bouton ⓘ) ; repli si indisponible. |
+| Graphiques | Barres en CSS (V5) | La maquette W21 n'utilise que des barres simples ; Chart.js n'est plus utilisé. |
 | Données | Script Node (`scripts/build-data.mjs`) | Télécharge, conserve les originaux, calcule les stats. |
 
 Les routes lourdes (carte, graphiques) sont chargées à la demande (code splitting) pour
@@ -100,21 +109,21 @@ Testées en navigateur (desktop) pendant le développement :
 - **Géolocalisation = flux réseau** : demander la carte à un fournisseur tiers implique que la
   zone consultée transite par ce service. Rien n'est stocké côté Bloom, mais ce n'est pas
   « aucune donnée ne quitte le navigateur ».
-- **Pas d'itinéraire** : les données ne permettent pas de calculer un trajet ; aucune route
-  n'est simulée. Fonction reportée à un lot ultérieur à valider.
+- **Itinéraire = estimation** : pas de moteur d'itinéraires. La page « Itinéraire à pied »
+  trace une **ligne droite** entre le point touché sur la carte et le lieu, avec une durée
+  marquée « (estimation) ». Le vrai trajet s'ouvre dans OpenStreetMap (lien externe).
 - **Pas d'horaires/gratuité/calme/qualité nutritionnelle inventés** : seuls les champs
   réellement présents sont affichés. « Accès libre » ≠ gratuit.
-- **Activités fictives** : toutes étiquetées « Démonstration », aucun partenaire ni événement
-  réel.
+- **Activités et espace partenaire fictifs** : tout est préfixé « Exemple · », aucun
+  partenaire ni événement réel. Inscriptions, alertes et réglages restent dans le navigateur.
 - **Doublons de données contrôlés** : le jeu « fitness » (2022) recoupe les installations
   sportives (2026). Les 15 doublons sont exclus, 3 sites fitness uniques conservés. L'entrée
   « Bouger » compte **1399** lieux distincts (pas 1414). Voir `data/README.md` et `stats.json` → `dedup`.
 - **Comptes de démonstration** : la connexion actuelle est locale et **non sécurisée** (aucun
   mot de passe stocké). La vraie authentification relève de la Phase 4 (voir Cybersécurité).
 - **Première version réservée aux majeurs** ; aucun paiement utilisateur.
-- **Responsive mobile** implémenté via media queries (barre d'onglets basse, feuille de
-  résultats) mais **non vérifié visuellement en session** (l'outil de capture utilisé rend à
-  largeur fixe). À tester sur un vrai mobile ou via l'inspecteur responsive du navigateur.
+- **Responsive** vérifié par captures Playwright à 1440 et 390 px (`captures/v5/`). Reste à
+  tester sur un vrai appareil tactile et avec un lecteur d'écran.
 
 ## Cybersécurité — état
 
