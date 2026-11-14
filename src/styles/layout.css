@@ -45,7 +45,10 @@
 }
 .entete__logo {
   display: inline-flex;
+  align-items: center;
   align-self: start;
+  justify-self: start;
+  min-height: var(--cible-min);
   margin-top: 20px;
   color: var(--texte-accent);
   text-decoration: none;
@@ -145,7 +148,7 @@
     display: none;
   }
   .entete__logo {
-    margin-top: 6px;
+    margin-top: 0; /* logo centré dans une zone de 44 px, à 22 px du haut comme Figma */
   }
   .entete__logo-petit,
   .entete__menu,
@@ -193,7 +196,7 @@
   padding: 16px;
 }
 .menu-mobile__barre .entete__logo {
-  margin-top: 6px;
+  margin-top: 0;
 }
 .menu-mobile__liens {
   position: relative;
@@ -240,13 +243,15 @@
 }
 .pied__logo {
   display: inline-flex;
+  align-items: center;
+  min-height: var(--cible-min);
   color: var(--texte-accent);
 }
 .pied__liens {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  margin-top: 18px;
+  margin-top: 9px;
 }
 .pied__colonnes {
   display: flex;
@@ -260,6 +265,9 @@
   list-style: none;
 }
 .pied__lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible-min); /* 26 px dans Figma, 44 px pour le doigt */
   color: var(--texte-doux);
   font: 500 14px/26px var(--police);
   text-decoration: none;
@@ -268,7 +276,7 @@
   text-decoration: underline;
 }
 .pied__lien--partenaire {
-  margin-top: 8px;
+  margin-top: 0;
 }
 .pied__devise {
   font: 500 14px/22px var(--police);

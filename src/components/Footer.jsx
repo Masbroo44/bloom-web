@@ -24,7 +24,7 @@ export default function Footer() {
     <footer className="pied">
       <div className="pied__grille">
         <div className="pied__colonne">
-          <Link to="/" className="pied__logo">
+          <Link to="/" className="pied__logo" aria-label="Bloom, accueil">
             <Wordmark />
           </Link>
           <nav className="pied__liens" aria-label="Liens de bas de page">

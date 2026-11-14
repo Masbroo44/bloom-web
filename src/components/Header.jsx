@@ -56,7 +56,7 @@ export default function Header() {
             <Icone nom="retour" />
           </Link>
         ) : null}
-        <Link to="/" className={`entete__logo ${retour ? 'entete__logo--desktop' : ''}`}>
+        <Link to="/" className={`entete__logo ${retour ? 'entete__logo--desktop' : ''}`} aria-label="Bloom, accueil">
           <Wordmark className="entete__logo-grand" />
           <Wordmark className="entete__logo-petit" largeur={74.76} hauteur={28.98} />
         </Link>
@@ -125,7 +125,7 @@ function MenuMobile({ pathname, onFermer, onChoisir }) {
       <Vague coin="haut-gauche" className="menu-mobile__vague-haut" />
       <Vague coin="bas-droite" className="menu-mobile__vague-bas" />
       <div className="menu-mobile__barre">
-        <Link to="/" className="entete__logo" onClick={onChoisir}>
+        <Link to="/" className="entete__logo" onClick={onChoisir} aria-label="Bloom, accueil">
           <Wordmark largeur={74.76} hauteur={28.98} />
         </Link>
         <button

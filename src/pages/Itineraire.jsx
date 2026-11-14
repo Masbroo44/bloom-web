@@ -75,10 +75,9 @@ export default function Itineraire() {
             <span className="ligne__pastille">
               <Icone nom="itineraire" />
             </span>
-            <span className="ligne__textes">
-              <label className="ligne__titre" htmlFor="depart">
-                Départ
-              </label>
+            {/* Toute la zone (libellé + champ) donne le focus au champ */}
+            <label className="ligne__textes" htmlFor="depart">
+              <span className="ligne__titre">Départ</span>
               <input
                 id="depart"
                 className="itineraire__champ"
@@ -89,7 +88,7 @@ export default function Itineraire() {
                   setTexteDepart(e.target.value);
                 }}
               />
-            </span>
+            </label>
           </div>
           <div className="ligne">
             <span className="ligne__pastille">

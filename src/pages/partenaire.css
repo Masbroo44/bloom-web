@@ -81,7 +81,7 @@
   text-decoration: none;
 }
 .menu-partenaire__lien.est-actif {
-  background: var(--couleur-vert-tendre-50);
+  background: var(--fond-vert-doux);
   font: var(--texte-corps-fort);
 }
 .menu-partenaire__filet {
@@ -184,8 +184,8 @@
   gap: 16px;
   padding: 18px 24px;
   border-radius: 22px;
-  background: var(--couleur-vert-tendre-40);
-  color: var(--couleur-vert-bloom);
+  background: var(--fond-vert-leger);
+  color: var(--texte-accent);
   font: var(--texte-petit);
 }
 
@@ -214,8 +214,8 @@
   height: 52px;
   padding-left: 16px;
   border-radius: 14px;
-  background: var(--couleur-vert-tendre-50);
-  color: var(--couleur-vert-bloom);
+  background: var(--fond-vert-doux);
+  color: var(--texte-accent);
   font: var(--texte-petit-fort);
 }
 .apercu {

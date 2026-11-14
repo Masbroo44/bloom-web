@@ -115,6 +115,8 @@
   --surface-sable: var(--couleur-sable);
   --surface-givree: var(--couleur-givre-clair);
   --fond-feuille: var(--couleur-creme); /* feuille qui remonte sur la photo (mobile) */
+  --fond-vert-doux: var(--couleur-vert-tendre-50); /* menu partenaire actif, « Gratuit » */
+  --fond-vert-leger: var(--couleur-vert-tendre-40); /* encadré des règles partenaire */
   --texte: var(--couleur-noir);
   --texte-fort: var(--couleur-encre);
   --texte-doux: var(--couleur-texte-secondaire);
@@ -143,6 +145,8 @@
     --surface-sable: rgba(17, 17, 17, 0.32);
     --surface-givree: var(--couleur-givre-sombre);
     --fond-feuille: rgba(17, 17, 17, 0.92);
+    --fond-vert-doux: rgba(193, 228, 160, 0.18);
+    --fond-vert-leger: rgba(193, 228, 160, 0.14);
     --texte: var(--couleur-creme);
     --texte-fort: var(--couleur-creme);
     --texte-doux: rgba(251, 243, 232, 0.78);

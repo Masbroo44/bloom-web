@@ -302,7 +302,7 @@
     width: 100%;
   }
   .confirmation__secondaire {
-    color: var(--couleur-vert-bloom);
+    color: var(--texte-accent); /* vert le jour, crème le soir */
   }
   /* M12 : l'ordre et les styles des deux boutons sont inversés */
   .confirmation--inverse-mobile .confirmation__actions {
@@ -311,6 +311,7 @@
   .confirmation--inverse-mobile .confirmation__secondaire {
     border-color: transparent;
     background: var(--couleur-creme);
+    color: var(--couleur-vert-bloom);
   }
   .confirmation--inverse-mobile .confirmation__principal {
     border-color: var(--couleur-creme);
