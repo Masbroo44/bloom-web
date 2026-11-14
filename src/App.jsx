@@ -13,7 +13,6 @@ const Explorer = lazy(() => import('./pages/Explorer.jsx'));
 const SeSoigner = lazy(() => import('./pages/SeSoigner.jsx'));
 const Dashboard = lazy(() => import('./pages/Dashboard.jsx'));
 const Activities = lazy(() => import('./pages/Activities.jsx'));
-const ActivityDetail = lazy(() => import('./pages/ActivityDetail.jsx'));
 const Informations = lazy(() => import('./pages/Informations.jsx'));
 const FicheLieu = lazy(() => import('./pages/FicheLieu.jsx'));
 const Itineraire = lazy(() => import('./pages/Itineraire.jsx'));
@@ -78,8 +77,8 @@ export default function App() {
             {/* Crédits (W26) = carte + fenêtre « Informations et crédits » ouverte */}
             <Route path="/credits" element={<Explorer />} />
             <Route path="/activites" element={<Activities />} />
-            <Route path="/activites/:id" element={<ActivityDetail />} />
-            {/* Routes V2 (le découpage V1 reste accessible via des redirections) */}
+            {/* Plus d'activités d'exemple : un ancien lien de détail mène à la liste */}
+            <Route path="/activites/:id" element={<Navigate to="/activites" replace />} />
             <Route path="/donnees" element={<Dashboard />} />
             <Route path="/infos" element={<Informations />} />
             <Route path="/confidentialite" element={<Confidentialite />} />

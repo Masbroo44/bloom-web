@@ -1,8 +1,6 @@
-/* Activités V5 : liste (W05/M05), détail (W11/M11), complète (W06/M06),
-   place réservée (W12/M12) et alerte activée (W13/M13). Les fiches réutilisent
-   la grille de fiche.css. */
+/* Activités (W05 / M05) : bandeau photo et écran vide en attendant de vraies
+   activités issues de données ouvertes. */
 
-/* ---------- Liste (W05) ---------- */
 .activites {
   width: 100%;
   max-width: calc(var(--largeur-contenu) + 2 * var(--marge-page));
@@ -35,191 +33,32 @@
   font: var(--texte-titre-web);
   color: var(--couleur-creme);
 }
-.activites__colonnes {
-  display: grid;
-  grid-template-columns: 620fr 600fr;
-  column-gap: 60px;
-  align-items: start;
+
+/* Écran vide : message + lien vers Explorer */
+.activites__vide {
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 620px;
   margin-top: 32px;
+  padding: 28px;
 }
-.activites__contenu {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espace-16);
-  min-width: 0;
-}
-.activites__filtres {
-  display: flex;
-  flex-wrap: wrap;
-}
-/* Filtre = étiquette Figma (32 px) dans une zone cliquable de 44 px */
-.filtre {
-  padding: 6px 8px 6px 0;
-  border: 0;
-  background: none;
-}
-.activites__liste {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.activites__note {
-  font: var(--texte-petit);
-  color: var(--texte-doux);
-}
-.activites__cote {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-}
-.activites__cote .givree {
-  align-self: stretch;
-}
-.activites__lien-app {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--cible-min);
-  color: var(--texte-accent);
-  font: var(--texte-petit-fort);
-  text-decoration: none;
-}
-
-/* ---------- Détail (W11) : contenu 640 + carte 580 ---------- */
-.detail {
-  display: grid;
-  grid-template-columns: 640fr 580fr;
-  column-gap: 60px;
-  align-items: start;
-  width: 100%;
-  max-width: calc(var(--largeur-contenu) + 2 * var(--marge-page));
-  margin: 0 auto;
-  padding: 24px var(--marge-page) 64px;
-}
-.detail__contenu {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
-  min-width: 0;
-}
-.detail__contenu > .givree,
-.detail__infos {
-  align-self: stretch;
-}
-.detail__infos {
-  overflow: hidden;
-  border-radius: var(--rayon-bloc);
-  background: var(--surface);
-}
-.detail__infos .ligne {
-  border-radius: 0;
-  background: transparent;
-}
-.detail__carte {
-  height: 520px;
-}
-
-/* ---------- Complète (W06) ---------- */
-.detail__complete {
-  gap: 16px;
-}
-.detail__sous-titre {
+.activites__vide-titre {
   font: var(--texte-titre-m);
 }
-.detail__complete .activites__liste {
-  align-self: stretch;
-}
-
-/* ---------- Confirmations (W12, W13) : carte verte centrée ---------- */
-.confirmation {
-  display: flex;
-  justify-content: center;
-  padding: 92px 16px 64px;
-}
-.confirmation__carte {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-  width: min(640px, 100%);
-  padding: 40px;
-  border-radius: 32px;
-  background: var(--couleur-vert-bloom);
-  color: var(--couleur-creme);
-  text-align: center;
-}
-.confirmation__titre {
-  font: var(--texte-titre-xl);
-  color: var(--couleur-creme);
-}
-.confirmation__texte {
-  font: var(--texte-corps);
-}
-.confirmation__givree {
-  align-self: stretch;
-  background: var(--couleur-givre-sombre);
-  color: var(--couleur-creme);
-  text-align: left;
-}
-.confirmation__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--espace-12);
-}
-.confirmation__secondaire {
-  border-color: var(--couleur-creme);
-  color: var(--couleur-creme);
-}
-.confirmation__principal {
-  background: var(--couleur-creme);
-  color: var(--couleur-vert-bloom);
-}
-
-/* Badge Pousse 56 px (crème, ombre douce), avec halo sur mobile */
-.badge-pousse {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.badge-pousse__rond {
-  position: relative;
-  width: 56px;
-  height: 56px;
-  overflow: hidden;
-  border-radius: 28px;
-  background: var(--couleur-creme);
-  box-shadow: var(--ombre-douce);
-}
-.badge-pousse__rond img {
-  position: absolute;
-  top: 6px;
-  left: 8px;
-  width: 40px;
-  height: 46px;
-  object-fit: contain;
+.activites__vide .bouton {
+  margin-top: 8px;
 }
 
 @media (max-width: 1279px) {
-  .activites,
-  .detail {
+  .activites {
     padding-inline: clamp(24px, 4vw, 80px);
-  }
-  .activites__colonnes,
-  .detail {
-    column-gap: 32px;
   }
 }
 
-/* ---------- Mobile ---------- */
+/* ---------- Mobile (M05) : photo pleine largeur sous l'en-tête ---------- */
 @media (max-width: 959px) {
-  /* M05 : photo pleine largeur sous l'en-tête, titre posé dessus */
   .activites {
-    padding: 0 0 32px;
+    padding: 0 0 40px;
   }
   .activites__bandeau {
     border-radius: 0;
@@ -229,92 +68,11 @@
     bottom: 20px;
     font: var(--texte-titre-xl);
   }
-  .activites__colonnes {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    margin-top: 18px;
-    padding: 0 16px;
+  .activites__vide {
+    margin: 20px 16px 0;
+    padding: 20px;
   }
-  .activites__contenu {
-    gap: 14px;
-  }
-  .activites__cote {
-    margin-top: 100px; /* lien « Télécharger l'app » en bas d'écran (M05) */
-  }
-
-  /* M11 : pas de carte, « Je m'inscris » fixé en bas */
-  .detail {
-    display: block;
-    padding: 0 16px 100px;
-  }
-  .detail__contenu {
-    gap: 14px;
-  }
-  .detail__carte {
-    display: none;
-  }
-  .detail__action {
-    position: fixed;
-    right: 16px;
-    bottom: 24px;
-    left: 16px;
-    z-index: 30;
-  }
-
-  /* M06 : bouton « Me prévenir » pleine largeur */
-  .detail__complete {
-    gap: 12px;
-  }
-  .detail__prevenir {
+  .activites__vide .bouton {
     width: 100%;
-  }
-
-  /* M12 / M13 : pas de carte verte, halo autour de Pousse, boutons en bas */
-  .confirmation {
-    padding: 114px 16px 150px;
-  }
-  .confirmation__carte {
-    gap: 12px;
-    padding: 0;
-    background: transparent;
-    color: var(--texte-accent);
-  }
-  .confirmation__titre {
-    margin-top: 26px;
-    color: var(--texte-accent);
-  }
-  .badge-pousse--halo {
-    width: 88px;
-    height: 88px;
-    border-radius: 44px;
-    background: url('/assets/v5/pousse/halo-pousse.svg') center / contain no-repeat;
-  }
-  .confirmation__actions {
-    position: fixed;
-    right: 16px;
-    bottom: 24px;
-    left: 16px;
-    z-index: 30;
-    flex-direction: column;
-  }
-  .confirmation__actions .bouton {
-    width: 100%;
-  }
-  .confirmation__secondaire {
-    color: var(--texte-accent); /* vert le jour, crème le soir */
-  }
-  /* M12 : l'ordre et les styles des deux boutons sont inversés */
-  .confirmation--inverse-mobile .confirmation__actions {
-    flex-direction: column-reverse;
-  }
-  .confirmation--inverse-mobile .confirmation__secondaire {
-    border-color: transparent;
-    background: var(--couleur-creme);
-    color: var(--couleur-vert-bloom);
-  }
-  .confirmation--inverse-mobile .confirmation__principal {
-    border-color: var(--couleur-creme);
-    background: transparent;
   }
 }

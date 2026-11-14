@@ -12,7 +12,6 @@ import './index.css';
 import App from './App.jsx';
 import { DataProvider } from './data/DataContext.jsx';
 import { AuthProvider } from './auth/AuthContext.jsx';
-import { InscriptionsProvider } from './activities/InscriptionsContext.jsx';
 import { EnteteProvider } from './components/EnteteContext.jsx';
 import { appliquerAccessibilite, lirePreferences } from './lib/preferences.js';
 
@@ -24,11 +23,9 @@ createRoot(document.getElementById('root')).render(
     <BrowserRouter>
       <AuthProvider>
         <DataProvider>
-          <InscriptionsProvider>
-            <EnteteProvider>
-              <App />
-            </EnteteProvider>
-          </InscriptionsProvider>
+          <EnteteProvider>
+            <App />
+          </EnteteProvider>
         </DataProvider>
       </AuthProvider>
     </BrowserRouter>

@@ -9,7 +9,6 @@ import { mkdir } from 'node:fs/promises';
 const BASE = process.argv[2] || 'http://localhost:5174';
 const OUT = process.argv[3] || 'captures/v5';
 
-// `inscrit` : pré-inscription locale pour montrer l'écran « place réservée ».
 // `menu` : ouvre le menu ☰ (mobile seulement).
 const PAGES = [
   { path: '/', nom: '01-accueil' },
@@ -19,10 +18,6 @@ const PAGES = [
   { path: '/se-soigner', nom: '05-se-soigner', attente: 5000 },
   { path: '/soin/soin-310781935', nom: '06-fiche-soin', attente: 5000 },
   { path: '/activites', nom: '07-activites' },
-  { path: '/activites/marche-du-midi', nom: '08-activite-detail', attente: 4000 },
-  { path: '/activites/marche-du-midi', nom: '09-activite-place-reservee', inscrit: 'marche-du-midi' },
-  { path: '/activites/yoga-doux', nom: '10-activite-complete' },
-  { path: '/activites/yoga-doux?vue=alerte', nom: '11-activite-alerte' },
   { path: '/infos', nom: '12-infos' },
   { path: '/confidentialite', nom: '13-confidentialite' },
   { path: '/credits-photos', nom: '14-credits-photos' },
@@ -61,9 +56,6 @@ async function main() {
         deviceScaleFactor: a.dsf,
         colorScheme: 'light',
       });
-      if (p.inscrit) {
-        await ctx.addInitScript((id) => localStorage.setItem('bloom.demo.inscriptions', JSON.stringify([id])), p.inscrit);
-      }
       const page = await ctx.newPage();
       await page.goto(`${BASE}${p.path}`, { waitUntil: 'load' }).catch(() => {});
       await page.waitForTimeout(p.attente ?? 1800);
