@@ -7,7 +7,6 @@ import '@fontsource/nunito/500.css';
 import '@fontsource/nunito/600.css';
 import '@fontsource/nunito/700.css';
 import '@fontsource/nunito/800.css';
-import './styles/tokens-v2.css'; // anciens jetons, retirés quand toutes les pages seront en V5
 import './styles/tokens.css';
 import './index.css';
 import App from './App.jsx';
