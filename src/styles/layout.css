@@ -236,7 +236,8 @@
 }
 .pied__grille {
   display: grid;
-  grid-template-columns: 480fr 393fr 407fr; /* colonnes à 80, 560 et 953 px */
+  grid-template-columns: 1fr auto; /* liens à gauche, appli calée à droite */
+  gap: 40px;
   max-width: var(--largeur-contenu);
   margin: 0 auto;
   padding: 48px 0 14px;
@@ -279,10 +280,6 @@
 .pied__lien--partenaire {
   margin-top: 0;
 }
-.pied__devise {
-  font: 500 14px/22px var(--police);
-  color: var(--texte-doux);
-}
 .pied__app {
   display: flex;
   flex-direction: column;
@@ -299,11 +296,7 @@
     padding: 0 clamp(24px, 4vw, 80px);
   }
   .pied__grille {
-    grid-template-columns: 1fr 1fr;
     gap: 24px;
-  }
-  .pied__app {
-    grid-column: 1 / -1;
   }
 }
 @media (max-width: 959px) {

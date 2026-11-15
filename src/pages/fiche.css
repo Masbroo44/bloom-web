@@ -67,10 +67,6 @@
   flex-wrap: wrap;
   gap: var(--espace-8);
 }
-.fiche__source {
-  font: var(--texte-petit);
-  color: var(--texte-doux);
-}
 .fiche__actions {
   display: flex;
   flex-wrap: wrap;
@@ -260,9 +256,6 @@
   }
   .fiche__feuille--simple::before {
     display: none;
-  }
-  .fiche__source--soin {
-    font: var(--texte-libelle);
   }
   .fiche__actions--soin {
     flex-direction: column-reverse; /* « Urgence » au-dessus de « Y aller » (M10) */

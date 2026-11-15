@@ -43,6 +43,22 @@
 .infos__intro {
   color: var(--texte-doux);
 }
+.infos__sous-titre {
+  margin-top: 6px;
+  font: var(--texte-titre-m);
+  scroll-margin-top: 24px;
+}
+.infos__lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible-min); /* zone cliquable de 44 px */
+  color: var(--texte);
+  text-decoration: underline;
+  text-decoration-color: var(--bordure);
+}
+.infos__lien:hover {
+  text-decoration-color: currentColor;
+}
 .infos__boutons {
   display: flex;
   flex-wrap: wrap;

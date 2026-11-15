@@ -10,6 +10,7 @@ import './fiche.css';
 // Fiche lieu de soin V5 (Figma W10 desktop, M10 mobile), même modèle pour les
 // pharmacies, centres et maisons de santé FINESS. Pas d'horaires dans la
 // source : « à vérifier ». Pas de temps de trajet affiché, faute de position.
+// La source (FINESS) est citée dans la page Infos.
 
 export default function FicheSoin() {
   const { id } = useParams();
@@ -59,8 +60,6 @@ export default function FicheSoin() {
         <div className="givree seulement-desktop">
           <p className="givree__titre">Une douleur qui dure mérite un avis, sans attendre que ça s’aggrave.</p>
         </div>
-
-        <p className="fiche__source fiche__source--soin">Source : FINESS · data.gouv.fr · Licence Ouverte.</p>
 
         <div className="fiche__actions fiche__actions--soin">
           <Link to={`/soin/${lieu.id}/itineraire`} className="bouton bouton--primaire">

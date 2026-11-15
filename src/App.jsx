@@ -74,8 +74,8 @@ export default function App() {
             <Route path="/soin/:id" element={<FicheSoin />} />
             <Route path="/soin/:id/itineraire" element={<Itineraire />} />
             <Route path="/se-soigner" element={<SeSoigner />} />
-            {/* Crédits (W26) = carte + fenêtre « Informations et crédits » ouverte */}
-            <Route path="/credits" element={<Explorer />} />
+            {/* Les crédits et sources sont regroupés dans Infos */}
+            <Route path="/credits" element={<Navigate to="/infos#sources" replace />} />
             <Route path="/activites" element={<Activities />} />
             {/* Plus d'activités d'exemple : un ancien lien de détail mène à la liste */}
             <Route path="/activites/:id" element={<Navigate to="/activites" replace />} />

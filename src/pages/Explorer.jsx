@@ -1,9 +1,8 @@
 import { useMemo, useState } from 'react';
-import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import BarreRecherche from '../components/BarreRecherche.jsx';
 import CarteBloc from '../components/CarteBloc.jsx';
 import Icone from '../components/Icone.jsx';
-import InfoCredits from '../components/InfoCredits.jsx';
 import LigneLieu from '../components/LigneLieu.jsx';
 import { useData } from '../data/DataContext.jsx';
 import { CATEGORY_LIST } from '../lib/categories.js';
@@ -24,14 +23,12 @@ export default function Explorer() {
   const { status, places, soins, error } = useData();
   const [params] = useSearchParams();
   const { id: idRoute } = useParams();
-  const { pathname } = useLocation();
   const navigate = useNavigate();
 
   const [recherche, setRecherche] = useState(params.get('q') ?? '');
   const [preferences, setPreferences] = useState(() => (params.get('cat') ? [params.get('cat')] : []));
   const [centreCarte, setCentreCarte] = useState(TOULOUSE);
   const [erreurCarte, setErreurCarte] = useState(null);
-  const [creditsOuverts, setCreditsOuverts] = useState(pathname === '/credits');
 
   // Tous les lieux : bouger, souffler, manger + lieux de soin FINESS.
   const tous = useMemo(() => [...places, ...soins], [places, soins]);
@@ -122,15 +119,6 @@ export default function Explorer() {
           ))}
         </ul>
       </div>
-
-      {creditsOuverts ? (
-        <InfoCredits
-          onClose={() => {
-            setCreditsOuverts(false);
-            if (pathname === '/credits') navigate('/explorer', { replace: true });
-          }}
-        />
-      ) : null}
     </div>
   );
 }

@@ -2,12 +2,12 @@ import { Link } from 'react-router-dom';
 import { Wordmark } from './Logo.jsx';
 import BadgesStores from './BadgesStores.jsx';
 
-// Pied de page V5 (Figma « Pied de page », présent sur toutes les frames desktop,
-// absent des frames mobiles : sur mobile, ces liens sont dans le menu ☰ et Infos).
-// Deux colonnes de liens, comme la frame « Liens pied ».
+// Pied de page V5 (desktop seulement : sur mobile, ces liens sont dans le menu ☰
+// et la page Infos). Logo et liens à gauche, appli à droite, calés sur la grille
+// du contenu. « Sources » mène à la liste complète des sources dans Infos.
 const COLONNES = [
   [
-    { to: '/infos', label: 'Sources et licences' },
+    { to: '/infos#sources', label: 'Sources' },
     { to: '/confidentialite', label: 'Confidentialité' },
     { to: '/credits-photos', label: 'Crédits photos' },
     { to: '/#application', label: 'Télécharger l’app' },
@@ -46,7 +46,6 @@ export default function Footer() {
             </Link>
           </nav>
         </div>
-        <p className="pied__devise">Breathe Like Only One Minute</p>
         <div className="pied__app">
           <p className="pied__app-titre">BLOOM, aussi dans ta poche</p>
           <BadgesStores />

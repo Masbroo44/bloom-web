@@ -158,14 +158,6 @@
   color: var(--texte-accent);
 }
 
-.donnees__sources {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font: var(--texte-petit);
-  color: var(--texte-doux);
-}
-
 @media (max-width: 1279px) {
   .donnees {
     padding-inline: clamp(24px, 4vw, 80px);

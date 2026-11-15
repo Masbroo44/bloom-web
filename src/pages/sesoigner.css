@@ -53,8 +53,7 @@
   border-radius: 0;
   background: transparent;
 }
-.soigner__source {
-  font: var(--texte-petit);
+.soigner__chargement {
   color: var(--texte-doux);
 }
 .soigner__carte {
@@ -92,9 +91,6 @@
   }
   .soigner__titre {
     font: var(--texte-titre-l);
-  }
-  .soigner__source--mobile {
-    font: var(--texte-libelle);
   }
   .soigner__droite {
     display: none;

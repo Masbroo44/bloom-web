@@ -8,15 +8,8 @@ import './fiche.css';
 
 // Fiche lieu V5 (Figma W03/W17 desktop, M03 mobile). Nos lieux n'ont pas de
 // photo réelle : on affiche l'illustration générique du type avec la mention
-// « Illustration » en coin (W17). Les étiquettes viennent des vraies données.
-
-// Ligne « Source » au format Figma, une par jeu de données.
-const SOURCES = {
-  fitness: 'Source : Toulouse Métropole, modules communaux de fitness · Licence Ouverte (Etalab).',
-  'installations-sportives': 'Source : Mairie de Toulouse, installations sportives · Licence Ouverte (Etalab).',
-  'espaces-verts': 'Source : Mairie de Toulouse, espaces verts · Licence Ouverte (Etalab).',
-  marches: 'Source : Mairie de Toulouse, marchés couverts et de plein-vent · Licence Ouverte (Etalab).',
-};
+// « Illustration » en coin (W17). Les étiquettes viennent des vraies données ;
+// les sources sont regroupées dans la page Infos.
 
 // Étiquettes claires tirées des champs de la source (jamais inventées).
 function etiquettesDe(lieu) {
@@ -81,8 +74,6 @@ export default function FicheLieu() {
             </p>
           </div>
         ) : null}
-
-        <p className="fiche__source">{SOURCES[lieu.source] ?? SOURCES['espaces-verts']}</p>
 
         <div className="fiche__actions">
           <Link to={`/lieu/${lieu.id}/itineraire`} className="bouton bouton--primaire fiche__y-aller">

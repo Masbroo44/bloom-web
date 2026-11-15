@@ -100,37 +100,3 @@
     overflow: visible;
   }
 }
-
-/* ---------- Fenêtre « Infos et crédits » (/credits) ---------- */
-.infocredits {
-  position: fixed;
-  inset: 0;
-  z-index: 1500;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  background: var(--couleur-verre-sombre);
-}
-.infocredits__carte {
-  width: min(480px, 100%);
-  gap: var(--espace-16);
-  padding: 24px;
-  background: var(--surface);
-}
-.infocredits__entete {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--espace-12);
-}
-.infocredits__titre {
-  font: var(--texte-titre-m);
-}
-.infocredits__liste {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espace-12);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}

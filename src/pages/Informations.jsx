@@ -2,32 +2,21 @@ import { Link } from 'react-router-dom';
 import Icone from '../components/Icone.jsx';
 import Vague from '../components/Vague.jsx';
 import { useEntete } from '../components/EnteteContext.jsx';
+import { useData } from '../data/DataContext.jsx';
 import './informations.css';
 
-// Infos V5 (Figma W07 desktop, M07 mobile) : sources, licences et crédits.
-// Quand Figma donne un texte plus court sur mobile, les deux versions existent.
+// Infos V5 (Figma W07 desktop, M07 mobile). Toutes les sources du site sont
+// regroupées ici (ancre #sources) : les autres pages n'en affichent plus.
+// Les jeux de Toulouse viennent de public/data/sources-meta.json (pipeline).
 
-const SOURCES = [
-  {
-    titre: 'Lieux et équipements',
-    desktop: 'Mairie de Toulouse, Toulouse Métropole · Licence Ouverte v2.0 · récupérés le 2026-11-08',
-    mobile: 'Mairie de Toulouse, Toulouse Métropole · Licence Ouverte v2.0',
-  },
-  {
-    titre: 'Lieux de soin',
-    desktop: 'FINESS, data.gouv.fr · extraction du 04/05/2026',
-    mobile: 'FINESS, data.gouv.fr · 04/05/2026',
-  },
-  { titre: 'Fond de carte', desktop: '© OpenFreeMap © OpenMapTiles © contributeurs OpenStreetMap' },
-  {
-    titre: 'Photos',
-    desktop: 'Pexels · licence Pexels · liste complète des auteurs dans Crédits photos',
-    mobile: 'Pexels · licence Pexels',
-  },
-  { titre: 'Typographie', desktop: 'Nunito · SIL Open Font License' },
+// Sources qui ne passent pas par le pipeline Toulouse
+const AUTRES_SOURCES = [
+  { titre: 'Lieux de soin', texte: 'FINESS, data.gouv.fr · Licence Ouverte · extraction du 04/05/2026' },
+  { titre: 'Fond de carte', texte: '© OpenFreeMap © OpenMapTiles © contributeurs OpenStreetMap' },
+  { titre: 'Photos', texte: 'Pexels · licence Pexels · liste complète des auteurs dans Crédits photos' },
+  { titre: 'Typographie', texte: 'Nunito · SIL Open Font License' },
 ];
 
-// Liens en bas de page : boutons sur ordinateur (W07), lignes sur mobile (M07).
 const LIENS_DESKTOP = [
   { to: '/confidentialite', icone: 'document', label: 'Politique de confidentialité' },
   { to: '/parametres', icone: 'reglages', label: 'Paramètres et données' },
@@ -42,6 +31,8 @@ const LIENS_MOBILE = [
 
 export default function Informations() {
   useEntete({ surPhoto: true });
+  const { sources } = useData();
+
   return (
     <div className="infos">
       <Vague coin="haut-droite" className="infos__vague" />
@@ -53,17 +44,34 @@ export default function Informations() {
 
       <div className="infos__contenu">
         <h1 className="infos__titre">Infos</h1>
-        <p className="infos__intro seulement-desktop">
+        <p className="infos__intro">
           Trouver où bouger, souffler et mieux manger près de chez soi, à partir de données publiques ouvertes.
         </p>
 
+        <h2 id="sources" className="infos__sous-titre">
+          Sources
+        </h2>
         <ul className="bloc-liste">
-          {SOURCES.map((s) => (
+          {/* Jeux de données de Toulouse réellement utilisés par le site */}
+          {sources.map((s) => (
+            <li key={s.key} className="ligne">
+              <span className="ligne__textes">
+                <a className="ligne__titre infos__lien" href={s.url} target="_blank" rel="noopener noreferrer">
+                  {s.title}
+                  <span className="visually-hidden"> (nouvel onglet)</span>
+                </a>
+                <span className="ligne__sous-titre">
+                  {s.publisher} · {s.license} · mise à jour {s.modified?.slice(0, 10)} · récupéré le {s.retrieved}
+                  {s.doublons_exclus ? ` · ${s.doublons_exclus} doublons retirés (déjà dans les installations sportives)` : ''}
+                </span>
+              </span>
+            </li>
+          ))}
+          {AUTRES_SOURCES.map((s) => (
             <li key={s.titre} className="ligne">
               <span className="ligne__textes">
                 <span className="ligne__titre">{s.titre}</span>
-                <span className={`ligne__sous-titre ${s.mobile ? 'seulement-desktop' : ''}`}>{s.desktop}</span>
-                {s.mobile ? <span className="ligne__sous-titre seulement-mobile">{s.mobile}</span> : null}
+                <span className="ligne__sous-titre">{s.texte}</span>
               </span>
             </li>
           ))}

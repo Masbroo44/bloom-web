@@ -1,11 +1,12 @@
+import { Link } from 'react-router-dom';
 import { useData } from '../data/DataContext.jsx';
 import { useEntete } from '../components/EnteteContext.jsx';
 import './dashboard.css';
 
 // Données de la ville V5 (Figma W21 desktop, M18 mobile). Les chiffres viennent
 // de public/data/stats.json, calculé par le pipeline à partir des jeux ouverts
-// de Toulouse (ils correspondent à ceux de la maquette). Les libellés, phrases
-// et sources sont recopiés de Figma. Graphiques en simples barres CSS.
+// de Toulouse. Les sources sont listées dans la page Infos.
+// Graphiques en simples barres CSS.
 
 // Libellés courts de Figma pour les familles d'équipements de la source.
 const FAMILLES = {
@@ -68,8 +69,8 @@ export default function Dashboard() {
       <header className="donnees__entete">
         <h1 className="donnees__titre seulement-desktop">Données de la ville</h1>
         <p className="donnees__intro">
-          Les données publiques de Toulouse qui font tourner BLOOM. Chaque chiffre vient d’un jeu ouvert, cité en bas de
-          page.
+          Les données publiques de Toulouse qui font tourner BLOOM. Chaque chiffre vient d’un jeu ouvert, cité dans{' '}
+          <Link to="/infos#sources">Infos</Link>.
         </p>
       </header>
 
@@ -174,20 +175,6 @@ export default function Dashboard() {
           </div>
         </section>
       </div>
-
-      <section className="donnees__sources" aria-labelledby="titre-sources">
-        <h2 id="titre-sources" className="donnees__carte-titre">
-          Sources
-        </h2>
-        <p>Installations sportives de la ville de Toulouse · Mairie de Toulouse · mise à jour 2026-11-04</p>
-        <p>Espaces verts - Toulouse · mise à jour 2026-11-06</p>
-        <p>Marchés couverts et de plein-vent - Toulouse · mise à jour 2026-11-06</p>
-        <p>Implantation des modules communaux de fitness · mise à jour 2022-10-14</p>
-        <p>
-          Toutes récupérées le 2026-11-08 · Licence Ouverte v2.0 (Etalab), éditeur Mairie de Toulouse. 15 doublons avec
-          le jeu « fitness » ont été retirés : 1 399 équipements au lieu de 1 414.
-        </p>
-      </section>
     </div>
   );
 }

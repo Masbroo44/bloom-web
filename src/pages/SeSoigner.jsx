@@ -9,7 +9,7 @@ import './sesoigner.css';
 
 // Se soigner V5 (Figma W04 desktop, M04 mobile) : vraies données FINESS
 // (pharmacies, centres et maisons de santé de Toulouse), horaires « à vérifier »
-// car la source ne les fournit pas, aucune note. Rappel d'urgence 15 / 112.
+// car la source ne les fournit pas. La source est citée dans Infos.
 
 const TOULOUSE = { lon: 1.4442, lat: 43.6045 };
 const NB_LIGNES = 8; // lieux de soin les plus proches du centre de la carte
@@ -39,7 +39,7 @@ export default function SeSoigner() {
           <h1 className="soigner__titre">Se soigner</h1>
           <p className="soigner__accroche">Une douleur qui dure mérite un avis, sans attendre que ça s’aggrave.</p>
 
-          {status === 'loading' ? <p className="soigner__source">Chargement des lieux de soin…</p> : null}
+          {status === 'loading' ? <p className="soigner__chargement">Chargement des lieux de soin…</p> : null}
           <ul className="soigner__liste">
             {proches.map((l) => (
               <li key={l.id}>
@@ -52,13 +52,6 @@ export default function SeSoigner() {
               </li>
             ))}
           </ul>
-
-          <p className="soigner__source seulement-desktop">
-            Source : FINESS, data.gouv.fr (extraction du 04/05/2026). Pas de note. Rien n’est enregistré.
-          </p>
-          <p className="soigner__source soigner__source--mobile seulement-mobile">
-            Source : FINESS, data.gouv.fr (04/05/2026). Rien n’est enregistré.
-          </p>
         </div>
       </div>
 
