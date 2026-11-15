@@ -82,12 +82,6 @@ export default function FicheLieu() {
           </div>
         ) : null}
 
-        {/* Avis d'exemple : aucun avis réel n'existe, il reste marqué « Exemple ». */}
-        <div className="givree">
-          <p className="givree__titre">Exemple · « Des chiens le midi, mais de la place sur les bancs. »</p>
-          <p className="givree__texte">Un utilisateur BLOOM · le 3 novembre 2026</p>
-        </div>
-
         <p className="fiche__source">{SOURCES[lieu.source] ?? SOURCES['espaces-verts']}</p>
 
         <div className="fiche__actions">

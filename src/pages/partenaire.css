@@ -16,6 +16,9 @@
   z-index: 2;
   opacity: 0.7;
 }
+.partenaire__vide {
+  max-width: 620px;
+}
 .partenaire__contenu {
   display: flex;
   flex-direction: column;
@@ -91,91 +94,6 @@
   border: 0;
   background: var(--bordure);
 }
-.menu-partenaire__compte {
-  font: var(--texte-libelle);
-  color: var(--texte-doux);
-}
-
-/* ---------- Indicateurs (3 × 300 × 120) ---------- */
-.indicateurs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
-  margin-top: 8px;
-}
-.indicateur {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-height: 120px;
-  padding: 22px 24px;
-  border-radius: var(--rayon-bloc);
-  background: var(--surface);
-}
-.indicateur__libelle {
-  font: var(--texte-petit);
-  color: var(--texte-doux);
-}
-.indicateur__valeur {
-  font: var(--texte-titre-l);
-  color: var(--texte-accent);
-  white-space: nowrap;
-}
-
-/* ---------- Lignes d'événement ---------- */
-.evenements {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.evenement {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 16px 20px;
-  border-radius: var(--rayon-carte);
-  background: var(--surface);
-  color: var(--texte);
-  text-decoration: none;
-}
-.evenement__date {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  flex-shrink: 0;
-  width: 56px;
-  padding: 8px 0;
-  border-radius: 14px;
-  background: var(--couleur-creme);
-  text-align: center;
-}
-.evenement__jour {
-  font: var(--texte-libelle);
-  color: var(--couleur-vert-moyen-decor);
-}
-.evenement__num {
-  font: var(--texte-titre-m);
-  color: var(--couleur-vert-bloom);
-}
-.evenement__mois {
-  font: var(--texte-libelle);
-  color: var(--couleur-texte-secondaire);
-}
-.evenement__textes {
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-.evenement__places {
-  font: var(--texte-petit-fort);
-  color: var(--texte-accent);
-  white-space: nowrap;
-}
 
 /* ---------- Règles de publication ---------- */
 .regles-partenaire {
@@ -249,57 +167,6 @@
   gap: 8px;
 }
 
-/* ---------- W20 : liste 600 + inscriptions 350 ---------- */
-.mes-evenements {
-  display: grid;
-  grid-template-columns: minmax(0, 600px) minmax(0, 350px);
-  justify-content: space-between;
-  gap: 30px;
-  align-items: start;
-  margin-top: 26px;
-}
-.inscrits {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 22px 24px;
-  border-radius: var(--rayon-bloc);
-  background: var(--surface);
-}
-.inscrits__titre {
-  font: var(--texte-corps-fort);
-  color: var(--texte-accent);
-}
-.inscrits__note {
-  font: var(--texte-libelle);
-  color: var(--texte-doux);
-}
-.inscrits__liste {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font: var(--texte-petit);
-}
-.inscrits__liste li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.inscrits__avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 14px;
-  background: var(--couleur-vert-moyen-decor);
-  color: var(--couleur-creme);
-  font: var(--texte-petit-fort);
-}
-
 @media (max-width: 1279px) {
   .partenaire {
     grid-template-columns: 220px 1fr;
@@ -309,11 +176,7 @@
   .partenaire__titre {
     font: var(--texte-titre-xl);
   }
-  .indicateurs {
-    gap: 16px;
-  }
-  .creer,
-  .mes-evenements {
+  .creer {
     grid-template-columns: 1fr;
   }
 }
@@ -342,25 +205,6 @@
     margin-top: 0;
     font: var(--texte-petit);
   }
-  .indicateurs {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-top: 10px;
-  }
-  .indicateur {
-    min-height: 84px;
-    gap: 10px;
-    padding: 14px 8px 14px 12px;
-    border-radius: 18px;
-  }
-  .indicateur__valeur {
-    font: var(--texte-corps-fort);
-    white-space: nowrap;
-    letter-spacing: -0.2px; /* « Exemple · 18 » tient sur une ligne, comme M17 */
-  }
-  .indicateur__libelle {
-    font: var(--texte-libelle);
-  }
   .partenaire__actions {
     margin-top: 12px;
   }
@@ -369,13 +213,6 @@
   }
   .partenaire__intertitre {
     margin-top: 18px;
-  }
-  .evenement {
-    gap: 14px;
-    padding: 12px 14px;
-  }
-  .evenement .ligne__sous-titre {
-    font: var(--texte-libelle);
   }
   .regles-partenaire {
     align-items: flex-start;

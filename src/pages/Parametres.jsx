@@ -190,36 +190,47 @@ function SousPage({ titre, titreDesktop = titre, children }) {
 export function ParametresCompte() {
   const [prefs, changer] = usePreferences();
   const { user } = useAuth();
-  // Sans compte réel, on montre le compte d'exemple de la maquette.
-  const email = user?.email || 'lea@exemple.fr';
-  const pseudo = user?.name || 'Léa';
 
   return (
     <SousPage titre="Compte">
-      <ul className="bloc-liste">
-        <li className="ligne">
-          <span className="ligne__textes">
-            <span className="ligne__titre">E-mail</span>
-            <span className="ligne__sous-titre">{email}</span>
-          </span>
-        </li>
-        <li className="ligne">
-          <span className="ligne__textes">
-            <span className="ligne__titre">Pseudo</span>
-            <span className="ligne__sous-titre">{pseudo}</span>
-          </span>
-        </li>
-        <li className="ligne">
-          <span className="ligne__textes">
-            <span className="ligne__titre">Mot de passe</span>
-            <span className="ligne__sous-titre">Modifier</span>
-          </span>
-        </li>
-      </ul>
-      <p className="page-reglages__note seulement-desktop">
-        Ton mot de passe est chiffré (Argon2id) : personne ne peut le lire, même pas l’équipe BLOOM.
-      </p>
-      <p className="page-reglages__note seulement-mobile">Ton mot de passe est chiffré (Argon2id).</p>
+      {/* Aucun compte fictif : sans connexion, on propose de se connecter. */}
+      {user ? (
+        <ul className="bloc-liste">
+          <li className="ligne">
+            <span className="ligne__textes">
+              <span className="ligne__titre">E-mail</span>
+              <span className="ligne__sous-titre">{user.email}</span>
+            </span>
+          </li>
+          <li className="ligne">
+            <span className="ligne__textes">
+              <span className="ligne__titre">Pseudo</span>
+              <span className="ligne__sous-titre">{user.name}</span>
+            </span>
+          </li>
+          <li className="ligne">
+            <span className="ligne__textes">
+              <span className="ligne__titre">Mot de passe</span>
+              <span className="ligne__sous-titre">Modifier</span>
+            </span>
+          </li>
+        </ul>
+      ) : (
+        <LigneIcone
+          to="/connexion"
+          icone="utilisateur"
+          titre="Aucun compte connecté sur cet appareil"
+          texte="Se connecter ou créer un compte"
+        />
+      )}
+      {user ? (
+        <>
+          <p className="page-reglages__note seulement-desktop">
+            Ton mot de passe est chiffré (Argon2id) : personne ne peut le lire, même pas l’équipe BLOOM.
+          </p>
+          <p className="page-reglages__note seulement-mobile">Ton mot de passe est chiffré (Argon2id).</p>
+        </>
+      ) : null}
       <h2 className="parametres__sous-titre">Notifications</h2>
       <Reglage
         titre="Places libérées"
@@ -249,13 +260,7 @@ export function ParametresDonnees() {
         chevron={false}
       />
       <h2 className="parametres__sous-titre">Mes avis</h2>
-      <div className="givree">
-        <p className="givree__titre">Exemple · « Des chiens le midi, mais de la place sur les bancs. »</p>
-        <p className="givree__texte seulement-desktop">
-          Jardin des Plantes · signé « Un utilisateur BLOOM » · le 3 novembre 2026
-        </p>
-        <p className="givree__texte seulement-mobile">Jardin des Plantes · le 3 novembre 2026</p>
-      </div>
+      <p className="page-reglages__texte">Tu n’as encore laissé aucun avis.</p>
       <div className="givree">
         <p className="givree__titre">Combien de temps on garde</p>
         <p className="givree__texte seulement-desktop">
