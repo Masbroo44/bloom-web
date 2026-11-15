@@ -6,28 +6,27 @@
   column-gap: 60px;
   align-items: start;
 }
-.soigner__colonne,
-.soigner__droite {
+.soigner__colonne {
   display: flex;
   flex-direction: column;
+  gap: 14px;
   min-width: 0;
 }
-.soigner__colonne {
-  gap: 24px;
-}
+/* Carte + urgence restent visibles pendant le défilement de la liste */
 .soigner__droite {
-  gap: 28px;
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
 }
 .soigner__photo {
   width: 100%;
   height: 220px;
+  margin-bottom: 10px;
   object-fit: cover;
   border-radius: var(--rayon-photo);
-}
-.soigner__contenu {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
 }
 .soigner__titre {
   font: var(--texte-titre-xl);
@@ -53,7 +52,7 @@
   color: var(--texte-doux);
 }
 .soigner__carte {
-  height: 520px;
+  height: min(520px, calc(100vh - 200px));
 }
 .soigner__urgence a {
   color: inherit;
@@ -75,14 +74,12 @@
     padding-bottom: 104px;
   }
   .soigner__colonne {
-    gap: 20px;
+    gap: 12px;
   }
   .soigner__photo {
     height: 140px;
+    margin-bottom: 8px;
     border-radius: var(--rayon-bloc);
-  }
-  .soigner__contenu {
-    gap: 12px;
   }
   .soigner__titre {
     font: var(--texte-titre-l);

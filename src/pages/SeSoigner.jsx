@@ -35,26 +35,20 @@ export default function SeSoigner() {
       <div className="soigner__colonne">
         <img className="soigner__photo" src="/assets/v5/photos/se-soigner.jpg" alt="" />
 
-        <div className="soigner__contenu">
-          <h1 className="soigner__titre">Se soigner</h1>
-          <p className="soigner__accroche">Une douleur qui dure mérite un avis, sans attendre que ça s’aggrave.</p>
+        <h1 className="soigner__titre">Se soigner</h1>
+        <p className="soigner__accroche">Une douleur qui dure mérite un avis, sans attendre que ça s’aggrave.</p>
 
-          {status === 'loading' ? <p className="soigner__chargement">Chargement des lieux de soin…</p> : null}
-          <ul className="soigner__liste">
-            {proches.map((l) => (
-              <li key={l.id}>
-                <LigneLieu
-                  lieu={l}
-                  to={`/soin/${l.id}`}
-                  icone="soin"
-                  sousTitre={`${l.adresse} · Horaires : à vérifier`}
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
+        {status === 'loading' ? <p className="soigner__chargement">Chargement des lieux de soin…</p> : null}
+        <ul className="soigner__liste">
+          {proches.map((l) => (
+            <li key={l.id}>
+              <LigneLieu lieu={l} to={`/soin/${l.id}`} icone="soin" sousTitre={`${l.adresse} · Horaires : à vérifier`} />
+            </li>
+          ))}
+        </ul>
       </div>
 
+      {/* Colonne de droite : reste visible pendant qu'on fait défiler la liste */}
       <div className="soigner__droite">
         <CarteBloc
           className="soigner__carte"

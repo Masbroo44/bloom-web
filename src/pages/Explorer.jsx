@@ -9,8 +9,9 @@ import { CATEGORY_LIST } from '../lib/categories.js';
 import { distanceKm, filterPlaces } from '../lib/places.js';
 import './explorer.css';
 
-// Explorer V5 (Figma W02 desktop, M02 mobile). Liste à gauche et carte à droite
-// sur ordinateur ; recherche, bulles, carte puis liste sur mobile.
+// Explorer V5 (Figma W02 desktop, M02 mobile). Liste à gauche, carte à droite
+// qui reste visible (sticky) pendant qu'on fait défiler la liste ; sur mobile :
+// recherche, bulles, carte puis liste.
 // Les bulles sont des préférences : elles TRIENT la liste (tes usages d'abord),
 // sans rien cacher. La recherche, elle, filtre par nom ou adresse.
 
@@ -75,24 +76,40 @@ export default function Explorer() {
 
   return (
     <div className="page explorer">
-      <BarreRecherche className="explorer__recherche" valeur={recherche} onChange={setRecherche} />
+      <div className="explorer__colonne">
+        <BarreRecherche valeur={recherche} onChange={setRecherche} />
 
-      <div className="explorer__bulles" role="group" aria-label="Tes préférences">
-        {CATEGORY_LIST.map((c) => (
-          <button
-            key={c.key}
-            type="button"
-            className="bulle"
-            aria-pressed={preferences.includes(c.key)}
-            onClick={() => basculer(c.key)}
-          >
-            <Icone nom={c.icone} />
-            {c.label}
-          </button>
-        ))}
+        <div className="explorer__bulles" role="group" aria-label="Tes préférences">
+          {CATEGORY_LIST.map((c) => (
+            <button
+              key={c.key}
+              type="button"
+              className="bulle"
+              aria-pressed={preferences.includes(c.key)}
+              onClick={() => basculer(c.key)}
+            >
+              <Icone nom={c.icone} />
+              {c.label}
+            </button>
+          ))}
+        </div>
+
+        <p className="explorer__aide">Tes préférences trient les lieux, tout reste visible.</p>
+
+        <div className="explorer__liste" aria-live="polite">
+          {status === 'loading' ? <p className="explorer__info">Chargement des lieux…</p> : null}
+          {status === 'ready' && liste.length === 0 ? (
+            <p className="explorer__info">Aucun lieu ne correspond à « {recherche} ».</p>
+          ) : null}
+          <ul>
+            {liste.map((l) => (
+              <li key={l.id}>
+                <LigneLieu lieu={l} to={lienLieu(l)} />
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-
-      <p className="explorer__aide">Tes préférences trient les lieux, tout reste visible.</p>
 
       <CarteBloc
         className="explorer__carte"
@@ -105,20 +122,6 @@ export default function Explorer() {
         onErreur={setErreurCarte}
         onDeplacement={setCentreCarte}
       />
-
-      <div className="explorer__liste" aria-live="polite">
-        {status === 'loading' ? <p className="explorer__info">Chargement des lieux…</p> : null}
-        {status === 'ready' && liste.length === 0 ? (
-          <p className="explorer__info">Aucun lieu ne correspond à « {recherche} ».</p>
-        ) : null}
-        <ul>
-          {liste.map((l) => (
-            <li key={l.id}>
-              <LigneLieu lieu={l} to={lienLieu(l)} />
-            </li>
-          ))}
-        </ul>
-      </div>
     </div>
   );
 }

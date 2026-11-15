@@ -4,39 +4,29 @@
 .explorer {
   display: grid;
   grid-template-columns: 440px 1fr;
-  grid-template-rows: auto auto auto minmax(0, 1fr);
-  grid-template-areas:
-    'recherche carte'
-    'bulles    carte'
-    'aide      carte'
-    'liste     carte';
   column-gap: 40px;
-  row-gap: var(--espace-16);
-  height: calc(700px + 24px + 64px); /* carte 700 px, comme W02 */
+  align-items: start;
 }
-.explorer__recherche {
-  grid-area: recherche;
+.explorer__colonne {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  min-width: 0;
 }
 .explorer__bulles {
-  grid-area: bulles;
   display: flex;
   flex-wrap: wrap;
   gap: var(--espace-8);
 }
 .explorer__aide {
-  grid-area: aide;
   font: var(--texte-petit);
   color: var(--texte-doux);
 }
+/* La carte reste visible pendant qu'on fait défiler la liste */
 .explorer__carte {
-  grid-area: carte;
-}
-.explorer__liste {
-  grid-area: liste;
-  overflow-y: auto;
-  /* place pour l'ombre et le contour de focus des lignes */
-  margin: -4px;
-  padding: 4px;
+  position: sticky;
+  top: 24px;
+  height: min(700px, calc(100vh - 48px));
 }
 .explorer__liste ul {
   display: flex;
@@ -51,7 +41,6 @@
   color: var(--texte-doux);
 }
 
-/* ---------- Écrans intermédiaires ---------- */
 @media (max-width: 1279px) {
   .explorer {
     grid-template-columns: minmax(300px, 400px) 1fr;
@@ -64,8 +53,9 @@
   .explorer {
     display: flex;
     flex-direction: column;
-    gap: 0;
-    height: auto;
+  }
+  .explorer__colonne {
+    display: contents; /* ses enfants se rangent autour de la carte */
   }
   .explorer__bulles {
     flex-wrap: nowrap;
@@ -81,12 +71,15 @@
     display: none;
   }
   .explorer__carte {
+    order: 3;
+    position: relative;
+    top: 0;
     height: 340px;
     margin-top: 10px;
     border-radius: var(--rayon-bloc);
   }
   .explorer__liste {
+    order: 4;
     margin-top: 14px;
-    overflow: visible;
   }
 }
