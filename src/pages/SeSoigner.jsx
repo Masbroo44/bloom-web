@@ -47,7 +47,7 @@ export default function SeSoigner() {
                   lieu={l}
                   to={`/soin/${l.id}`}
                   icone="soin"
-                  sousTitre={`${l.address} · Horaires : à vérifier`}
+                  sousTitre={`${l.adresse} · Horaires : à vérifier`}
                 />
               </li>
             ))}

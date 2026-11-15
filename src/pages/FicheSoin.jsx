@@ -25,7 +25,7 @@ export default function FicheSoin() {
     <div className="fiche fiche--soin">
       <CarteBloc
         className="fiche__carte"
-        label={`Carte : ${lieu.name}`}
+        label={`Carte : ${lieu.titre}`}
         erreur={erreurCarte}
         onErreur={setErreurCarte}
         lieux={[lieu]}
@@ -41,8 +41,8 @@ export default function FicheSoin() {
         </Link>
 
         <div className="fiche__titres">
-          <h1 className="fiche__titre">{lieu.name}</h1>
-          <p className="fiche__sous-titre">{lieu.address}, Toulouse</p>
+          <h1 className="fiche__titre">{lieu.titre}</h1>
+          <p className="fiche__sous-titre">{lieu.adresse}, Toulouse</p>
         </div>
 
         <div className="fiche__etiquettes">

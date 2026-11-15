@@ -37,7 +37,7 @@ export default function FicheLieu() {
   if (!lieu) return <LieuIntrouvable />;
 
   const categorie = categoryOf(lieu.cat);
-  const sousTitre = [lieu.address, lieu.type].filter(Boolean).join(' · ');
+  const sousTitre = [lieu.adresse, lieu.type].filter(Boolean).join(' · ');
 
   return (
     <div className="fiche">
@@ -55,7 +55,7 @@ export default function FicheLieu() {
         </Link>
 
         <div className="fiche__titres">
-          <h1 className="fiche__titre">{lieu.name}</h1>
+          <h1 className="fiche__titre">{lieu.titre}</h1>
           <p className="fiche__sous-titre">{sousTitre}</p>
         </div>
 

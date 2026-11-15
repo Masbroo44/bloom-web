@@ -48,7 +48,17 @@ export default function Explorer() {
       d: distanceKm(centreCarte.lon, centreCarte.lat, l.lon, l.lat),
     }));
     avecDistance.sort((a, b) => a.prefere - b.prefere || a.d - b.d);
-    return avecDistance.slice(0, NB_LIGNES).map((x) => x.lieu);
+    // Un même espace vert peut être découpé en plusieurs parcelles qui ont le
+    // même nom ET la même rue : on n'en garde qu'une ligne.
+    const vus = new Set();
+    const resultat = [];
+    for (const { lieu } of avecDistance) {
+      if (vus.has(lieu.titre)) continue;
+      vus.add(lieu.titre);
+      resultat.push(lieu);
+      if (resultat.length === NB_LIGNES) break;
+    }
+    return resultat;
   }, [trouves, preferences, centreCarte]);
 
   function basculer(cat) {

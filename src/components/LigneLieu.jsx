@@ -17,7 +17,7 @@ export default function LigneLieu({ lieu, to, sousTitre, icone = null }) {
         <img className="ligne__photo" src={illustrationDe(lieu, { vignette: true })} alt="" loading="lazy" />
       )}
       <span className="ligne__textes">
-        <span className="ligne__titre">{lieu.name}</span>
+        <span className="ligne__titre">{lieu.titre}</span>
         <span className="ligne__sous-titre">{sousTitre ?? sousTitreLieu(lieu)}</span>
       </span>
       <Icone nom="chevron" className="ligne__chevron" />

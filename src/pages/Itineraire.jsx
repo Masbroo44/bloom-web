@@ -46,7 +46,7 @@ export default function Itineraire() {
   if (!lieu) return <LieuIntrouvable />;
 
   const est = depart ? estimation(depart, lieu) : null;
-  const vers = `Vers ${lieu.name}`;
+  const vers = `Vers ${lieu.titre}`;
 
   return (
     <div className="itineraire">
@@ -96,7 +96,7 @@ export default function Itineraire() {
             </span>
             <span className="ligne__textes">
               <span className="ligne__titre">Arrivée</span>
-              <span className="ligne__sous-titre">{[lieu.name, lieu.address].filter(Boolean).join(' · ')}</span>
+              <span className="ligne__sous-titre">{[lieu.titre, lieu.adresse].filter(Boolean).join(' · ')}</span>
             </span>
           </div>
         </div>

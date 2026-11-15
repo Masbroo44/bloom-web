@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { preparerNoms } from '../lib/places.js';
 
 // Charge une seule fois les données publiques transformées (servies depuis /data).
 // Fournit aussi les statistiques calculées et les métadonnées de source.
@@ -33,12 +34,15 @@ export function DataProvider({ children }) {
           fetch(`${BASE}data/sources-meta.json`).then((r) => (r.ok ? r.json() : [])),
         ]);
         if (!alive) return;
+        // Noms en casse normale, et un titre distinct pour les lieux homonymes
         const enPoints = (geojson) =>
-          geojson.features.map((f) => ({
-            ...f.properties,
-            lon: f.geometry.coordinates[0],
-            lat: f.geometry.coordinates[1],
-          }));
+          preparerNoms(
+            geojson.features.map((f) => ({
+              ...f.properties,
+              lon: f.geometry.coordinates[0],
+              lat: f.geometry.coordinates[1],
+            })),
+          );
         setState({
           status: 'ready',
           places: enPoints(lieux),

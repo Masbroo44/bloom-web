@@ -14,6 +14,39 @@ function norm(s) {
     .toLowerCase();
 }
 
+// Beaucoup de noms et d'adresses de la source sont TOUT EN MAJUSCULES.
+// On les remet en casse normale (« JARDIN DES PLANTES » → « Jardin des Plantes »).
+// Un texte qui contient déjà des minuscules est laissé tel quel.
+const PETITS_MOTS = new Set(['de', 'des', 'du', 'la', 'le', 'les', 'et', 'à', 'au', 'aux', 'en', 'sur', 'd', 'l']);
+
+export function casseNormale(texte) {
+  if (!texte || texte !== texte.toUpperCase()) return texte;
+  return texte
+    .toLowerCase()
+    .replace(/\p{L}+/gu, (mot, position) =>
+      position > 0 && PETITS_MOTS.has(mot) ? mot : mot.charAt(0).toUpperCase() + mot.slice(1),
+    );
+}
+
+// Ajoute à chaque lieu un `titre` et une `adresse` lisibles. Si plusieurs lieux
+// portent le même nom (ex. « Jardinière »), on ajoute la rue (ou le secteur)
+// au titre pour les distinguer.
+export function preparerNoms(lieux) {
+  const compte = new Map();
+  for (const l of lieux) compte.set(norm(l.name), (compte.get(norm(l.name)) ?? 0) + 1);
+
+  return lieux.map((l) => {
+    const nom = casseNormale(l.name ?? '');
+    const adresse = casseNormale(l.address ?? '');
+    let titre = nom;
+    if (compte.get(norm(l.name)) > 1) {
+      if (adresse && norm(adresse) !== norm(nom)) titre = `${nom} · ${adresse}`;
+      else if (l.quartier) titre = `${nom} · secteur ${l.quartier}`;
+    }
+    return { ...l, titre, adresse };
+  });
+}
+
 export function filterPlaces(places, { cat, q, accesLibre, accessiblePsh, jour }) {
   const needle = norm(q?.trim());
   return places.filter((p) => {
