@@ -5,16 +5,6 @@
   grid-template-columns: 260px 1fr;
   column-gap: 40px;
   align-items: start;
-  width: 100%;
-  max-width: calc(var(--largeur-contenu) + 2 * var(--marge-page));
-  margin: 0 auto;
-  padding: 48px var(--marge-page) 80px;
-}
-.partenaire__vague {
-  top: 640px;
-  right: -10px;
-  z-index: 2;
-  opacity: 0.7;
 }
 .partenaire__vide {
   max-width: 620px;
@@ -171,7 +161,6 @@
   .partenaire {
     grid-template-columns: 220px 1fr;
     column-gap: 24px;
-    padding-inline: clamp(24px, 4vw, 80px);
   }
   .partenaire__titre {
     font: var(--texte-titre-xl);
@@ -185,12 +174,6 @@
 @media (max-width: 959px) {
   .partenaire {
     display: block;
-    padding: 8px 16px 40px;
-  }
-  .partenaire__vague {
-    top: 690px;
-    right: -10px;
-    opacity: 0.6;
   }
   .menu-partenaire {
     display: none;

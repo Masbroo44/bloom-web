@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import Icone from '../components/Icone.jsx';
-import Vague from '../components/Vague.jsx';
 import { useEntete } from '../components/EnteteContext.jsx';
 import './partenaire.css';
 
@@ -65,8 +64,7 @@ function Regles({ mobile = false }) {
 export default function Partenaire() {
   useEntete();
   return (
-    <div className="partenaire">
-      <Vague coin="bas-droite" className="partenaire__vague" />
+    <div className="page partenaire">
       <MenuPartenaire />
       <div className="partenaire__contenu">
         <h1 className="partenaire__titre">Espace partenaire</h1>
@@ -111,7 +109,7 @@ export function PartenaireCreer() {
   }
 
   return (
-    <div className="partenaire">
+    <div className="page partenaire">
       <MenuPartenaire />
       <form className="partenaire__contenu" onSubmit={publier}>
         <h1 className="partenaire__titre seulement-desktop">Créer un événement</h1>
@@ -194,7 +192,7 @@ function Champ({ id, label, valeur, onChange, ...props }) {
 export function PartenaireEvenements() {
   useEntete({ retour: { to: '/partenaire', label: 'Retour à l’espace partenaire' }, titre: 'Mes événements' });
   return (
-    <div className="partenaire">
+    <div className="page partenaire">
       <MenuPartenaire />
       <div className="partenaire__contenu">
         <div className="partenaire__entete">

@@ -23,7 +23,7 @@ export default function FicheSoin() {
   if (!lieu) return <LieuIntrouvable />;
 
   return (
-    <div className="fiche fiche--soin">
+    <div className="page fiche fiche--soin">
       <CarteBloc
         className="fiche__carte"
         label={`Carte : ${lieu.titre}`}

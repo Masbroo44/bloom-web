@@ -31,15 +31,6 @@
   grid-template-columns: 600fr 600fr;
   column-gap: 80px;
   align-items: start;
-  width: 100%;
-  max-width: calc(var(--largeur-contenu) + 2 * var(--marge-page));
-  margin: 0 auto;
-  padding: 24px var(--marge-page) 64px;
-}
-.parametres__vague {
-  top: 720px;
-  right: -30px;
-  z-index: 2;
 }
 .parametres__colonne {
   display: flex;
@@ -65,15 +56,14 @@
   display: none;
 }
 
-/* ---------- W14 / W15 / W16 : colonne de 680 centrée ---------- */
+/* ---------- W14 / W15 / W16 : colonne de 680 calée à gauche sur la grille ---------- */
 .page-reglages {
   display: flex;
   flex-direction: column;
   gap: var(--espace-16);
-  width: 100%;
-  max-width: calc(680px + 2 * var(--marge-page));
-  margin: 0 auto;
-  padding: 24px var(--marge-page) 64px;
+}
+.page-reglages > * {
+  max-width: 680px;
 }
 .page-reglages .fiche__retour {
   align-self: flex-start;
@@ -95,10 +85,6 @@
 }
 
 @media (max-width: 1279px) {
-  .parametres,
-  .page-reglages {
-    padding-inline: clamp(24px, 4vw, 80px);
-  }
   .parametres {
     column-gap: 32px;
   }
@@ -108,10 +94,7 @@
 @media (max-width: 959px) {
   .parametres {
     display: block;
-    padding: 0 16px 100px;
-  }
-  .parametres__vague {
-    display: none;
+    padding-bottom: 100px;
   }
   .parametres__colonne {
     gap: 12px;
@@ -131,7 +114,7 @@
 
   .page-reglages {
     gap: 14px;
-    padding: 4px 16px 150px;
+    padding-bottom: 150px;
   }
   .page-reglages__question {
     font: var(--texte-titre-l);

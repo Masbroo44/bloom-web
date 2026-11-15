@@ -1,12 +1,6 @@
 /* Activités (W05 / M05) : bandeau photo et écran vide en attendant de vraies
    activités issues de données ouvertes. */
 
-.activites {
-  width: 100%;
-  max-width: calc(var(--largeur-contenu) + 2 * var(--marge-page));
-  margin: 0 auto;
-  padding: 24px var(--marge-page) 64px;
-}
 .activites__bandeau {
   position: relative;
   height: 240px;
@@ -47,12 +41,6 @@
 }
 .activites__vide .bouton {
   margin-top: 8px;
-}
-
-@media (max-width: 1279px) {
-  .activites {
-    padding-inline: clamp(24px, 4vw, 80px);
-  }
 }
 
 /* ---------- Mobile (M05) : photo pleine largeur sous l'en-tête ---------- */

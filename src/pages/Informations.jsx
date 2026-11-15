@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import Icone from '../components/Icone.jsx';
-import Vague from '../components/Vague.jsx';
 import { useEntete } from '../components/EnteteContext.jsx';
 import { useData } from '../data/DataContext.jsx';
 import './informations.css';
@@ -34,9 +33,7 @@ export default function Informations() {
   const { sources } = useData();
 
   return (
-    <div className="infos">
-      <Vague coin="haut-droite" className="infos__vague" />
-
+    <div className="page infos">
       <div className="infos__visuel">
         <img src="/assets/v5/photos/infos.jpg" alt="" />
         <span className="infos__voile" aria-hidden="true" />

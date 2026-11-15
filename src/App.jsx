@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
+import FondTraits from './components/FondTraits.jsx';
 import Home from './pages/Home.jsx';
 import Login from './pages/Login.jsx';
 import NotFound from './pages/NotFound.jsx';
@@ -56,6 +57,7 @@ function useDefilementNavigation() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
   useDefilementNavigation();
 
   return (
@@ -64,6 +66,7 @@ export default function App() {
         Aller au contenu
       </a>
       <Header />
+      {pathname !== '/' ? <FondTraits /> : null}
       <main id="contenu" className="app-main">
         <Suspense fallback={<Loading />}>
           <Routes>

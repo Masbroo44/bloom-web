@@ -28,7 +28,7 @@ export default function Login() {
   }
 
   return (
-    <form className="connexion" onSubmit={valider} noValidate>
+    <form className="page connexion" onSubmit={valider} noValidate>
       <Link to="/parametres" className="bouton bouton--texte fiche__retour seulement-desktop">
         <Icone nom="retour" />
         Retour

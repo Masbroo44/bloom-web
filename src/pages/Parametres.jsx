@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Icone from '../components/Icone.jsx';
 import Reglage from '../components/Reglage.jsx';
-import Vague from '../components/Vague.jsx';
 import { useEntete } from '../components/EnteteContext.jsx';
 import { useAuth } from '../auth/AuthContext.jsx';
 import {
@@ -67,9 +66,7 @@ export default function Parametres() {
   const navigate = useNavigate();
 
   return (
-    <div className="parametres">
-      <Vague coin="bas-droite" className="parametres__vague" />
-
+    <div className="page parametres">
       <div className="parametres__colonne">
         <h1 className="parametres__titre">Paramètres et données</h1>
         <ul className="bloc-liste">
@@ -175,7 +172,7 @@ export default function Parametres() {
 function SousPage({ titre, titreDesktop = titre, children }) {
   useEntete({ retour: { to: '/parametres', label: 'Retour aux paramètres' }, titre });
   return (
-    <div className="page-reglages">
+    <div className="page page-reglages">
       <Link to="/parametres" className="bouton bouton--texte fiche__retour seulement-desktop">
         <Icone nom="retour" />
         Retour aux paramètres

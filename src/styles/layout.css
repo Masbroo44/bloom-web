@@ -20,6 +20,24 @@
   min-height: 0;
 }
 
+/* Grille commune : même largeur de contenu et mêmes marges sur toutes les pages */
+.page {
+  width: 100%;
+  max-width: calc(var(--largeur-contenu) + 2 * var(--marge-page));
+  margin: 0 auto;
+  padding: 24px var(--marge-page) 64px;
+}
+@media (max-width: 1279px) {
+  .page {
+    padding-inline: clamp(24px, 4vw, 80px);
+  }
+}
+@media (max-width: 959px) {
+  .page {
+    padding: 4px 16px 40px;
+  }
+}
+
 .route-loading {
   flex: 1;
   display: grid;
@@ -392,6 +410,30 @@
 }
 .vague--bas-droite img {
   inset: 0 -11.67% -8.86% 0;
+}
+
+/* Traits du fond (FondTraits) : dans les marges, jamais derrière le contenu.
+   Seule une petite partie du trait dépasse dans la marge de 80 px. */
+.fond-traits {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fond-traits__haut {
+  top: 96px;
+  right: -86px;
+}
+.fond-traits__bas {
+  bottom: 300px; /* au-dessus du pied de page */
+  left: -86px;
+}
+/* Marges trop étroites : les traits passeraient sous le contenu, on les retire */
+@media (max-width: 1279px) {
+  .fond-traits {
+    display: none;
+  }
 }
 
 /* Vagues du menu M00 */

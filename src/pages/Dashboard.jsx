@@ -49,7 +49,7 @@ export default function Dashboard() {
 
   if (status !== 'ready' || !stats) {
     return (
-      <div className="donnees">
+      <div className="page donnees">
         <h1 className="donnees__titre">Données de la ville</h1>
         <p className="donnees__intro">{status === 'error' ? 'Données indisponibles.' : 'Chargement des données…'}</p>
       </div>
@@ -65,7 +65,7 @@ export default function Dashboard() {
   const maxMarche = Math.max(...marches.values);
 
   return (
-    <div className="donnees">
+    <div className="page donnees">
       <header className="donnees__entete">
         <h1 className="donnees__titre seulement-desktop">Données de la ville</h1>
         <p className="donnees__intro">

@@ -12,11 +12,7 @@
     'liste     carte';
   column-gap: 40px;
   row-gap: var(--espace-16);
-  height: calc(700px + 24px + 32px); /* carte 700 px, comme W02 */
-  max-width: calc(var(--largeur-contenu) + 2 * var(--marge-page));
-  width: 100%;
-  margin: 0 auto;
-  padding: 24px var(--marge-page) 32px;
+  height: calc(700px + 24px + 64px); /* carte 700 px, comme W02 */
 }
 .explorer__recherche {
   grid-area: recherche;
@@ -54,17 +50,12 @@
   padding: 8px 2px;
   color: var(--texte-doux);
 }
-.explorer--erreur {
-  display: block;
-  height: auto;
-}
 
 /* ---------- Écrans intermédiaires ---------- */
 @media (max-width: 1279px) {
   .explorer {
     grid-template-columns: minmax(300px, 400px) 1fr;
     column-gap: 24px;
-    padding-inline: clamp(24px, 4vw, 80px);
   }
 }
 
@@ -75,7 +66,6 @@
     flex-direction: column;
     gap: 0;
     height: auto;
-    padding: 0 16px 32px;
   }
   .explorer__bulles {
     flex-wrap: nowrap;

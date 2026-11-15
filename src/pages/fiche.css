@@ -5,22 +5,14 @@
   display: grid;
   grid-template-columns: 640fr 580fr;
   column-gap: 60px;
-  align-items: start;
-  width: 100%;
-  max-width: calc(var(--largeur-contenu) + 2 * var(--marge-page));
-  margin: 0 auto;
-  padding: 24px var(--marge-page) 32px;
-}
-.fiche__vague {
-  top: 640px;
-  left: 40px;
-  z-index: 2;
+  align-items: stretch; /* visuel et contenu commencent et finissent au même niveau */
 }
 
-/* Visuel 640 × 700 : illustration générique, mention « Illustration » en coin */
+/* Visuel : illustration générique, mention « Illustration » en coin.
+   Il prend la hauteur du contenu d'à côté (au moins 480 px). */
 .fiche__visuel {
   position: relative;
-  height: 700px;
+  min-height: 480px;
   overflow: hidden;
   border-radius: var(--rayon-photo);
   background: var(--surface-sable);
@@ -84,11 +76,7 @@
   display: grid;
   grid-template-columns: 560fr 660fr;
   column-gap: 60px;
-  align-items: start;
-  width: 100%;
-  max-width: calc(var(--largeur-contenu) + 2 * var(--marge-page));
-  margin: 0 auto;
-  padding: 24px var(--marge-page) 64px;
+  align-items: stretch;
 }
 .itineraire__contenu {
   display: flex;
@@ -102,7 +90,7 @@
   align-self: stretch;
 }
 .itineraire__carte {
-  height: 700px;
+  min-height: 520px;
 }
 .itineraire__trajet {
   overflow: hidden;
@@ -131,7 +119,6 @@
   .fiche,
   .itineraire {
     column-gap: 32px;
-    padding-inline: clamp(24px, 4vw, 80px);
   }
 }
 
@@ -139,13 +126,11 @@
 @media (max-width: 959px) {
   .fiche {
     display: block;
-    padding: 0; /* le bouton « Y aller » est fixé en bas de l'écran */
-  }
-  .fiche__vague {
-    display: none;
+    padding: 0; /* photo pleine largeur ; « Y aller » est fixé en bas de l'écran */
   }
   .fiche__visuel {
     height: 300px;
+    min-height: 0;
     border-radius: 0;
   }
   /* Ombre en haut de la photo pour garder les boutons ← et ☰ lisibles */
@@ -209,11 +194,12 @@
     flex-direction: column;
     align-items: stretch;
     gap: 20px;
-    padding: 0 16px 150px;
+    padding-bottom: 150px;
   }
   .itineraire__carte {
     order: -1; /* la carte passe avant le texte (M09) */
     height: 360px;
+    min-height: 0;
   }
   .itineraire__contenu {
     gap: 14px;
@@ -235,7 +221,7 @@
 
 /* ---------- Fiche lieu de soin (W10, M10) : carte à la place du visuel ---------- */
 .fiche__carte {
-  height: 700px;
+  min-height: 520px;
 }
 @media (max-width: 959px) {
   .fiche--soin {
@@ -243,10 +229,11 @@
     flex-direction: column;
     align-items: stretch;
     gap: 20px;
-    padding: 0 16px 150px;
+    padding: 4px 16px 150px;
   }
   .fiche__carte {
     height: 200px;
+    min-height: 0;
   }
   .fiche__feuille--simple {
     min-height: 0;

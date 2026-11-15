@@ -10,7 +10,7 @@ export default function Activities() {
   useEntete({ surPhoto: true });
 
   return (
-    <div className="activites">
+    <div className="page activites">
       <div className="activites__bandeau">
         <img src="/assets/v5/photos/activites.jpg" alt="" />
         <span className="activites__voile" aria-hidden="true" />

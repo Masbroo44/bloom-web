@@ -7,7 +7,7 @@ import './informations.css';
 export default function Confidentialite() {
   useEntete({ retour: { to: '/infos', label: 'Retour' }, titre: 'Confidentialité' });
   return (
-    <div className="page-texte">
+    <div className="page page-texte">
       <Link to="/infos" className="bouton bouton--texte fiche__retour seulement-desktop">
         <Icone nom="retour" />
         Retour

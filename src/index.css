@@ -435,19 +435,15 @@ button {
   top: 8px;
 }
 
-/* Page introuvable (404) */
+/* Page introuvable (404), calée sur la grille comme les autres pages */
 .page-introuvable {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--espace-16);
-  width: min(480px, 100% - 32px);
-  margin: 0 auto;
-  padding: 64px 0;
-  text-align: center;
 }
 .page-introuvable .givree {
-  align-self: stretch;
+  width: min(480px, 100%);
 }
 
 /* Réglages « Réduire les animations » et « Contraste renforcé » (Paramètres) */

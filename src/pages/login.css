@@ -1,14 +1,13 @@
-/* Connexion V5 — W22 (colonne de 480 centrée) et M19 (mobile). Les champs
-   réutilisent .champ / .champ__saisie (styles du formulaire partenaire). */
+/* Connexion V5 — W22 (colonne de 480 calée à gauche sur la grille) et M19
+   (mobile). Les champs réutilisent .champ / .champ__saisie (base commune). */
 
 .connexion {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  width: 100%;
-  max-width: calc(480px + 2 * 16px);
-  margin: 0 auto;
-  padding: 24px 16px 80px;
+}
+.connexion > * {
+  max-width: 480px;
 }
 .connexion .fiche__retour {
   align-self: flex-start;
@@ -44,6 +43,5 @@
 @media (max-width: 959px) {
   .connexion {
     gap: 16px;
-    padding: 4px 16px 40px;
   }
 }

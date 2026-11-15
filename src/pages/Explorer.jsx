@@ -64,7 +64,7 @@ export default function Explorer() {
 
   if (status === 'error') {
     return (
-      <div className="explorer explorer--erreur">
+      <div className="page">
         <div className="givree" role="alert">
           <p className="givree__titre">Données indisponibles</p>
           <p className="givree__texte">Impossible de charger les lieux ({error}). Réessaie plus tard.</p>
@@ -74,7 +74,7 @@ export default function Explorer() {
   }
 
   return (
-    <div className="explorer">
+    <div className="page explorer">
       <BarreRecherche className="explorer__recherche" valeur={recherche} onChange={setRecherche} />
 
       <div className="explorer__bulles" role="group" aria-label="Tes préférences">

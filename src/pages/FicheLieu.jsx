@@ -1,6 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
 import Icone from '../components/Icone.jsx';
-import Vague from '../components/Vague.jsx';
 import { useEntete } from '../components/EnteteContext.jsx';
 import { useData } from '../data/DataContext.jsx';
 import { categoryOf, illustrationDe } from '../lib/categories.js';
@@ -33,9 +32,7 @@ export default function FicheLieu() {
   const sousTitre = [lieu.adresse, lieu.type].filter(Boolean).join(' · ');
 
   return (
-    <div className="fiche">
-      <Vague coin="bas-gauche" className="fiche__vague" />
-
+    <div className="page fiche">
       <div className="fiche__visuel">
         <img src={illustrationDe(lieu)} alt="" />
         <span className="etiquette etiquette--clair fiche__mention">Illustration</span>
@@ -92,7 +89,7 @@ export default function FicheLieu() {
 // Lien cassé ou lieu retiré de la source : on propose de revenir à la carte.
 export function LieuIntrouvable() {
   return (
-    <div className="fiche fiche--introuvable">
+    <div className="page fiche--introuvable">
       <div className="givree">
         <p className="givree__titre">Lieu introuvable</p>
         <p className="givree__texte">Ce lieu n’existe plus dans les données publiques.</p>

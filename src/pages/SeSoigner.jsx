@@ -31,7 +31,7 @@ export default function SeSoigner() {
   );
 
   return (
-    <div className="soigner">
+    <div className="page soigner">
       <div className="soigner__colonne">
         <img className="soigner__photo" src="/assets/v5/photos/se-soigner.jpg" alt="" />
 

@@ -12,7 +12,7 @@ export default function CreditsPhotos() {
   const colonnes = [CREDITS_PHOTOS.slice(0, moitie), CREDITS_PHOTOS.slice(moitie)];
 
   return (
-    <div className="page-texte page-texte--large">
+    <div className="page page-texte page-texte--large">
       <Link to="/infos" className="bouton bouton--texte fiche__retour seulement-desktop">
         <Icone nom="retour" />
         Retour

@@ -49,7 +49,7 @@ export default function Itineraire() {
   const vers = `Vers ${lieu.titre}`;
 
   return (
-    <div className="itineraire">
+    <div className="page itineraire">
       <div className="itineraire__contenu">
         <Link to={lienFiche} className="bouton bouton--texte fiche__retour">
           <Icone nom="retour" />
