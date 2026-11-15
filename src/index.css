@@ -396,6 +396,36 @@ button {
   height: 32px;
 }
 
+/* ---------- Bloc Urgence (Se soigner, fiche lieu de soin) ---------- */
+.urgence {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-16);
+  padding: 18px 20px;
+  border-radius: var(--rayon-carte);
+  background: var(--fond-accent);
+  color: var(--sur-accent);
+  box-shadow: var(--ombre-douce);
+}
+.urgence__texte {
+  font: var(--texte-corps);
+}
+.urgence__titre {
+  display: block;
+  font: var(--texte-titre-m);
+}
+/* Numéros en gras, cliquables (tel:), zone de 44 px pour le doigt */
+.urgence__numero {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible-min);
+  padding: 0 4px;
+  color: inherit;
+  font: var(--texte-titre-m);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---------- Utilitaires ---------- */
 /* Quand Figma donne un texte différent sur ordinateur et sur mobile */
 @media (min-width: 960px) {

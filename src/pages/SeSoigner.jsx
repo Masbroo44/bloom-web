@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import CarteBloc from '../components/CarteBloc.jsx';
-import Icone from '../components/Icone.jsx';
 import LigneLieu from '../components/LigneLieu.jsx';
+import Urgence from '../components/Urgence.jsx';
 import { useData } from '../data/DataContext.jsx';
 import { distanceKm } from '../lib/places.js';
 import './sesoigner.css';
@@ -59,19 +59,11 @@ export default function SeSoigner() {
           onChoisir={(l) => navigate(`/soin/${l.id}`)}
           onDeplacement={setCentre}
         />
-        <div className="givree soigner__urgence">
-          <p className="givree__titre">Urgence</p>
-          <p className="givree__texte">
-            Appelle le <a href="tel:15">15</a> (Samu) ou le <a href="tel:112">112</a>.
-          </p>
-        </div>
+        <Urgence />
       </div>
 
-      {/* Mobile : bouton d'urgence fixé en bas (M04), appel direct */}
-      <a href="tel:15" className="bouton bouton--contour soigner__appel">
-        <Icone nom="telephone" />
-        Urgence : 15 ou 112
-      </a>
+      {/* Mobile : l'urgence reste accessible en bas de l'écran (M04) */}
+      <Urgence className="soigner__urgence-mobile" />
     </div>
   );
 }

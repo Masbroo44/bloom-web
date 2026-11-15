@@ -54,10 +54,7 @@
 .soigner__carte {
   height: min(520px, calc(100vh - 200px));
 }
-.soigner__urgence a {
-  color: inherit;
-}
-.soigner__appel {
+.soigner__urgence-mobile {
   display: none;
 }
 
@@ -67,11 +64,11 @@
   }
 }
 
-/* Mobile (M04) : pas de carte, bouton d'urgence fixé en bas */
+/* Mobile (M04) : pas de carte, urgence fixée en bas de l'écran */
 @media (max-width: 959px) {
   .soigner {
     display: block;
-    padding-bottom: 104px;
+    padding-bottom: 130px;
   }
   .soigner__colonne {
     gap: 12px;
@@ -87,13 +84,13 @@
   .soigner__droite {
     display: none;
   }
-  .soigner__appel {
+  .soigner__urgence-mobile {
     position: fixed;
     right: 16px;
-    bottom: 24px;
+    bottom: 16px;
     left: 16px;
     z-index: 30;
     display: flex;
-    background: var(--fond-page);
+    padding: 10px 16px;
   }
 }

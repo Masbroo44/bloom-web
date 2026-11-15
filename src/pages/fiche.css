@@ -70,6 +70,9 @@
   align-items: flex-start;
   gap: var(--espace-16);
 }
+.fiche__urgence {
+  align-self: stretch;
+}
 
 /* ---------- Itinéraire (W09) : contenu 560 + carte 660 ---------- */
 .itineraire {
@@ -229,7 +232,7 @@
     flex-direction: column;
     align-items: stretch;
     gap: 20px;
-    padding: 4px 16px 150px;
+    padding: 4px 16px 110px;
   }
   .fiche__carte {
     height: 200px;
@@ -244,13 +247,7 @@
   .fiche__feuille--simple::before {
     display: none;
   }
-  .fiche__actions--soin {
-    flex-direction: column-reverse; /* « Urgence » au-dessus de « Y aller » (M10) */
-  }
   .fiche__actions--soin .bouton {
     width: 100%;
-  }
-  .fiche__urgence {
-    background: var(--fond-page);
   }
 }

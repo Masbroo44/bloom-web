@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import CarteBloc from '../components/CarteBloc.jsx';
 import Icone from '../components/Icone.jsx';
+import Urgence from '../components/Urgence.jsx';
 import { useEntete } from '../components/EnteteContext.jsx';
 import { useData } from '../data/DataContext.jsx';
 import { LieuIntrouvable } from './FicheLieu.jsx';
@@ -61,14 +62,13 @@ export default function FicheSoin() {
           <p className="givree__titre">Une douleur qui dure mérite un avis, sans attendre que ça s’aggrave.</p>
         </div>
 
+        <Urgence className="fiche__urgence" />
+
         <div className="fiche__actions fiche__actions--soin">
           <Link to={`/soin/${lieu.id}/itineraire`} className="bouton bouton--primaire">
             <Icone nom="itineraire" />
             Y aller
           </Link>
-          <a href="tel:15" className="bouton bouton--contour fiche__urgence">
-            Urgence : 15 ou 112
-          </a>
         </div>
       </div>
     </div>
