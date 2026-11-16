@@ -23,7 +23,7 @@ export function illustrationDe(lieu, { vignette = false } = {}) {
     lieu.cat === 'soin' && lieu.type === 'Pharmacie'
       ? 'generique-pharmacie'
       : (categoryOf(lieu.cat)?.illustration ?? 'generique-parc-jardin');
-  return `/assets/v5/illustrations/${nom}${vignette ? '-vignette' : ''}.jpg`;
+  return `/assets/v5/illustrations/${nom}${vignette ? '-vignette' : ''}.webp`;
 }
 
 // Sous-titre d'une ligne de liste, au format Figma « Bouger · agrès de fitness ».

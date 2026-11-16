@@ -150,7 +150,7 @@ export function PartenaireCreer() {
           <div className="apercu">
             <p className="apercu__titre">Aperçu dans l’app</p>
             <div className="apercu__carte">
-              <img src="/assets/v5/photos/partenaire-apercu.jpg" alt="" />
+              <img src="/assets/v5/photos/partenaire-apercu.webp" alt="" width="480" height="320" loading="lazy" decoding="async" />
               <div className="apercu__texte">
                 <p className="ligne__titre">{champs.titre || 'Titre de l’événement'}</p>
                 <p className="ligne__sous-titre">{infosApercu}</p>

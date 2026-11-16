@@ -108,8 +108,8 @@
 
   /* ---- Rôles (ce que les composants utilisent) : mode clair ---- */
   --fond-page: var(--couleur-creme);
-  --fond-aurore: url('/assets/v5/fonds/aurore-clair-desktop.jpg');
-  --fond-aurore-mobile: url('/assets/v5/fonds/aurore-clair-mobile.jpg');
+  --fond-aurore: url('/assets/v5/fonds/aurore-clair-desktop.webp');
+  --fond-aurore-mobile: url('/assets/v5/fonds/aurore-clair-mobile.webp');
   --fond-entete: var(--couleur-creme);
   --fond-pied: var(--couleur-creme);
   --surface: var(--couleur-blanc); /* cartes, champs, bulles */
@@ -138,8 +138,8 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --fond-page: var(--couleur-noir);
-    --fond-aurore: url('/assets/v5/fonds/aurore-sombre-desktop.jpg');
-    --fond-aurore-mobile: url('/assets/v5/fonds/aurore-sombre-mobile.jpg');
+    --fond-aurore: url('/assets/v5/fonds/aurore-sombre-desktop.webp');
+    --fond-aurore-mobile: url('/assets/v5/fonds/aurore-sombre-mobile.webp');
     --fond-entete: rgba(17, 17, 17, 0.32);
     --fond-pied: rgba(17, 17, 17, 0.32);
     --surface: rgba(17, 17, 17, 0.32);

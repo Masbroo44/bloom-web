@@ -43,9 +43,12 @@ export default function Home() {
       <section className="accueil-hero">
         <img
           className="accueil-hero__photo"
-          src="/assets/v5/photos/accueil-hero.jpg"
+          src="/assets/v5/photos/accueil-hero.webp"
           alt=""
+          width="1600"
+          height="1067"
           fetchPriority="high"
+          decoding="async"
         />
         <div className="accueil-hero__voile" aria-hidden="true" />
         <div className="accueil-hero__contenu">
@@ -84,7 +87,15 @@ export default function Home() {
 
         <Apparition rang={1}>
           <Link to="/activites" className="accueil-activites">
-            <img className="accueil-activites__photo" src="/assets/v5/photos/accueil-activites.jpg" alt="" loading="lazy" />
+            <img
+              className="accueil-activites__photo"
+              src="/assets/v5/photos/accueil-activites.webp"
+              alt=""
+              width="800"
+              height="1422"
+              loading="lazy"
+              decoding="async"
+            />
             <span className="accueil-activites__voile" aria-hidden="true" />
             <span className="accueil-activites__titre">Activités de la semaine</span>
             <span className="accueil-activites__texte">En petits groupes, près de toi</span>
@@ -99,11 +110,12 @@ export default function Home() {
       <Apparition as="section" className="accueil-app" id="application" aria-labelledby="titre-app">
         <div className="accueil-app__visuel">
           <img
-            src="/assets/v5/illustrations/app-v7.jpg"
+            src="/assets/v5/illustrations/app-v7.webp"
             alt="Illustration : un homme marche en ville en regardant l’application BLOOM sur son téléphone"
             width="330"
             height="440"
             loading="lazy"
+            decoding="async"
           />
         </div>
         <div className="accueil-app__texte">

@@ -34,7 +34,7 @@ export default function FicheLieu() {
   return (
     <div className="page fiche">
       <div className="fiche__visuel">
-        <img src={illustrationDe(lieu)} alt="" />
+        <img src={illustrationDe(lieu)} alt="" width="1152" height="864" decoding="async" />
         <span className="etiquette etiquette--clair fiche__mention">Illustration</span>
       </div>
 

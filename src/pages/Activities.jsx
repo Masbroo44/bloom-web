@@ -12,7 +12,7 @@ export default function Activities() {
   return (
     <div className="page activites">
       <div className="activites__bandeau">
-        <img src="/assets/v5/photos/activites.jpg" alt="" />
+        <img src="/assets/v5/photos/activites.webp" alt="" width="1200" height="1800" decoding="async" />
         <span className="activites__voile" aria-hidden="true" />
         <h1 className="activites__titre">Activités</h1>
       </div>

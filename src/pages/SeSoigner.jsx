@@ -34,7 +34,14 @@ export default function SeSoigner() {
   return (
     <div className="page soigner">
       <div className="soigner__colonne">
-        <img className="soigner__photo" src="/assets/v5/photos/se-soigner.jpg" alt="" />
+        <img
+          className="soigner__photo"
+          src="/assets/v5/photos/se-soigner.webp"
+          alt=""
+          width="1200"
+          height="1800"
+          decoding="async"
+        />
 
         <h1 className="soigner__titre">Se soigner</h1>
         <p className="soigner__accroche">Une douleur qui dure mérite un avis, sans attendre que ça s’aggrave.</p>

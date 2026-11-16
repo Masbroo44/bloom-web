@@ -36,7 +36,7 @@ export default function Informations() {
   return (
     <div className="page infos">
       <div className="infos__visuel">
-        <img src="/assets/v5/photos/infos.jpg" alt="" />
+        <img src="/assets/v5/photos/infos.webp" alt="" width="840" height="1260" decoding="async" />
         <span className="infos__voile" aria-hidden="true" />
       </div>
 
