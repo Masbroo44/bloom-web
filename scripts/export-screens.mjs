@@ -59,6 +59,14 @@ async function main() {
       const page = await ctx.newPage();
       await page.goto(`${BASE}${p.path}`, { waitUntil: 'load' }).catch(() => {});
       await page.waitForTimeout(p.attente ?? 1800);
+      // Fait défiler la page pour déclencher les apparitions au défilement
+      const hauteur = await page.evaluate(() => document.body.scrollHeight);
+      for (let y = 0; y < hauteur; y += 400) {
+        await page.evaluate((v) => window.scrollTo(0, v), y);
+        await page.waitForTimeout(80);
+      }
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(900);
       if (p.clicCarte) {
         // Choisit un point de départ sur la carte pour montrer le tracé estimé.
         const zone = await page.locator('.carte-maplibre').boundingBox();

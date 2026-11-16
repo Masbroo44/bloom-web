@@ -53,6 +53,7 @@ transformés sont déjà présents dans `data/` (voir plus bas).
 | Interface | React 19 + React Router | Composants lisibles, état d'interaction maîtrisé. |
 | Carte | MapLibre GL JS + style OpenFreeMap (positron recoloré crème et sauge, sombre le soir) | Attribution visible (bouton ⓘ) ; repli si indisponible. |
 | Graphiques | Barres en CSS (V5) | La maquette W21 n'utilise que des barres simples ; Chart.js n'est plus utilisé. |
+| Animations | framer-motion | Bulle de navigation (`layoutId`), transitions de page, apparitions ; coupées si `prefers-reduced-motion` ou réglage « Réduire les animations ». |
 | Données | Script Node (`scripts/build-data.mjs`) | Télécharge, conserve les originaux, calcule les stats. |
 
 Les routes lourdes (carte, graphiques) sont chargées à la demande (code splitting) pour
@@ -114,8 +115,12 @@ Testées en navigateur (desktop) pendant le développement :
   marquée « (estimation) ». Le vrai trajet s'ouvre dans OpenStreetMap (lien externe).
 - **Pas d'horaires/gratuité/calme/qualité nutritionnelle inventés** : seuls les champs
   réellement présents sont affichés. « Accès libre » ≠ gratuit.
-- **Activités et espace partenaire fictifs** : tout est préfixé « Exemple · », aucun
-  partenaire ni événement réel. Inscriptions, alertes et réglages restent dans le navigateur.
+- **Aucune donnée fictive** : aucun jeu ouvert de Toulouse ne recense des activités sport et
+  bien-être ; la page Activités affiche « Les premières activités arrivent bientôt ». L'espace
+  partenaire est vide tant qu'aucun partenaire réel n'est inscrit. Les réglages restent dans
+  le navigateur.
+- **Sources** : regroupées dans la page Infos (`/infos#sources`) ; seule l'attribution
+  OpenFreeMap / OpenStreetMap reste sur la carte.
 - **Doublons de données contrôlés** : le jeu « fitness » (2022) recoupe les installations
   sportives (2026). Les 15 doublons sont exclus, 3 sites fitness uniques conservés. L'entrée
   « Bouger » compte **1399** lieux distincts (pas 1414). Voir `data/README.md` et `stats.json` → `dedup`.
