@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Apparition from '../components/Apparition.jsx';
 import Icone from '../components/Icone.jsx';
 import { useEntete } from '../components/EnteteContext.jsx';
 import { useData } from '../data/DataContext.jsx';
@@ -84,8 +85,8 @@ export default function Informations() {
         </div>
 
         <ul className="infos__lignes seulement-mobile">
-          {LIENS_MOBILE.map((l) => (
-            <li key={l.to}>
+          {LIENS_MOBILE.map((l, i) => (
+            <Apparition key={l.to} as="li" rang={i}>
               <Link to={l.to} className="ligne">
                 <span className="ligne__pastille">
                   <Icone nom={l.icone} />
@@ -96,7 +97,7 @@ export default function Informations() {
                 </span>
                 <Icone nom="chevron" className="ligne__chevron" />
               </Link>
-            </li>
+            </Apparition>
           ))}
         </ul>
       </div>

@@ -73,6 +73,7 @@
   /* ---- Ombres et verre dépoli ---- */
   --ombre-douce: 0 8px 24px rgba(18, 91, 74, 0.18); /* V3/Ombre douce */
   --ombre-givre: 0 6px 20px rgba(17, 17, 17, 0.12); /* V3/Givré (ombre) */
+  --ombre-survol: 0 12px 28px rgba(18, 91, 74, 0.22); /* carte soulevée au survol */
   --flou-givre: blur(12px); /* V3/Givré (flou d'arrière-plan 24 dans Figma) */
 
   /* ---- Typographie : Nunito partout (styles « V3/… ») ---- */

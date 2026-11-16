@@ -396,6 +396,42 @@ button {
   height: 32px;
 }
 
+/* ---------- Retours au toucher ----------
+   Cartes cliquables : se soulèvent un peu au survol.
+   Boutons : s'enfoncent légèrement au clic. */
+.ligne,
+.accueil-activites {
+  transition:
+    transform var(--duree-survol) var(--courbe-douce),
+    box-shadow var(--duree-survol) var(--courbe-douce),
+    background-color var(--duree-survol) var(--courbe-douce);
+}
+a.ligne:hover,
+button.ligne:hover,
+.accueil-activites:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ombre-survol);
+}
+/* Dans un bloc groupé, la ligne ne sort pas du bloc : seul le fond change */
+.bloc-liste a.ligne:hover {
+  transform: none;
+  box-shadow: none;
+  background: var(--fond-vert-leger);
+}
+.bouton,
+.bulle,
+.rond {
+  transition:
+    transform var(--duree-appui) var(--courbe-douce),
+    background-color var(--duree-survol) var(--courbe-douce),
+    color var(--duree-survol) var(--courbe-douce);
+}
+.bouton:active:not(:disabled),
+.bulle:active,
+.rond:active {
+  transform: scale(0.98);
+}
+
 /* ---------- Bloc Urgence (Se soigner, fiche lieu de soin) ---------- */
 .urgence {
   display: flex;

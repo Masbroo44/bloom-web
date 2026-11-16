@@ -33,10 +33,12 @@ export function ecrirePreferences(prefs) {
 }
 
 // Les réglages d'accessibilité agissent sur tout le site via une classe sur <html>.
+// L'événement « bloom:preferences » prévient l'App (animations framer-motion).
 export function appliquerAccessibilite(prefs) {
   const html = document.documentElement;
   html.classList.toggle('reduire-animations', prefs.reduireAnimations);
   html.classList.toggle('contraste-renforce', prefs.contrasteRenforce);
+  window.dispatchEvent(new Event('bloom:preferences'));
 }
 
 // Toutes les clés « bloom.* » enregistrées par le site sur cet appareil.

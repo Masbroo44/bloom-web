@@ -20,6 +20,13 @@
   min-height: 0;
 }
 
+/* Enveloppe animée de chaque page (transition entre pages, voir App.jsx) */
+.page-transition {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
 /* Grille commune : même largeur de contenu et mêmes marges sur toutes les pages */
 .page {
   width: 100%;
@@ -52,7 +59,21 @@
 .entete {
   position: relative;
   z-index: 20;
+}
+/* Fond crème de l'en-tête sur un calque à part : entre l'accueil (en-tête sur
+   la photo, fond invisible) et les autres pages, seule son opacité change. */
+.entete::before {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: var(--fond-entete);
+  transition: opacity var(--duree-entete) var(--courbe-douce);
+}
+.entete--photo-desktop::before {
+  opacity: 0;
+}
+.entete__barre {
+  position: relative; /* au-dessus du calque de fond */
 }
 .entete__barre {
   display: grid;
@@ -82,6 +103,7 @@
   gap: var(--espace-8);
 }
 .entete__onglet {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: var(--cible-min);
@@ -93,8 +115,22 @@
   white-space: nowrap;
 }
 .entete__onglet[aria-current='page'] {
-  background: var(--fond-accent);
   color: var(--sur-accent);
+}
+/* Bulle de l'onglet actif (glisse d'un onglet à l'autre, voir Header.jsx) */
+.entete__bulle {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.entete__bulle-fond {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--rayon-carte);
+  background: var(--fond-accent);
+}
+.entete__onglet-texte {
+  position: relative; /* au-dessus de la bulle */
 }
 .entete__actions {
   display: flex;
@@ -115,7 +151,6 @@
 .entete--photo-desktop {
   position: absolute;
   inset: 0 0 auto;
-  background: transparent;
 }
 .entete--photo-desktop .entete__logo,
 .entete--photo-desktop .entete__onglet,
@@ -123,11 +158,13 @@
   color: var(--couleur-creme);
 }
 .entete--photo-desktop .entete__onglet[aria-current='page'] {
-  background: var(--couleur-creme);
   color: var(--couleur-vert-bloom);
 }
+.entete--photo-desktop .entete__bulle-fond {
+  background: var(--couleur-creme);
+}
 
-.entete__onglet:hover:not([aria-current='page']),
+.entete__onglet:hover:not([aria-current='page']) .entete__onglet-texte,
 .entete__action:hover {
   text-decoration: underline;
 }
@@ -148,8 +185,9 @@
  * En-tête mobile (M01–M17) : logo ou ←, titre éventuel, bouton ☰
  * ------------------------------------------------------------------ */
 @media (max-width: 959px) {
-  .entete {
-    background: transparent;
+  /* Mobile : en-tête sans fond (comme les frames M01 à M21) */
+  .entete::before {
+    display: none;
   }
   .entete__barre {
     display: flex;

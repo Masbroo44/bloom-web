@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { DISTANCES, DUREES, doux } from '../motion.js';
 import { Wordmark } from './Logo.jsx';
 import Icone from './Icone.jsx';
 import Vague from './Vague.jsx';
@@ -63,16 +65,31 @@ export default function Header() {
         {titre ? <p className="entete__titre">{titre}</p> : null}
 
         <nav className="entete__onglets" aria-label="Navigation principale">
-          {ONGLETS.map((o) => (
-            <Link
-              key={o.to}
-              to={o.to}
-              className="entete__onglet"
-              aria-current={o.actif(pathname) ? 'page' : undefined}
-            >
-              {o.label}
-            </Link>
-          ))}
+          {ONGLETS.map((o) => {
+            const actif = o.actif(pathname);
+            return (
+              <Link key={o.to} to={o.to} className="entete__onglet" aria-current={actif ? 'page' : undefined}>
+                {/* Bulle de l'onglet actif : un seul élément partagé (layoutId) qui
+                    glisse lentement d'un onglet à l'autre, sans rebond. La bulle
+                    intérieure s'étire à peine pendant le trajet puis reprend sa forme. */}
+                {actif ? (
+                  <motion.span
+                    layoutId="bulle-onglet"
+                    className="entete__bulle"
+                    transition={doux(DUREES.bulle)}
+                  >
+                    <motion.span
+                      className="entete__bulle-fond"
+                      initial={{ scaleX: DISTANCES.etirementBulle }}
+                      animate={{ scaleX: 1 }}
+                      transition={doux(DUREES.bulle)}
+                    />
+                  </motion.span>
+                ) : null}
+                <span className="entete__onglet-texte">{o.label}</span>
+              </Link>
+            );
+          })}
         </nav>
         <div className="entete__actions">
           <NavLink to="/parametres" className="entete__action">

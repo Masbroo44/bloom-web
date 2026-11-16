@@ -48,6 +48,11 @@
   border-radius: 0;
   background: transparent;
 }
+.soigner__liste a.ligne:hover {
+  transform: none;
+  box-shadow: none;
+  background: var(--fond-vert-leger);
+}
 .soigner__chargement {
   color: var(--texte-doux);
 }

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import Apparition from '../components/Apparition.jsx';
 import BarreRecherche from '../components/BarreRecherche.jsx';
 import CarteBloc from '../components/CarteBloc.jsx';
 import Icone from '../components/Icone.jsx';
@@ -101,13 +102,14 @@ export default function Explorer() {
           {status === 'ready' && liste.length === 0 ? (
             <p className="explorer__info">Aucun lieu ne correspond à « {recherche} ».</p>
           ) : null}
-          <ul>
+          {/* La liste change quand la carte bouge : le fondu ne joue qu'une fois, sur le bloc */}
+          <Apparition as="ul">
             {liste.map((l) => (
               <li key={l.id}>
                 <LigneLieu lieu={l} to={lienLieu(l)} />
               </li>
             ))}
-          </ul>
+          </Apparition>
         </div>
       </div>
 

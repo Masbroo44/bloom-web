@@ -1,4 +1,8 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { animate, useInView, useReducedMotion } from 'framer-motion';
+import Apparition from '../components/Apparition.jsx';
+import { COURBE, DUREES } from '../motion.js';
 import { useData } from '../data/DataContext.jsx';
 import { useEntete } from '../components/EnteteContext.jsx';
 import './dashboard.css';
@@ -17,6 +21,31 @@ const FAMILLES = {
 const JOURS = { Lundi: 'Lun.', Mardi: 'Mar.', Mercredi: 'Mer.', Jeudi: 'Jeu.', Vendredi: 'Ven.', Samedi: 'Sam.', Dimanche: 'Dim.' };
 
 const fmt = (n) => n.toLocaleString('fr-FR');
+
+// Chiffre clé qui défile de 0 jusqu'à sa valeur quand il apparaît à l'écran
+// (une seule fois). Animations réduites : la valeur s'affiche directement.
+function Compteur({ valeur }) {
+  const ref = useRef(null);
+  const visible = useInView(ref, { once: true });
+  const reduire = useReducedMotion();
+  const [affiche, setAffiche] = useState(0);
+
+  useEffect(() => {
+    if (!visible || reduire) return undefined;
+    const animation = animate(0, valeur, {
+      duration: DUREES.compteur,
+      ease: COURBE, // ralentit nettement sur la fin
+      onUpdate: (v) => setAffiche(Math.round(v)),
+    });
+    return () => animation.stop();
+  }, [visible, reduire, valeur]);
+
+  return (
+    <span ref={ref} aria-label={fmt(valeur)}>
+      <span aria-hidden="true">{fmt(reduire ? valeur : affiche)}</span>
+    </span>
+  );
+}
 const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 
 // Composant « Donnée · Barre horizontale »
@@ -79,16 +108,18 @@ export default function Dashboard() {
           [totaux.bouger, 'équipements sportifs'],
           [totaux.souffler, 'espaces verts recensés'],
           [totaux.manger, 'marchés de quartier'],
-        ].map(([valeur, libelle]) => (
-          <div key={libelle} className="chiffre-cle">
-            <p className="chiffre-cle__valeur">{fmt(valeur)}</p>
+        ].map(([valeur, libelle], i) => (
+          <Apparition key={libelle} rang={i} className="chiffre-cle">
+            <p className="chiffre-cle__valeur">
+              <Compteur valeur={valeur} />
+            </p>
             <p className="chiffre-cle__libelle">{libelle}</p>
-          </div>
+          </Apparition>
         ))}
       </div>
 
       <div className="donnees__grille">
-        <section className="donnees__carte" aria-labelledby="titre-equipements">
+        <Apparition as="section" rang={0} className="donnees__carte" aria-labelledby="titre-equipements">
           <h2 id="titre-equipements" className="donnees__carte-titre">
             Quels équipements sportifs ?
           </h2>
@@ -105,9 +136,9 @@ export default function Dashboard() {
           <p className="donnees__note">
             Top 5 des familles sur {fmt(totaux.bouger)} équipements (un site peut en regrouper plusieurs).
           </p>
-        </section>
+        </Apparition>
 
-        <section className="donnees__carte" aria-labelledby="titre-verts">
+        <Apparition as="section" rang={1} className="donnees__carte" aria-labelledby="titre-verts">
           <h2 id="titre-verts" className="donnees__carte-titre">
             Où respirer ?
           </h2>
@@ -124,9 +155,9 @@ export default function Dashboard() {
           <p className="donnees__note">
             Espaces verts par quartier (codes de secteur), top 5 sur {fmt(totaux.souffler)}.
           </p>
-        </section>
+        </Apparition>
 
-        <section className="donnees__carte" aria-labelledby="titre-marches">
+        <Apparition as="section" rang={2} className="donnees__carte" aria-labelledby="titre-marches">
           <h2 id="titre-marches" className="donnees__carte-titre">
             Quel jour pour un marché ?
           </h2>
@@ -146,9 +177,9 @@ export default function Dashboard() {
           <p className="donnees__note">
             {fmt(totaux.manger)} marchés. Nombre de marchés tenus chaque jour de la semaine.
           </p>
-        </section>
+        </Apparition>
 
-        <section className="donnees__carte" aria-labelledby="titre-acces">
+        <Apparition as="section" rang={3} className="donnees__carte" aria-labelledby="titre-acces">
           <h2 id="titre-acces" className="donnees__carte-titre">
             Accès aux équipements
           </h2>
@@ -173,7 +204,7 @@ export default function Dashboard() {
               Pour les autres, la source ne dit rien : ce n’est pas une inaccessibilité avérée.
             </p>
           </div>
-        </section>
+        </Apparition>
       </div>
     </div>
   );

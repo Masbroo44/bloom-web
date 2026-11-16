@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import Apparition from '../components/Apparition.jsx';
 import CarteBloc from '../components/CarteBloc.jsx';
 import LigneLieu from '../components/LigneLieu.jsx';
 import Urgence from '../components/Urgence.jsx';
@@ -39,13 +40,14 @@ export default function SeSoigner() {
         <p className="soigner__accroche">Une douleur qui dure mérite un avis, sans attendre que ça s’aggrave.</p>
 
         {status === 'loading' ? <p className="soigner__chargement">Chargement des lieux de soin…</p> : null}
-        <ul className="soigner__liste">
+        {/* La liste change quand la carte bouge : le fondu ne joue qu'une fois, sur le bloc */}
+        <Apparition as="ul" className="soigner__liste">
           {proches.map((l) => (
             <li key={l.id}>
               <LigneLieu lieu={l} to={`/soin/${l.id}`} icone="soin" sousTitre={`${l.adresse} · Horaires : à vérifier`} />
             </li>
           ))}
-        </ul>
+        </Apparition>
       </div>
 
       {/* Colonne de droite : reste visible pendant qu'on fait défiler la liste */}

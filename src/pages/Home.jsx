@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import Apparition from '../components/Apparition.jsx';
 import BarreRecherche from '../components/BarreRecherche.jsx';
 import BadgesStores from '../components/BadgesStores.jsx';
 import Icone from '../components/Icone.jsx';
@@ -67,7 +68,7 @@ export default function Home() {
       </section>
 
       <div className="accueil-envies">
-        <section className="accueil-usages" aria-labelledby="titre-usages">
+        <Apparition as="section" rang={0} className="accueil-usages" aria-labelledby="titre-usages">
           <h2 id="titre-usages" className="accueil-usages__titre">
             Que cherches-tu ?
           </h2>
@@ -79,21 +80,23 @@ export default function Home() {
               </Link>
             ))}
           </div>
-        </section>
+        </Apparition>
 
-        <Link to="/activites" className="accueil-activites">
-          <img className="accueil-activites__photo" src="/assets/v5/photos/accueil-activites.jpg" alt="" loading="lazy" />
-          <span className="accueil-activites__voile" aria-hidden="true" />
-          <span className="accueil-activites__titre">Activités de la semaine</span>
-          <span className="accueil-activites__texte">En petits groupes, près de toi</span>
-        </Link>
+        <Apparition rang={1}>
+          <Link to="/activites" className="accueil-activites">
+            <img className="accueil-activites__photo" src="/assets/v5/photos/accueil-activites.jpg" alt="" loading="lazy" />
+            <span className="accueil-activites__voile" aria-hidden="true" />
+            <span className="accueil-activites__titre">Activités de la semaine</span>
+            <span className="accueil-activites__texte">En petits groupes, près de toi</span>
+          </Link>
+        </Apparition>
       </div>
 
       <a href="#application" className="accueil__lien-app">
         Télécharger l’app
       </a>
 
-      <section className="accueil-app" id="application" aria-labelledby="titre-app">
+      <Apparition as="section" className="accueil-app" id="application" aria-labelledby="titre-app">
         <div className="accueil-app__visuel">
           <img
             src="/assets/v5/illustrations/app-v7.jpg"
@@ -119,7 +122,7 @@ export default function Home() {
           </ul>
           <BadgesStores className="accueil-app__badges" />
         </div>
-      </section>
+      </Apparition>
     </div>
   );
 }
