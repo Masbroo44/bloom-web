@@ -10,38 +10,78 @@ import Login from './pages/Login.jsx';
 import NotFound from './pages/NotFound.jsx';
 import './styles/layout.css';
 
-// Routes lourdes chargées à la demande (MapLibre, Chart.js) pour alléger la page
-// d'accueil : la carte et les graphiques ne sont téléchargés que si on y va.
-const Explorer = lazy(() => import('./pages/Explorer.jsx'));
-const SeSoigner = lazy(() => import('./pages/SeSoigner.jsx'));
-const Dashboard = lazy(() => import('./pages/Dashboard.jsx'));
-const Activities = lazy(() => import('./pages/Activities.jsx'));
-const Informations = lazy(() => import('./pages/Informations.jsx'));
-const FicheLieu = lazy(() => import('./pages/FicheLieu.jsx'));
-const Itineraire = lazy(() => import('./pages/Itineraire.jsx'));
-const FicheSoin = lazy(() => import('./pages/FicheSoin.jsx'));
-const Confidentialite = lazy(() => import('./pages/Confidentialite.jsx'));
-const CreditsPhotos = lazy(() => import('./pages/CreditsPhotos.jsx'));
-const Parametres = lazy(() => import('./pages/Parametres.jsx'));
-const ParametresCompte = lazy(() =>
-  import('./pages/Parametres.jsx').then((m) => ({ default: m.ParametresCompte })),
-);
-const ParametresDonnees = lazy(() =>
-  import('./pages/Parametres.jsx').then((m) => ({ default: m.ParametresDonnees })),
-);
-const Partenaire = lazy(() => import('./pages/Partenaire.jsx'));
-const PartenaireCreer = lazy(() =>
-  import('./pages/Partenaire.jsx').then((m) => ({ default: m.PartenaireCreer })),
-);
-const PartenaireEvenements = lazy(() =>
-  import('./pages/Partenaire.jsx').then((m) => ({ default: m.PartenaireEvenements })),
-);
-const ParametresSupprimer = lazy(() =>
-  import('./pages/Parametres.jsx').then((m) => ({ default: m.ParametresSupprimer })),
-);
+// Pages chargées à la demande (la carte MapLibre pèse lourd) pour alléger la
+// page d'accueil. CHARGEURS garde chaque import pour pouvoir les précharger ;
+// `modules` retient ceux qui sont déjà arrivés.
+const modules = {};
+const importer = (cle, imp) => () => imp().then((m) => (modules[cle] = m));
+const CHARGEURS = {
+  explorer: importer('explorer', () => import('./pages/Explorer.jsx')),
+  seSoigner: importer('seSoigner', () => import('./pages/SeSoigner.jsx')),
+  donnees: importer('donnees', () => import('./pages/Dashboard.jsx')),
+  activites: importer('activites', () => import('./pages/Activities.jsx')),
+  infos: importer('infos', () => import('./pages/Informations.jsx')),
+  ficheLieu: importer('ficheLieu', () => import('./pages/FicheLieu.jsx')),
+  itineraire: importer('itineraire', () => import('./pages/Itineraire.jsx')),
+  ficheSoin: importer('ficheSoin', () => import('./pages/FicheSoin.jsx')),
+  confidentialite: importer('confidentialite', () => import('./pages/Confidentialite.jsx')),
+  creditsPhotos: importer('creditsPhotos', () => import('./pages/CreditsPhotos.jsx')),
+  parametres: importer('parametres', () => import('./pages/Parametres.jsx')),
+  partenaire: importer('partenaire', () => import('./pages/Partenaire.jsx')),
+};
 
+// Une page : si son module est déjà chargé, on l'affiche directement ; sinon
+// React.lazy. (lazy « suspend » même un module déjà là, et React laisse alors
+// la page vide ~300 ms : elle apparaîtrait d'un coup à la fin du fondu.)
+function page(cle, nom = 'default') {
+  const Paresseuse = lazy(() => CHARGEURS[cle]().then((m) => ({ default: m[nom] })));
+  return function Page() {
+    const Composant = modules[cle]?.[nom] ?? Paresseuse;
+    return <Composant />;
+  };
+}
+
+const Explorer = page('explorer');
+const SeSoigner = page('seSoigner');
+const Dashboard = page('donnees');
+const Activities = page('activites');
+const Informations = page('infos');
+const FicheLieu = page('ficheLieu');
+const Itineraire = page('itineraire');
+const FicheSoin = page('ficheSoin');
+const Confidentialite = page('confidentialite');
+const CreditsPhotos = page('creditsPhotos');
+const Parametres = page('parametres');
+const ParametresCompte = page('parametres', 'ParametresCompte');
+const ParametresDonnees = page('parametres', 'ParametresDonnees');
+const ParametresSupprimer = page('parametres', 'ParametresSupprimer');
+const Partenaire = page('partenaire');
+const PartenaireCreer = page('partenaire', 'PartenaireCreer');
+const PartenaireEvenements = page('partenaire', 'PartenaireEvenements');
+
+// Une fois la première page affichée, on précharge toutes les autres quand le
+// navigateur n'a rien à faire : au changement de page, plus rien à télécharger,
+// donc plus de saccade ni d'écran « Chargement… » pendant le fondu.
+function usePrechargementPages() {
+  useEffect(() => {
+    const precharger = () => Object.values(CHARGEURS).forEach((charger) => charger());
+    if ('requestIdleCallback' in window) {
+      const id = requestIdleCallback(precharger, { timeout: 3000 });
+      return () => cancelIdleCallback(id);
+    }
+    const id = setTimeout(precharger, 1500); // Safari : pas de requestIdleCallback
+    return () => clearTimeout(id);
+  }, []);
+}
+
+// Si une page n'est pas encore là : un espace vide de la même hauteur (pas de
+// texte qui clignote au milieu du fondu). Le message reste lu par les lecteurs d'écran.
 function Loading() {
-  return <div className="route-loading">Chargement…</div>;
+  return (
+    <div className="route-loading" aria-busy="true">
+      <span className="visually-hidden">Chargement…</span>
+    </div>
+  );
 }
 
 // Un lien avec ancre (ex. « Télécharger l'app » → /#application) descend
@@ -72,6 +112,7 @@ export default function App() {
   const reduire = useReduireAnimations();
   const systemeReduit = useReducedMotion(); // prefers-reduced-motion
   useDefilementAncre();
+  usePrechargementPages();
 
   // Transition entre pages : fondu lent + léger glissement vertical à l'arrivée.
   // La page qui part s'efface sans bouger. L'en-tête et le pied restent en place.

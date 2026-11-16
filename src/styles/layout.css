@@ -20,11 +20,15 @@
   min-height: 0;
 }
 
-/* Enveloppe animée de chaque page (transition entre pages, voir App.jsx) */
+/* Enveloppe animée de chaque page (transition entre pages, voir App.jsx).
+   will-change: opacity prépare son calque à l'avance : le fondu démarre sans
+   redessin de toute la page. (Pas « transform » : les éléments fixés en bas de
+   l'écran sur mobile se placeraient alors par rapport à la page.) */
 .page-transition {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
+  will-change: opacity;
 }
 
 /* Grille commune : même largeur de contenu et mêmes marges sur toutes les pages */

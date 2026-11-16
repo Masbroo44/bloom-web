@@ -1,69 +1,28 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { preparerNoms } from '../lib/places.js';
+import { createContext, useContext, useEffect, useState } from 'react';
+import { chargerDonnees } from './chargement.js';
 
-// Charge une seule fois les données publiques transformées (servies depuis /data).
-// Fournit aussi les statistiques calculées et les métadonnées de source.
+// Met les données publiques à disposition de toutes les pages. Le téléchargement
+// lui-même est mis en cache dans chargement.js : il n'a lieu qu'une fois.
 // `soins` = lieux de soin FINESS (pharmacies, centres et maisons de santé).
 
 const DataContext = createContext(null);
 
-const BASE = import.meta.env.BASE_URL; // compatible avec un déploiement en sous-chemin
+const VIDE = { status: 'loading', places: [], soins: [], stats: null, sources: [], error: null };
 
 export function DataProvider({ children }) {
-  const [state, setState] = useState({
-    status: 'loading', // loading | ready | error
-    places: [], // tableau de propriétés (geometry réduite au point)
-    soins: [],
-    stats: null,
-    sources: [],
-    error: null,
-  });
+  const [state, setState] = useState(VIDE);
 
   useEffect(() => {
-    let alive = true;
-    async function load() {
-      try {
-        const [lieux, soin, stats, sources] = await Promise.all([
-          fetch(`${BASE}data/lieux.geojson`).then((r) => {
-            if (!r.ok) throw new Error(`lieux.geojson: HTTP ${r.status}`);
-            return r.json();
-          }),
-          // Lieux de soin : s'ils manquent, le reste du site fonctionne quand même.
-          fetch(`${BASE}data/soin.geojson`).then((r) => (r.ok ? r.json() : { features: [] })),
-          fetch(`${BASE}data/stats.json`).then((r) => (r.ok ? r.json() : null)),
-          fetch(`${BASE}data/sources-meta.json`).then((r) => (r.ok ? r.json() : [])),
-        ]);
-        if (!alive) return;
-        // Noms en casse normale, et un titre distinct pour les lieux homonymes
-        const enPoints = (geojson) =>
-          preparerNoms(
-            geojson.features.map((f) => ({
-              ...f.properties,
-              lon: f.geometry.coordinates[0],
-              lat: f.geometry.coordinates[1],
-            })),
-          );
-        setState({
-          status: 'ready',
-          places: enPoints(lieux),
-          soins: enPoints(soin),
-          stats,
-          sources,
-          error: null,
-        });
-      } catch (err) {
-        if (!alive) return;
-        setState((s) => ({ ...s, status: 'error', error: err.message }));
-      }
-    }
-    load();
+    let actif = true;
+    chargerDonnees()
+      .then((donnees) => actif && setState({ status: 'ready', error: null, ...donnees }))
+      .catch((err) => actif && setState({ ...VIDE, status: 'error', error: err.message }));
     return () => {
-      alive = false;
+      actif = false;
     };
   }, []);
 
-  const value = useMemo(() => state, [state]);
-  return <DataContext.Provider value={value}>{children}</DataContext.Provider>;
+  return <DataContext.Provider value={state}>{children}</DataContext.Provider>;
 }
 
 export function useData() {
