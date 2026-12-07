@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import urlWorker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { CATEGORY_LIST } from '../lib/categories.js';
 import { ajouterImagesReperes, DECALAGE_POINTE, jeton, recolorerFond } from '../lib/carte.js';
 import { DUREES } from '../motion.js';
@@ -9,6 +10,12 @@ import { DUREES } from '../motion.js';
 // positron), recoloré en crème et sauge le jour, en sombre le soir (le site suit
 // le mode sombre du système). Repères Figma par usage, regroupés quand ils sont
 // trop serrés. L'attribution reste visible : bouton ⓘ en bas à gauche.
+
+// MapLibre dessine la carte dans un « worker » (un fichier à part). Par défaut il
+// le cherche à côté de son propre code, où il n'est plus une fois le site
+// construit (« Worker failed to load ») : on lui donne l'adresse du fichier que
+// Vite livre avec le site (même correctif que l'app).
+maplibregl.setWorkerUrl(urlWorker);
 
 const STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
 const TOULOUSE = { lon: 1.4442, lat: 43.6045 };

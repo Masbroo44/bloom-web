@@ -6,10 +6,15 @@
 // Les originaux vont dans data/sources/, les fichiers transformés dans
 // data/processed/, et une copie servie au navigateur dans public/data/.
 //
+// `npm run build:data -- --depuis-sources` refait les fichiers à partir des
+// originaux déjà gardés dans data/sources/, sans rien télécharger : les chiffres
+// ne bougent que si les règles de ce fichier changent. Les métadonnées (titre,
+// licence, date de récupération…) sont reprises du dernier sources-meta.json.
+//
 // Rien ici n'invente d'horaires, de gratuité, de calme ou de qualité nutritionnelle :
 // on ne garde que les champs réellement présents dans la source.
 
-import { writeFile, mkdir, copyFile, readdir } from 'node:fs/promises';
+import { writeFile, mkdir, copyFile, readdir, readFile } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -20,7 +25,14 @@ const PROCESSED = join(ROOT, 'data', 'processed');
 const PUBLIC = join(ROOT, 'public', 'data');
 
 const API = 'https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets';
-const RETRIEVED = new Date().toISOString().slice(0, 10);
+
+// Sans téléchargement : on repart des originaux gardés et des métadonnées connues.
+const DEPUIS_SOURCES = process.argv.includes('--depuis-sources');
+const ANCIENNES_METAS = DEPUIS_SOURCES
+  ? JSON.parse(await readFile(join(PROCESSED, 'sources-meta.json'), 'utf8'))
+  : [];
+// Date de récupération : aujourd'hui, ou celle des originaux gardés.
+const RETRIEVED = DEPUIS_SOURCES ? ANCIENNES_METAS[0].retrieved : new Date().toISOString().slice(0, 10);
 
 // Un descripteur par jeu de données réellement exploité.
 const DATASETS = [
@@ -43,6 +55,19 @@ const DATASETS = [
 ];
 
 const DAYS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+
+// Marchés qui ne vendent pas à manger, d'après le champ « type » de la source :
+// livres, brocantes, forains, fleurs, vente entre particuliers. Ils sont retirés
+// de « Manger » (décision de l'équipe du 30/11/2026). Un marché sans type (le
+// Capitole) est gardé : la source ne dit pas ce qu'il vend.
+const MARCHES_NON_ALIMENTAIRES = [
+  'Livres',
+  'Brocante',
+  'Brocante mensuelle',
+  'Fleurs',
+  'Forain',
+  'Espace de vente destiné aux vendeurs non professionnels',
+];
 
 // Famille des « stations fitness » dans le jeu des installations sportives (2026).
 // Sert à détecter les doublons avec le jeu « fitness » (2022), plus ancien.
@@ -168,7 +193,8 @@ function normalize(ds, props, idx) {
       jours, // jours de tenue réels (déduits des champs source non vides)
       horaires_jour, // horaires réels par jour, issus de la source
       jours_texte: clean(props.jours_de_tenue),
-      infobulle: clean(props.infobulle),
+      // Le champ « infobulle » de la source n'est pas repris : c'est du HTML, et
+      // BLOOM ne l'affiche nulle part (contrôle des données importées, 30/11/2026).
     };
   }
   return base;
@@ -252,16 +278,26 @@ async function main() {
 
   for (const ds of DATASETS) {
     process.stdout.write(`→ ${ds.key} … `);
-    const [geo, meta] = await Promise.all([
-      fetchJson(`${API}/${ds.id}/exports/geojson`),
-      fetchMeta(ds),
-    ]);
-
-    // Original conservé tel quel.
-    await writeFile(join(SOURCES, `${ds.key}.geojson`), JSON.stringify(geo));
+    let geo;
+    let meta;
+    if (DEPUIS_SOURCES) {
+      // Original gardé lors du dernier téléchargement, et ses métadonnées
+      geo = JSON.parse(await readFile(join(SOURCES, `${ds.key}.geojson`), 'utf8'));
+      const ancienne = ANCIENNES_METAS.find((m) => m.key === ds.key);
+      meta = { ...ancienne, records_count: ancienne.records_source };
+    } else {
+      [geo, meta] = await Promise.all([fetchJson(`${API}/${ds.id}/exports/geojson`), fetchMeta(ds)]);
+      // Original conservé tel quel.
+      await writeFile(join(SOURCES, `${ds.key}.geojson`), JSON.stringify(geo));
+    }
 
     const items = [];
+    let nonAlimentaires = 0; // marchés retirés de « Manger »
     geo.features.forEach((f, i) => {
+      if (ds.key === 'marches' && MARCHES_NON_ALIMENTAIRES.includes(clean(f.properties?.type))) {
+        nonAlimentaires += 1;
+        return; // les autres lieux gardent leur identifiant (numéro dans la source)
+      }
       const n = normalize(ds, f.properties, i);
       if (n) items.push(n);
     });
@@ -289,9 +325,13 @@ async function main() {
       records_source: meta.records_count ?? geo.features.length,
       records_geolocalises: items.length,
       retrieved: RETRIEVED,
+      ...(nonAlimentaires ? { non_alimentaires_exclus: nonAlimentaires } : {}),
     });
 
-    console.log(`${items.length} lieux géolocalisés (sur ${geo.features.length})`);
+    console.log(
+      `${items.length} lieux géolocalisés (sur ${geo.features.length})` +
+        (nonAlimentaires ? `, ${nonAlimentaires} marchés non alimentaires retirés` : ''),
+    );
   }
 
   // --- Déduplication fitness vs installations sportives ---

@@ -72,6 +72,7 @@
   }
   .explorer__carte {
     order: 3;
+    align-self: stretch; /* toute la largeur : sinon « align-items: start » de .explorer la réduit à 0 px */
     position: relative;
     top: 0;
     height: 340px;

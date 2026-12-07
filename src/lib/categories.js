@@ -1,11 +1,14 @@
 // Les quatre usages BLOOM V5 (bulles « Bouger / Souffler / Manger / Soin »).
-// - icone : nom du fichier dans public/assets/v5/icons
+// - icone : nom du fichier dans public/assets/v5/icons. Les quatre pictos ont été
+//   redessinés le 30/11/2026 en contour de 2 px, comme le reste du jeu : un coureur
+//   pour Bouger, un arbre pour Souffler (ses lieux sont des espaces verts ; le vent
+//   « souffler » reste pour la respiration), panier et croix pour Manger et Soin.
 // - illustration : illustration générique (Figma « Illustrations génériques par
 //   type »), utilisée seulement quand un lieu n'a pas de photo réelle.
 
 export const CATEGORIES = {
   bouger: { key: 'bouger', label: 'Bouger', icone: 'bouger', illustration: 'generique-sport' },
-  souffler: { key: 'souffler', label: 'Souffler', icone: 'souffler', illustration: 'generique-parc-jardin' },
+  souffler: { key: 'souffler', label: 'Souffler', icone: 'arbre', illustration: 'generique-parc-jardin' },
   manger: { key: 'manger', label: 'Manger', icone: 'manger', illustration: 'generique-marche' },
   soin: { key: 'soin', label: 'Soin', icone: 'soin', illustration: 'generique-centre-soin' },
 };

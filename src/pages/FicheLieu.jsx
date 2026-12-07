@@ -58,17 +58,13 @@ export default function FicheLieu() {
           ))}
         </div>
 
-        {/* Texte et source recopiés de Figma (seule catégorie renseignée : Bouger) */}
+        {/* Seule la catégorie Bouger a un texte (OMS, « Stress », 30 mars 2026 ;
+            Santé.fr ; OMS, 25 novembre 2020). Même phrase que l'app. Les sources sont
+            dans Infos > Sources, pas ici. */}
         {lieu.cat === 'bouger' ? (
           <div className="givree">
             <p className="givree__titre">Pourquoi c’est bon pour toi</p>
-            <p className="givree__texte seulement-desktop">
-              Chaque mouvement compte : bouger un peu aide à réduire le stress. Source : OMS, lignes
-              directrices 2020.
-            </p>
-            <p className="givree__texte seulement-mobile">
-              Chaque mouvement compte : bouger un peu aide à réduire le stress. Source : OMS, 2020.
-            </p>
+            <p className="givree__texte">Chaque mouvement compte : bouger régulièrement, même en marchant, peut aider à réduire le stress.</p>
           </div>
         ) : null}
 

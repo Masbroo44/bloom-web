@@ -13,6 +13,11 @@ import './informations.css';
 const AUTRES_SOURCES = [
   { titre: 'Lieux de soin', texte: 'FINESS, data.gouv.fr · Licence Ouverte · extraction du 04/05/2026' },
   { titre: 'Fond de carte', texte: '© OpenFreeMap © OpenMapTiles © contributeurs OpenStreetMap' },
+  {
+    titre: 'Fiche d’un lieu pour bouger',
+    texte:
+      'OMS, « Stress », questions-réponses, 30 mars 2026 · Santé.fr, « Activité physique » · OMS, « Pour une meilleure santé, chaque mouvement compte », communiqué du 25 novembre 2020',
+  },
   { titre: 'Photos', texte: 'Pexels · licence Pexels · liste complète des auteurs dans Crédits photos' },
   { titre: 'Typographie', texte: 'Nunito · SIL Open Font License' },
 ];
@@ -61,6 +66,9 @@ export default function Informations() {
                 <span className="ligne__sous-titre">
                   {s.publisher} · {s.license} · mise à jour {s.modified?.slice(0, 10)} · récupéré le {s.retrieved}
                   {s.doublons_exclus ? ` · ${s.doublons_exclus} doublons retirés (déjà dans les installations sportives)` : ''}
+                  {s.non_alimentaires_exclus
+                    ? ` · ${s.non_alimentaires_exclus} marchés non alimentaires retirés (livres, brocantes, fleurs…)`
+                    : ''}
                 </span>
               </span>
             </li>

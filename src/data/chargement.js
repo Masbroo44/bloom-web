@@ -14,15 +14,46 @@ const lireJson = (fichier, parDefaut) =>
     throw new Error(`${fichier} : HTTP ${r.status}`);
   });
 
-// GeoJSON → liste de lieux (propriétés + coordonnées), avec noms lisibles
-const enLieux = (geojson) =>
-  preparerNoms(
-    geojson.features.map((f) => ({
-      ...f.properties,
-      lon: f.geometry.coordinates[0],
-      lat: f.geometry.coordinates[1],
-    })),
+// Les lieux sont contrôlés à la lecture : un fichier abîmé ou modifié ne doit
+// ni faire planter l'écran ni montrer un lieu faux. On ne garde que les lieux
+// qui ont un point dans Toulouse Métropole, un identifiant et un nom en texte,
+// une catégorie attendue, et une adresse et un type en texte s'ils existent.
+// Les autres sont écartés. (Test 6 de tests-securite, dans bloom-web.)
+const CADRE_TOULOUSE = { lonMin: 1.1, lonMax: 1.8, latMin: 43.4, latMax: 43.8 };
+const texteOuRien = (valeur) => valeur == null || typeof valeur === 'string';
+
+function lieuValide(feature, categories) {
+  const point = feature?.geometry?.type === 'Point' ? feature.geometry.coordinates : null;
+  const [lon, lat] = Array.isArray(point) ? point : [];
+  const p = feature?.properties ?? {};
+  return (
+    Number.isFinite(lon) &&
+    Number.isFinite(lat) &&
+    lon >= CADRE_TOULOUSE.lonMin &&
+    lon <= CADRE_TOULOUSE.lonMax &&
+    lat >= CADRE_TOULOUSE.latMin &&
+    lat <= CADRE_TOULOUSE.latMax &&
+    typeof p.id === 'string' &&
+    typeof p.name === 'string' &&
+    categories.includes(p.cat) &&
+    texteOuRien(p.address) &&
+    texteOuRien(p.type)
   );
+}
+
+// GeoJSON → liste de lieux (propriétés + coordonnées), avec noms lisibles
+const enLieux = (geojson, categories) => {
+  if (!Array.isArray(geojson?.features)) throw new Error('Fichier de lieux illisible');
+  return preparerNoms(
+    geojson.features
+      .filter((f) => lieuValide(f, categories))
+      .map((f) => ({
+        ...f.properties,
+        lon: f.geometry.coordinates[0],
+        lat: f.geometry.coordinates[1],
+      })),
+  );
+};
 
 export function chargerDonnees() {
   if (!promesse) {
@@ -33,8 +64,8 @@ export function chargerDonnees() {
       lireJson('stats.json', null),
       lireJson('sources-meta.json', []),
     ]).then(([lieux, soin, stats, sources]) => ({
-      places: enLieux(lieux),
-      soins: enLieux(soin),
+      places: enLieux(lieux, ['bouger', 'souffler', 'manger']),
+      soins: enLieux(soin, ['soin']),
       stats,
       sources,
     }));

@@ -11,8 +11,10 @@ import './fiche.css';
 
 // Itinéraire à pied V5 (Figma W09 desktop, M09 mobile).
 // Pas de moteur d'itinéraires : on trace une LIGNE DROITE entre le départ et le
-// lieu, avec une durée marquée « (estimation) ». Le vrai trajet s'ouvre dans
-// OpenStreetMap. BLOOM n'envoie ni n'enregistre le point de départ.
+// lieu, avec une durée marquée « (estimation) ». Le vrai trajet s'ouvre sur
+// openstreetmap.org : le lien contient le lieu et le point de départ, qui sont
+// donc transmis à OpenStreetMap quand on le touche (l'écran le dit). BLOOM
+// n'enregistre ni le point de départ ni le trajet.
 
 const VITESSE_KMH = 4.5; // marche tranquille (450 m ≈ 6 min, comme l'exemple Figma)
 
@@ -104,12 +106,13 @@ export default function Itineraire() {
         <div className="givree">
           <p className="givree__titre seulement-desktop">Sur le web, pas de suivi en temps réel</p>
           <p className="givree__texte seulement-desktop">
-            L’itinéraire s’ouvre dans ton app de cartes. BLOOM n’enregistre ni ton point de départ ni
-            ton trajet.
+            L’itinéraire s’ouvre sur OpenStreetMap. Quand tu touches le lien, ton point de départ lui est
+            transmis. BLOOM n’enregistre ni ton point de départ ni ton trajet.
           </p>
           <p className="givree__titre seulement-mobile">Pas de suivi en temps réel</p>
           <p className="givree__texte seulement-mobile">
-            L’itinéraire s’ouvre dans ton app de cartes. Rien n’est enregistré.
+            L’itinéraire s’ouvre sur OpenStreetMap. Quand tu touches le lien, ton point de départ lui est
+            transmis. Rien n’est enregistré par BLOOM.
           </p>
         </div>
 
@@ -121,7 +124,7 @@ export default function Itineraire() {
             className="bouton bouton--primaire"
           >
             <Icone nom="itineraire" />
-            Ouvrir dans mon app de cartes
+            Ouvrir sur OpenStreetMap
             <span className="visually-hidden"> (nouvel onglet)</span>
           </a>
           <Link to={lienFiche} className="bouton bouton--contour">

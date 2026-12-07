@@ -107,7 +107,7 @@ export default function Dashboard() {
         {[
           [totaux.bouger, 'équipements sportifs'],
           [totaux.souffler, 'espaces verts recensés'],
-          [totaux.manger, 'marchés de quartier'],
+          [totaux.manger, 'marchés alimentaires'],
         ].map(([valeur, libelle], i) => (
           <Apparition key={libelle} rang={i} className="chiffre-cle">
             <p className="chiffre-cle__valeur">
@@ -138,7 +138,7 @@ export default function Dashboard() {
           </p>
         </Apparition>
 
-        <Apparition as="section" rang={1} className="donnees__carte" aria-labelledby="titre-verts">
+        <Apparition as="section" rang={1} className="donnees__carte donnees__carte--calme" aria-labelledby="titre-verts">
           <h2 id="titre-verts" className="donnees__carte-titre">
             Où respirer ?
           </h2>
@@ -175,7 +175,7 @@ export default function Dashboard() {
             ))}
           </ul>
           <p className="donnees__note">
-            {fmt(totaux.manger)} marchés. Nombre de marchés tenus chaque jour de la semaine.
+            {fmt(totaux.manger)} marchés alimentaires. Nombre de marchés tenus chaque jour de la semaine.
           </p>
         </Apparition>
 

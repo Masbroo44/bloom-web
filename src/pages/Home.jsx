@@ -11,9 +11,10 @@ import './home.css';
 // Accueil V5 (Figma W01 desktop, M01 mobile) : grande photo, recherche,
 // les quatre usages, la carte « Activités de la semaine » et le bloc app.
 
+// `nom` : l'icône de la bulle, la même que sur la carte (lib/categories.js).
 const USAGES = [
   { nom: 'bouger', label: 'Bouger', to: '/explorer?cat=bouger' },
-  { nom: 'souffler', label: 'Souffler', to: '/explorer?cat=souffler' },
+  { nom: 'arbre', label: 'Souffler', to: '/explorer?cat=souffler' },
   { nom: 'manger', label: 'Manger', to: '/explorer?cat=manger' },
   { nom: 'soin', label: 'Soin', to: '/se-soigner' },
 ];

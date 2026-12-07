@@ -9,7 +9,7 @@
   "totaux": {
     "bouger": 1399,
     "souffler": 4301,
-    "manger": 58
+    "manger": 46
   },
   "equipements_par_famille": {
     "labels": [
@@ -83,13 +83,13 @@
       "Dimanche"
     ],
     "values": [
-      1,
-      12,
-      18,
-      12,
-      18,
-      24,
-      13
+      0,
+      10,
+      17,
+      9,
+      14,
+      16,
+      11
     ]
   },
   "accessibilite_psh": {

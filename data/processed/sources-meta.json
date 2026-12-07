@@ -49,7 +49,8 @@
     "modified": "2026-11-06T23:01:18+00:00",
     "publisher": "Mairie de Toulouse",
     "records_source": 58,
-    "records_geolocalises": 58,
-    "retrieved": "2026-11-08"
+    "records_geolocalises": 46,
+    "retrieved": "2026-11-08",
+    "non_alimentaires_exclus": 12
   }
 ]

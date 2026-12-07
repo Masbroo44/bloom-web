@@ -7,6 +7,13 @@ présentes (pas seulement référencées par une URL). Tout est régénérable a
 npm run build:data
 ```
 
+Pour refaire les fichiers à partir des originaux déjà gardés dans `data/sources/`, sans rien
+télécharger (les chiffres ne changent que si les règles du pipeline changent) :
+
+```bash
+npm run build:data -- --depuis-sources
+```
+
 ## Organisation
 
 | Dossier | Contenu | Versionné ? |
@@ -61,7 +68,14 @@ Récupérés le **2026-11-08**.
 
 ### 4. Marchés couverts et de plein-vent — Toulouse — entrée « Mieux manger »
 - URL : https://data.toulouse-metropole.fr/explore/dataset/marches-couverts-et-de-plein-vent/
-- Enregistrements : **58** (tous géolocalisés). Mise à jour source : 2026-11-06.
+- Enregistrements : **58** dans la source (tous géolocalisés), **46** gardés. Mise à jour
+  source : 2026-11-06.
+- Filtre (décision de l'équipe du 30/11/2026) : les **12 marchés qui ne vendent pas à manger**
+  sont retirés de « Mieux manger », d'après le champ `type` de la source : `Livres` (6),
+  `Forain` (2), `Brocante`, `Brocante mensuelle`, `Fleurs` et `Espace de vente destiné aux
+  vendeurs non professionnels` (1 chacun). Le marché du Capitole, sans `type`, est gardé : la
+  source ne dit pas ce qu'il vend. Les autres marchés gardent leur identifiant. Le nombre retiré
+  est écrit dans `sources-meta.json` (`non_alimentaires_exclus`) et affiché dans Infos > Sources.
 - Champs utilisés : `geo_point_2d`, `nom`, `type`, `adresse`, `code_postal`, `jours_de_tenue`,
   et les champs jour `lundi`…`dimanche` (qui contiennent l'**horaire réel** du jour, vide sinon).
 - Transformation : les jours de tenue sont **déduits** des champs jour non vides ; les horaires
