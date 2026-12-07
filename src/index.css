@@ -196,6 +196,13 @@ button {
   color: var(--sur-accent);
 }
 
+/* « Souffler » : la bulle du calme, en bleu (texte et bord). Le fond reste
+   celui des autres bulles : ce n'est pas un bouton principal. */
+.bulle--calme {
+  border-color: var(--bord-calme);
+  color: var(--texte-calme);
+}
+
 /* Variante sans ombre (filtres d'Activités et de l'espace admin) */
 .bulle--petite {
   padding: 0 14px;

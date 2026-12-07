@@ -1,7 +1,10 @@
-/* Accueil V5 — W01 (desktop 1440) et M01 (mobile 390). */
+/* Accueil V5 — W01 (desktop 1440) et M01 (mobile 390).
+   7 décembre 2026 : sections plus aérées et séparées par la vague de la charte,
+   photo du haut en miroir avec une légère parallaxe, bloc app sur une bande
+   « calme » bleue, profondeur par des ombres douces et des plans superposés. */
 
 .accueil {
-  padding-bottom: 60px; /* bloc app à 60 px du pied de page */
+  padding-bottom: 24px; /* la bande calme finit près du pied de page */
 }
 
 /* Vagues : haut droite et bas gauche sur desktop, haut droite sur mobile */
@@ -11,7 +14,7 @@
   z-index: 2;
 }
 .accueil__vague-bas {
-  top: 440px;
+  top: 500px;
   left: -40px;
   z-index: 2;
 }
@@ -19,18 +22,28 @@
   display: none;
 }
 
-/* ---------- Grande photo (Photo + Ombre, 1440 × 620) ---------- */
+/* ---------- Grande photo (Photo + Ombre ; 680 de haut à 1440) ---------- */
 .accueil-hero {
   position: relative;
-  height: 620px;
+  height: clamp(600px, 47vw, 680px);
   overflow: hidden;
 }
+/* Le cadre qui glisse (parallaxe, Home.jsx) ; la photo est dedans */
+.accueil-hero__fond {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+/* En miroir : le grand espace passe du côté de la salade. Cadrée sur les
+   mains et la salade (et non plus sur le ventre). */
 .accueil-hero__photo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 40% 74%;
+  transform: scaleX(-1);
 }
 .accueil-hero__voile {
   position: absolute;
@@ -43,7 +56,7 @@
   flex-direction: column;
   gap: 20px;
   max-width: calc(760px + 2 * var(--marge-page));
-  padding: 220px var(--marge-page) 0;
+  padding: clamp(200px, 18vw, 260px) var(--marge-page) 0;
   color: var(--couleur-creme);
 }
 .accueil-hero__titre {
@@ -64,20 +77,25 @@
   max-width: 100%;
 }
 
+/* ---------- La vague entre la photo et la suite ---------- */
+.accueil__separateur {
+  margin-block: 56px 40px;
+}
+
 /* ---------- Que cherches-tu ? + carte Activités ---------- */
 .accueil-envies {
   display: grid;
   grid-template-columns: 1fr minmax(320px, 460px);
-  gap: 40px;
+  align-items: center;
+  gap: 56px;
   max-width: calc(var(--largeur-contenu) + 2 * var(--marge-page));
-  margin: 30px auto 0;
-  padding: 0 var(--marge-page);
+  margin: 0 auto;
+  padding: 0 var(--marge-page) 24px;
 }
 .accueil-usages {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding-top: 10px;
+  gap: 20px;
 }
 .accueil-usages__titre {
   font: var(--texte-titre-m);
@@ -92,10 +110,11 @@
 .accueil-activites {
   position: relative;
   display: block;
-  height: 180px;
+  height: 220px;
   overflow: hidden;
   border-radius: var(--rayon-photo);
   background: var(--couleur-vert-bloom);
+  box-shadow: var(--ombre); /* un plan posé au-dessus de la page */
   color: var(--couleur-creme);
   text-decoration: none;
 }
@@ -115,13 +134,13 @@
 .accueil-activites__titre {
   position: absolute;
   left: 24px;
-  top: 112px;
+  bottom: 52px;
   font: var(--texte-titre-m);
 }
 .accueil-activites__texte {
   position: absolute;
   left: 24px;
-  top: 142px;
+  bottom: 26px;
   font: var(--texte-petit);
 }
 
@@ -130,38 +149,70 @@
   display: none;
 }
 
-/* ---------- Bloc « L'application BLOOM » (1120 de large) ---------- */
+/* ---------- La bande « calme » (bleu léger, bords en vague) ----------
+   Le fond est posé sur ::before, découpé par un masque : une vague en haut, une
+   vague en bas, le plein entre les deux. Le contenu, lui, n'est pas découpé. */
+.accueil-calme {
+  --hauteur-vague: 56px;
+  position: relative;
+  isolation: isolate;
+  margin-top: 64px;
+  padding: calc(var(--hauteur-vague) + 72px) var(--marge-page) calc(var(--hauteur-vague) + 72px);
+}
+.accueil-calme::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--fond-section-calme);
+  --vague-haut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 32C240 4 480 2 720 26S1200 60 1440 20V60H0Z'/%3E%3C/svg%3E");
+  --vague-bas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V30C1200 58 960 58 720 34S240 4 0 36Z'/%3E%3C/svg%3E");
+  -webkit-mask:
+    var(--vague-haut) top / 100% var(--hauteur-vague) no-repeat,
+    linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--hauteur-vague) + 2px) no-repeat,
+    var(--vague-bas) bottom / 100% var(--hauteur-vague) no-repeat;
+  mask:
+    var(--vague-haut) top / 100% var(--hauteur-vague) no-repeat,
+    linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--hauteur-vague) + 2px) no-repeat,
+    var(--vague-bas) bottom / 100% var(--hauteur-vague) no-repeat;
+}
+
+/* ---------- Bloc « L'application BLOOM » (1120 de large) ----------
+   Une grille : l'illustration et la colonne de texte (avec les boutons de
+   téléchargement) partent du même haut, avec les mêmes marges intérieures
+   tout autour. */
 .accueil-app {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  align-items: start;
   gap: 56px;
   max-width: 1120px;
-  margin: 54px auto 0;
-  padding: 40px 48px;
+  margin: 0 auto;
+  padding: 48px;
   border-radius: var(--rayon-bloc);
   background: var(--surface-sable);
+  box-shadow: var(--ombre); /* posé sur la bande calme */
   scroll-margin-top: 24px;
-}
-.accueil-app__visuel {
-  flex-shrink: 0;
-  width: 330px;
 }
 /* Illustration entière, jamais rognée (ratio 3:4 natif) */
 .accueil-app__visuel img {
+  display: block;
   width: 100%;
   height: auto;
   border-radius: var(--rayon-carte);
 }
 .accueil-app__texte {
   display: flex;
-  flex: 1 1 0;
   flex-direction: column;
   gap: var(--espace-16);
   min-width: 0;
   color: var(--texte-fort);
 }
+.accueil-app__badges {
+  margin-top: 8px;
+}
 .accueil-app__surtitre {
-  font: 400 16px/normal var(--police);
+  font: 400 16px/16px var(--police); /* hauteur de ligne serrée : le texte commence au haut de l'illustration */
   color: var(--texte-accent);
 }
 .accueil-app__titre {
@@ -195,18 +246,21 @@
 /* ---------- Écrans intermédiaires ---------- */
 @media (max-width: 1279px) {
   .accueil-hero__contenu,
-  .accueil-envies {
+  .accueil-envies,
+  .accueil-calme {
     padding-inline: clamp(24px, 4vw, 80px);
   }
   .accueil-app {
-    margin-inline: clamp(24px, 4vw, 80px);
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 40px;
+    padding: 40px;
   }
 }
 
 /* ---------- Mobile (M01) ---------- */
 @media (max-width: 959px) {
   .accueil {
-    padding-bottom: 32px;
+    padding-bottom: 16px;
   }
   .accueil__vague-haut,
   .accueil__vague-bas {
@@ -221,7 +275,7 @@
 
   .accueil-hero {
     height: auto;
-    min-height: 470px;
+    min-height: 520px;
     display: flex;
     flex-direction: column;
   }
@@ -232,7 +286,7 @@
     flex: 1;
     justify-content: flex-end;
     gap: 10px;
-    padding: 236px 16px 14px;
+    padding: 270px 16px 20px;
   }
   .accueil-hero__titre {
     font: var(--texte-titre-xl);
@@ -253,11 +307,14 @@
     display: none;
   }
 
+  .accueil__separateur {
+    height: 32px;
+    margin-block: 32px 24px;
+  }
   .accueil-envies {
     grid-template-columns: 1fr;
-    gap: 28px;
-    margin-top: 26px;
-    padding: 0 16px;
+    gap: 32px;
+    padding: 0 16px 8px;
   }
   .accueil-usages {
     gap: var(--espace-12);
@@ -267,12 +324,12 @@
     gap: var(--espace-8);
   }
   .accueil-activites {
-    height: 130px;
+    height: 150px;
     border-radius: var(--rayon-bloc);
   }
   .accueil-activites__titre {
     left: 16px;
-    top: 84px;
+    bottom: 20px;
   }
   .accueil-activites__texte {
     display: none;
@@ -282,22 +339,25 @@
     display: inline-flex;
     align-items: center;
     min-height: var(--cible-min);
-    margin: 8px 16px 0;
+    margin: 24px 16px 0;
     color: var(--texte-accent);
     font: var(--texte-petit-fort);
     text-decoration: none;
   }
 
+  .accueil-calme {
+    --hauteur-vague: 32px;
+    margin-top: 8px;
+    padding: calc(var(--hauteur-vague) + 32px) 16px calc(var(--hauteur-vague) + 40px);
+  }
+  /* Une seule colonne : l'illustration commence au même bord que le texte */
   .accueil-app {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 20px;
-    margin: 8px 16px 0;
+    grid-template-columns: 1fr;
+    gap: 24px;
     padding: 24px 20px;
   }
   .accueil-app__visuel {
-    width: 225px;
-    align-self: center;
+    width: min(100%, 300px);
   }
   .accueil-app__titre {
     font-size: 28px;

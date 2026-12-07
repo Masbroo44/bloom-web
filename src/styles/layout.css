@@ -446,6 +446,35 @@
 /* ------------------------------------------------------------------ *
  * Vague décorative (150 × 220, fondue aux extrémités par deux masques)
  * ------------------------------------------------------------------ */
+/* ---------- Séparateur entre deux sections (SeparateurVague.jsx) ----------
+   La vague pinceau de la charte, à l'horizontale. Les couleurs sont celles des
+   vagues : vert tendre et vert moyen (nature), ou turquoise clair et bleu
+   canard (souffle, calme). */
+.separateur-vague {
+  width: min(100% - 32px, 1120px);
+  height: 44px;
+  margin-inline: auto;
+  pointer-events: none;
+}
+.separateur-vague svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.separateur-vague--vert .separateur-vague__epais {
+  stop-color: var(--couleur-vert-tendre);
+}
+.separateur-vague--vert .separateur-vague__fin {
+  stop-color: var(--couleur-vert-moyen-decor);
+}
+.separateur-vague--bleu .separateur-vague__epais {
+  stop-color: var(--couleur-turquoise-clair);
+}
+.separateur-vague--bleu .separateur-vague__fin {
+  stop-color: var(--couleur-bleu-canard);
+}
+
 .vague {
   position: absolute; /* z-index et position réglés par chaque page */
   width: 150px;

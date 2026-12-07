@@ -11,6 +11,7 @@ export const DUREES = {
   pageEntree: 0.45, // fondu d'arrivée d'une page
   pageSortie: 0.3, // fondu de départ de la page précédente
   apparition: 0.6, // bloc qui apparaît au défilement
+  section: 0.7, // section entière qui apparaît au défilement (accueil)
   compteur: 1.2, // chiffres clés de la page Données
   survol: 0.3, // carte qui se soulève (CSS)
   appui: 0.2, // bouton qui s'enfonce (CSS)
@@ -20,6 +21,8 @@ export const DUREES = {
 export const DISTANCES = {
   page: 8, // glissement vertical d'une page qui arrive (px)
   apparition: 10, // glissement d'un bloc qui apparaît (px)
+  section: 24, // montée d'une section entière qui apparaît (px)
+  parallaxe: 140, // décalage maximal de la photo du haut de l'accueil (px)
   etirementBulle: 1.04, // étirement horizontal maximal de la bulle du menu
 };
 

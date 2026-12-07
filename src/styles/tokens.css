@@ -18,6 +18,14 @@
   --couleur-blanc: #ffffff;
   --couleur-ligne: #e4dccf;
 
+  /* ---- Les bleus de la charte : souffle, eau, air, calme, soir ----
+     Le vert reste la nature et l'action (boutons principaux, Bouger, parcs,
+     repères actifs) : le bleu ne remplace jamais un bouton principal vert. */
+  --couleur-bleu-canard: #238485;
+  --couleur-turquoise: #62b8ba;
+  --couleur-turquoise-clair: #9dcfcc;
+  --couleur-bleu-nuit: #1b5557;
+
   /* ---- Couleurs relevées dans les frames (hors variables) ---- */
   --couleur-encre: #142d25; /* titres du bloc app (primitive/ink) */
   --couleur-sable: #f1e6d3; /* fond du bloc « L'application BLOOM » */
@@ -128,6 +136,9 @@
      jour et de nuit : la piste reste claire en sombre, le turquoise n'y ferait
      que 1,7 pour 1. Le bleu ne remplace jamais un bouton vert. */
   --fond-calme: #238485;
+  --fond-section-calme: rgba(157, 207, 204, 0.24); /* bande « calme » (accueil) : turquoise clair très léger */
+  --texte-calme: var(--couleur-bleu-nuit); /* « Souffler » : 8,5 pour 1 sur blanc */
+  --bord-calme: var(--couleur-turquoise-clair);
   --sur-accent: var(--couleur-creme);
   --bordure: var(--couleur-ligne);
   --filet: var(--couleur-separateur);
@@ -163,6 +174,9 @@
     --filet: rgba(251, 243, 232, 0.16);
     --ombre: var(--ombre-givre);
     --focus: 3px solid var(--couleur-vert-tendre);
+    --fond-section-calme: rgba(27, 85, 87, 0.42); /* bleu nuit, par-dessus l'aurore du soir */
+    --texte-calme: var(--couleur-turquoise-clair); /* environ 10 pour 1 sur le verre sombre */
+    --bord-calme: var(--couleur-turquoise);
 
     /* Carte de nuit (relevé sur map-sombre, section 06) */
     --carte-fond: #101c18;
