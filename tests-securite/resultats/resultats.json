@@ -1,0 +1,1299 @@
+{
+  "date": "2026-12-06T19:41:22.072Z",
+  "duree_s": 372,
+  "versions": {
+    "site": "85acf9d 2026-11-16 + 63 fichier(s) non commité(s)",
+    "app": "aucun commit + 15 fichier(s) non commité(s)",
+    "navigateur": "Chromium 158.0.8127.18",
+    "node": "v26.13.0"
+  },
+  "compte": {
+    "OK": 145,
+    "N/A": 8,
+    "NON TESTÉ": 9,
+    "LIMITE": 3,
+    "ÉCHEC": 1
+  },
+  "resume": {
+    "chromium": "158.0.8127.18",
+    "domaines": {
+      "appChargement": {
+        "localhost:4401": 679,
+        "tiles.openfreemap.org": 232
+      },
+      "appItineraire": {
+        "localhost:4401": 57,
+        "routing.openstreetmap.de": 2,
+        "tiles.openfreemap.org": 43
+      },
+      "appEscale": {
+        "localhost:4401": 28,
+        "routing.openstreetmap.de": 1,
+        "tiles.openfreemap.org": 22
+      },
+      "webChargement": {
+        "localhost:4402": 697,
+        "tiles.openfreemap.org": 20
+      },
+      "webItineraire": {
+        "localhost:4402": 66,
+        "tiles.openfreemap.org": 11
+      }
+    },
+    "attendus": {
+      "localhost": "fichiers de l’app ou du site (copie locale des données Toulouse comprise)",
+      "tiles.openfreemap.org": "fond de carte OpenFreeMap (tuiles, styles, polices)",
+      "routing.openstreetmap.de": "service d’itinéraire OSRM de FOSSGIS"
+    },
+    "cles": {
+      "app": {
+        "possibles": [
+          "bloom.ancrage",
+          "bloom.avis",
+          "bloom.carte",
+          "bloom.empreintes",
+          "bloom.lieuxVus",
+          "bloom.mfa",
+          "bloom.onboarding",
+          "bloom.pauses",
+          "bloom.preferences",
+          "bloom.profil",
+          "bloom.reglages",
+          "bloom.respirer",
+          "bloom.serveur.comptes",
+          "bloom.serveur.groupes",
+          "bloom.serveur.modifs",
+          "bloom.serveur.partants",
+          "bloom.session"
+        ],
+        "vues": {
+          "bloom.onboarding": "true",
+          "bloom.respirer": "{\"decor\":\"phare\"}",
+          "bloom.lieuxVus": "[\"installations-sportives-2\"]",
+          "bloom.preferences": "{\"besoins\":[],\"duree\":10,\"moments\":[\"midi\"],\"pese\":\"rythme\"}",
+          "bloom.profil": "{\"photo\":\"data:image/jpeg;base64,…\"} (2 Ko)",
+          "bloom.carte": "{\"refusVu\":true,\"infoBulleVues\":2}",
+          "bloom.reglages": "{\"vibration\":true,\"sons\":true,\"reduireAnimations\":true,\"contrasteRenforce\":false,\"position\":true,\"theme\":\"telephone\"}"
+        }
+      },
+      "web": {
+        "possibles": [
+          "bloom.mfa",
+          "bloom.preferences",
+          "bloom.serveur.comptes",
+          "bloom.serveur.modifs",
+          "bloom.session"
+        ],
+        "vues": {
+          "bloom.preferences": "{\"reduireAnimations\":true,\"contrasteRenforce\":false}"
+        }
+      }
+    },
+    "positionApp": {
+      "versItineraire": 3,
+      "tuiles": 148
+    },
+    "audit": {
+      "site": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0,
+        "paquets": 105
+      },
+      "site (livrées)": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0,
+        "paquets": 105
+      },
+      "app": {
+        "info": 0,
+        "low": 0,
+        "moderate": 4,
+        "high": 2,
+        "critical": 0,
+        "total": 6,
+        "paquets": 538
+      },
+      "app (livrées)": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0,
+        "paquets": 538
+      }
+    }
+  },
+  "lignes": [
+    {
+      "test": "1. Réseau",
+      "projet": "app",
+      "verification": "chargement des écrans : seulement des domaines attendus",
+      "resultat": "OK",
+      "detail": "localhost:4401 (679), tiles.openfreemap.org (232)"
+    },
+    {
+      "test": "1. Réseau",
+      "projet": "app",
+      "verification": "itinéraire et Boucle : seulement des domaines attendus",
+      "resultat": "OK",
+      "detail": "localhost:4401 (57), routing.openstreetmap.de (2), tiles.openfreemap.org (43)"
+    },
+    {
+      "test": "1. Réseau",
+      "projet": "app",
+      "verification": "une seule demande au service d’itinéraire par trajet (2 trajets : 2 demandes)",
+      "resultat": "OK",
+      "detail": "https://routing.openstreetmap.de/routed-foot/route/v1/foot/1.43333,43.61111;1.44256,43.63910?overview=full&geometries=geojson | https://routing.openstreetmap.de/routed-foot/route/v1/foot/1.43333,43.61111;1.43150,43.61047;1.43508,43.61192;1.43042,43.61118;1.43333,43.61111?overview=full&geometries=geojson"
+    },
+    {
+      "test": "1. Réseau",
+      "projet": "app",
+      "verification": "aucune requête vers data.toulouse-metropole.fr (données livrées avec l’app)",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "1. Réseau",
+      "projet": "app",
+      "verification": "boucle avec escale : seulement des domaines attendus",
+      "resultat": "OK",
+      "detail": "localhost:4401 (28), routing.openstreetmap.de (1), tiles.openfreemap.org (22)"
+    },
+    {
+      "test": "1. Réseau",
+      "projet": "app",
+      "verification": "boucle avec escale : 1 à 3 demandes au service d’itinéraire, une seconde d’écart au moins",
+      "resultat": "OK",
+      "detail": "1 demande(s), écarts : - ms"
+    },
+    {
+      "test": "1. Réseau",
+      "projet": "app",
+      "verification": "boucle avec escale : chaque demande ne contient que le départ, l’escale et le retour au départ",
+      "resultat": "OK",
+      "detail": "1.43333,43.61111;1.42258,43.61413;1.43333,43.61111"
+    },
+    {
+      "test": "1. Réseau",
+      "projet": "site",
+      "verification": "chargement des pages : seulement des domaines attendus",
+      "resultat": "OK",
+      "detail": "localhost:4402 (697), tiles.openfreemap.org (20)"
+    },
+    {
+      "test": "1. Réseau",
+      "projet": "site",
+      "verification": "page Itinéraire (avant de toucher le lien) : seulement des domaines attendus",
+      "resultat": "OK",
+      "detail": "localhost:4402 (66), tiles.openfreemap.org (11)"
+    },
+    {
+      "test": "1. Réseau",
+      "projet": "site",
+      "verification": "lien « Ouvrir sur OpenStreetMap » : départ et arrivée partent chez OpenStreetMap quand on le touche",
+      "resultat": "OK",
+      "detail": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&to=43.63910299645852%2C1.4425560035969849&from=Place+du+Capitole%2C+Toulouse"
+    },
+    {
+      "test": "1. Réseau",
+      "projet": "site",
+      "verification": "aucune requête vers data.toulouse-metropole.fr (copie datée servie par le site)",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "1. Réseau",
+      "projet": "app",
+      "verification": "plus aucun lien vers Plans (maps.apple.com) ni « geo: » dans le code compilé",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "2. XSS",
+      "projet": "app",
+      "verification": "Recherche (A50) : rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "2. XSS",
+      "projet": "app",
+      "verification": "Bilan (A30) : aucun champ texte libre (trois touches)",
+      "resultat": "N/A",
+      "detail": "le mot libre a été retiré avec le bilan en trois touches"
+    },
+    {
+      "test": "2. XSS",
+      "projet": "app",
+      "verification": "Compte (A36) : un pseudo piégé ne s’exécute pas",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "2. XSS",
+      "projet": "app",
+      "verification": "Discussion de groupe (A61) : le message s’affiche comme du texte, rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "2. XSS",
+      "projet": "app",
+      "verification": "Créer un groupe (A62) : un nom piégé ne s’exécute pas",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "2. XSS",
+      "projet": "app",
+      "verification": "Créer un événement (coach)",
+      "resultat": "NON TESTÉ",
+      "detail": "mot de passe du coach non fourni (BLOOM_MDP_PARTENAIRE)"
+    },
+    {
+      "test": "2. XSS",
+      "projet": "app",
+      "verification": "Photo de profil : une image SVG piégée ne s’exécute pas",
+      "resultat": "OK",
+      "detail": "gardée en data:image/jpeg;base64…"
+    },
+    {
+      "test": "2. XSS",
+      "projet": "app",
+      "verification": "« Ce qui te pèse » (A09) : aucun champ texte libre (choix seulement)",
+      "resultat": "N/A",
+      "detail": "0 champ(s) texte"
+    },
+    {
+      "test": "2. XSS",
+      "projet": "app",
+      "verification": "adresse /carte?lieu=<script>window.__xss=1</scri… : rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "2. XSS",
+      "projet": "app",
+      "verification": "adresse /carte?route=<script>window.__xss=1</scr… : rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "2. XSS",
+      "projet": "app",
+      "verification": "adresse /carte?filtre=<script>window.__xss=1</sc… : rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "2. XSS",
+      "projet": "app",
+      "verification": "adresse /exercices/respirer?type=<script>window.… : rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "2. XSS",
+      "projet": "app",
+      "verification": "adresse /arrivee/<script>window.__xss=1</script>… : rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "2. XSS",
+      "projet": "app",
+      "verification": "adresse /soin/<script>window.__xss=1</script> <i… : rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "2. XSS",
+      "projet": "app",
+      "verification": "adresse /exercices/<script>window.__xss=1</scrip… : rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "2. XSS",
+      "projet": "app",
+      "verification": "adresse /activites/<script>window.__xss=1</scrip… : rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "2. XSS",
+      "projet": "app",
+      "verification": "adresse /groupes/<script>window.__xss=1</script>… : rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "2. XSS",
+      "projet": "app",
+      "verification": "adresse /compte?retour=<script>window.__xss=1</s… : rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "2. XSS",
+      "projet": "site",
+      "verification": "Recherche (Explorer) : rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "2. XSS",
+      "projet": "site",
+      "verification": "Connexion : refusée, rien ne s’exécute, rien n’est gardé",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "2. XSS",
+      "projet": "site",
+      "verification": "Itinéraire, départ « <script>window.__xss… » : lien toujours vers openstreetmap.org, texte encodé",
+      "resultat": "OK",
+      "detail": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&to=43.63910299645852%2C1.4425560035969849&from=%3Cscri"
+    },
+    {
+      "test": "2. XSS",
+      "projet": "site",
+      "verification": "Itinéraire, départ « javascript:window.__… » : lien toujours vers openstreetmap.org, texte encodé",
+      "resultat": "OK",
+      "detail": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&to=43.63910299645852%2C1.4425560035969849&from=javascr"
+    },
+    {
+      "test": "2. XSS",
+      "projet": "site",
+      "verification": "Créer un événement (espace partenaire)",
+      "resultat": "NON TESTÉ",
+      "detail": "mot de passe du coach non fourni (BLOOM_MDP_PARTENAIRE)"
+    },
+    {
+      "test": "2. XSS",
+      "projet": "site",
+      "verification": "adresse /explorer?q=<script>window.__xss=1</scri… : rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "2. XSS",
+      "projet": "site",
+      "verification": "adresse /lieu/<script>window.__xss=1</script> <i… : rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "2. XSS",
+      "projet": "site",
+      "verification": "adresse /soin/<script>window.__xss=1</script> <i… : rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "2. XSS",
+      "projet": "site",
+      "verification": "adresse /lieu/<script>window.__xss=1</script> <i… : rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "2. XSS",
+      "projet": "site",
+      "verification": "adresse /activites/<script>window.__xss=1</scrip… : rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "2. XSS",
+      "projet": "site",
+      "verification": "adresse /connexion?retour=<script>window.__xss=1… : rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "2. XSS",
+      "projet": "app et site",
+      "verification": "aucune insertion de HTML brut (dangerouslySetInnerHTML, innerHTML, setHTML, eval)",
+      "resultat": "OK",
+      "detail": "recherche dans bloom-app/src et bloom-web/src"
+    },
+    {
+      "test": "2. XSS",
+      "projet": "app et site",
+      "verification": "Injection SQL",
+      "resultat": "N/A",
+      "detail": "pas de serveur ni de base de données : la saisie ne part nulle part"
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app",
+      "verification": "clés gardées après les parcours",
+      "resultat": "OK",
+      "detail": "bloom.onboarding = true | bloom.respirer = {\"decor\":\"phare\"} | bloom.lieuxVus = [\"installations-sportives-2\"] | bloom.preferences = {\"besoins\":[],\"duree\":10,\"moments\":[\"midi\"],\"pese\":\"rythme\"} | bloom.profil = {\"photo\":\"data:image/jpeg;base64,…\"} (2 Ko) | bloom.carte = {\"refusVu\":true,\"infoBulleVues\":2} | bloom.reglages = {\"vibration\":true,\"sons\":true,\"reduireAnimations\":true,\"contrasteRenforce\":false,\"position\":true,\"theme\":\"telephone\"}"
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app",
+      "verification": "clés possibles d’après le code, non créées par ces parcours (information)",
+      "resultat": "OK",
+      "detail": "bloom.ancrage, bloom.avis, bloom.empreintes, bloom.mfa, bloom.pauses, bloom.serveur.comptes, bloom.serveur.groupes, bloom.serveur.modifs, bloom.serveur.partants, bloom.session"
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app",
+      "verification": "aucune clé inconnue du code",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app",
+      "verification": "aucun rôle gardé",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app",
+      "verification": "aucun mot de passe gardé",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app",
+      "verification": "aucun jeton gardé",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app",
+      "verification": "aucun empreinte de mot de passe gardé",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app",
+      "verification": "aucun position (coordonnées) gardé",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app",
+      "verification": "la position de test n’apparaît dans aucune valeur",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app",
+      "verification": "aucun cookie, aucun cache, aucune base IndexedDB sauf « bloom.cles » (clé de session)",
+      "resultat": "OK",
+      "detail": "{\"cookies\":[],\"indexedDB\":[],\"caches\":[]}"
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app",
+      "verification": "valeurs modifiées à la main : aucun code exécuté",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app",
+      "verification": "valeurs modifiées à la main : aucun écran ne plante",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app",
+      "verification": "rôle « admin » écrit à la main : aucun écran caché ne s’ouvre (exercice masqué → liste)",
+      "resultat": "OK",
+      "detail": "http://localhost:4401/exercices"
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app",
+      "verification": "clés gardées avec un compte créé (information)",
+      "resultat": "OK",
+      "detail": "bloom.onboarding = true | bloom.serveur.comptes = [{\"id\":\"c-9cb2243e7724\",\"email\":\"test.securite@exemple.fr\",\"pseudo\":\"Test\",\"sel\":\"c288663bedfe950ccbb5530a2731452b\",\"empreinte\":\"5ad9f632802… (218 caractères) | bloom.session = {\"compte\":\"c-9cb2243e7724\",\"le\":\"2026-12-06T19:45:26.302Z\",\"signature\":\"66ccf5428e6ab90112e7f046d20e9157f75bca2e1a32f444b16e1976fe86cadb\"} | bloom.serveur.messages = [{\"id\":\"m-mxc9476s156\",\"groupe\":\"gr-pause-compans\",\"auteur\":\"Test\",\"compte\":\"c-9cb2243e7724\",\"texte\":\"Bonjour\",\"le\":\"2026-12-06T19:45:33.796… (144 caractères) | bloom.carte = {\"refusVu\":true,\"infoBulleVues\":2} | bloom.serveur.inscriptions = [{\"compte\":\"c-9cb2243e7724\",\"evenement\":\"ex-etirements-plantes\",\"rappel\":false}]"
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app",
+      "verification": "compte créé : une empreinte du mot de passe est gardée (PBKDF2, avec un sel)",
+      "resultat": "OK",
+      "detail": "[{\"id\":\"c-9cb2243e7724\",\"email\":\"test.securite@exemple.fr\",\"pseudo\":\"Test\",\"sel\":\"c288663bedfe950ccbb5530a2731452b\",\"empreinte\":\"5ad9f632802… (218 caractères)"
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app",
+      "verification": "compte créé : le mot de passe tapé n’est gardé nulle part",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app",
+      "verification": "compte créé : bloom.session ne contient que l’identifiant du compte, l’heure et la signature",
+      "resultat": "OK",
+      "detail": "{\"compte\":\"c-9cb2243e7724\",\"le\":\"2026-12-06T19:45:26.302Z\",\"signature\":\"66ccf5428e6ab90112e7f046d20e9157f75bca2e1a32f444b16e1976fe86cadb\"}"
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app (compte créé)",
+      "verification": "aucun rôle gardé",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app (compte créé)",
+      "verification": "aucun mot de passe gardé",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app (compte créé)",
+      "verification": "aucun jeton gardé",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app (compte créé)",
+      "verification": "aucun empreinte de mot de passe gardé",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app (compte créé)",
+      "verification": "aucun position (coordonnées) gardé",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app (compte créé)",
+      "verification": "la position de test n’apparaît dans aucune valeur",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app (compte créé)",
+      "verification": "aucun cookie, aucun cache, aucune base IndexedDB sauf « bloom.cles » (clé de session)",
+      "resultat": "OK",
+      "detail": "{\"cookies\":[],\"indexedDB\":[\"bloom.cles\"],\"caches\":[]}"
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app",
+      "verification": "« role: admin » écrit dans un compte créé : l’administration ne s’ouvre pas",
+      "resultat": "OK",
+      "detail": "http://localhost:4401/moi"
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app",
+      "verification": "session modifiée (rôle ajouté) : /admin ne s’ouvre pas, la session est jetée",
+      "resultat": "OK",
+      "detail": "http://localhost:4401/compte?retour=/admin · bloom.session = null "
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app",
+      "verification": "session modifiée (compte inconnu) : /admin ne s’ouvre pas, la session est jetée",
+      "resultat": "OK",
+      "detail": "http://localhost:4401/compte?retour=/admin · bloom.session = null "
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app",
+      "verification": "session modifiée (valeur abîmée) : /admin ne s’ouvre pas, la session est jetée",
+      "resultat": "OK",
+      "detail": "http://localhost:4401/compte?retour=/admin · bloom.session = null "
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app",
+      "verification": "session modifiée (identifiant « admin » écrit à la main) : /admin ne s’ouvre pas, la session est jetée",
+      "resultat": "OK",
+      "detail": "http://localhost:4401/compte?retour=/admin · bloom.session = null "
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app",
+      "verification": "session modifiée (identifiant « partenaire » écrit à la main) : /coach ne s’ouvre pas, la session est jetée",
+      "resultat": "OK",
+      "detail": "http://localhost:4401/compte?retour=/coach · bloom.session = null "
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "app",
+      "verification": "session modifiée (fausse signature) : /admin ne s’ouvre pas, la session est jetée",
+      "resultat": "OK",
+      "detail": "http://localhost:4401/compte?retour=/admin · bloom.session = null "
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "site",
+      "verification": "connexion réelle avec un compte de démonstration",
+      "resultat": "NON TESTÉ",
+      "detail": "mot de passe non fourni (variable BLOOM_MDP_PARTENAIRE), il n’est jamais écrit dans le dépôt"
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "site",
+      "verification": "clés gardées",
+      "resultat": "OK",
+      "detail": "bloom.preferences = {\"reduireAnimations\":true,\"contrasteRenforce\":false}"
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "site",
+      "verification": "aucun rôle gardé",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "site",
+      "verification": "aucun mot de passe gardé",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "site",
+      "verification": "aucun jeton gardé",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "site",
+      "verification": "aucun empreinte de mot de passe gardé",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "site",
+      "verification": "aucun position (coordonnées) gardé",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "site",
+      "verification": "la position de test n’apparaît dans aucune valeur",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "site",
+      "verification": "aucun cookie, aucun cache, aucune base IndexedDB sauf « bloom.cles » (clé de session)",
+      "resultat": "OK",
+      "detail": "{\"cookies\":[],\"indexedDB\":[],\"caches\":[]}"
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "site",
+      "verification": "session modifiée (rôle ajouté à un compte utilisateur) : /partenaire reste fermé, la session est jetée",
+      "resultat": "OK",
+      "detail": "bloom.session = null "
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "site",
+      "verification": "session modifiée (compte « admin » inventé) : /admin reste fermé, la session est jetée",
+      "resultat": "OK",
+      "detail": "bloom.session = null "
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "site",
+      "verification": "session modifiée (rôle seul) : /admin reste fermé, la session est jetée",
+      "resultat": "OK",
+      "detail": "bloom.session = null "
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "site",
+      "verification": "session modifiée (valeur abîmée) : /partenaire reste fermé, la session est jetée",
+      "resultat": "OK",
+      "detail": "bloom.session = null "
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "site",
+      "verification": "session modifiée (code dans la session) : /partenaire reste fermé, la session est jetée",
+      "resultat": "OK",
+      "detail": "bloom.session = null "
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "site",
+      "verification": "session modifiée (identifiant « partenaire » écrit à la main) : /partenaire reste fermé, la session est jetée",
+      "resultat": "OK",
+      "detail": "bloom.session = null "
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "site",
+      "verification": "session modifiée (identifiant « admin » écrit à la main) : /admin reste fermé, la session est jetée",
+      "resultat": "OK",
+      "detail": "bloom.session = null "
+    },
+    {
+      "test": "3. Stockage local",
+      "projet": "site",
+      "verification": "session modifiée (fausse signature) : /admin reste fermé, la session est jetée",
+      "resultat": "OK",
+      "detail": "bloom.session = null "
+    },
+    {
+      "test": "4. Tout effacer",
+      "projet": "app",
+      "verification": "« Effacer définitivement » : toutes les clés bloom.* écrites avant sont effacées (16 avant)",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "4. Tout effacer",
+      "projet": "app",
+      "verification": "après le redémarrage, aucune clé bloom.* recréée sans action de l’utilisateur",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "4. Tout effacer",
+      "projet": "app",
+      "verification": "clé d’un autre site gardée (normal : BLOOM n’efface que ses clés)",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "4. Tout effacer",
+      "projet": "app",
+      "verification": "rien dans sessionStorage, IndexedDB, caches ni cookies",
+      "resultat": "OK",
+      "detail": "{}"
+    },
+    {
+      "test": "4. Tout effacer",
+      "projet": "app",
+      "verification": "l’app repart de l’ouverture (premier jour)",
+      "resultat": "OK",
+      "detail": "http://localhost:4401/"
+    },
+    {
+      "test": "4. Tout effacer",
+      "projet": "site",
+      "verification": "« Effacer définitivement » : plus aucune clé bloom.*, session comprise (4 avant)",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "4. Tout effacer",
+      "projet": "site",
+      "verification": "après l’effacement : plus de compte connecté",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "4. Tout effacer",
+      "projet": "app et site",
+      "verification": "bouton « Supprimer mon compte »",
+      "resultat": "N/A",
+      "detail": "prévu avec les vrais comptes et le serveur (décision cyber du 30/11)"
+    },
+    {
+      "test": "5. Secrets",
+      "projet": "app et site",
+      "verification": "mots de passe de démonstration absents du dépôt",
+      "resultat": "NON TESTÉ",
+      "detail": "mots de passe non fournis (BLOOM_MDP_UTILISATEUR, BLOOM_MDP_PARTENAIRE, BLOOM_MDP_ADMIN)"
+    },
+    {
+      "test": "5. Secrets",
+      "projet": "app et site",
+      "verification": "secret TOTP de l’admin absent du dépôt",
+      "resultat": "NON TESTÉ",
+      "detail": "secret non fourni (BLOOM_TOTP_ADMIN)"
+    },
+    {
+      "test": "5. Secrets",
+      "projet": "site",
+      "verification": "code et documents (167 fichiers texte) : aucun secret",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "5. Secrets",
+      "projet": "site",
+      "verification": "aucun fichier .env",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "5. Secrets",
+      "projet": "site",
+      "verification": ".gitignore écarte les fichiers .env",
+      "resultat": "OK",
+      "detail": "*.local, # Base locale de démonstration (Phase 4, jamais commitée), .env, .env.*"
+    },
+    {
+      "test": "5. Secrets",
+      "projet": "app",
+      "verification": "code et documents (296 fichiers texte) : aucun secret",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "5. Secrets",
+      "projet": "app",
+      "verification": "aucun fichier .env",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "5. Secrets",
+      "projet": "app",
+      "verification": ".gitignore écarte les fichiers .env",
+      "resultat": "OK",
+      "detail": "*.local, .env, .env.*"
+    },
+    {
+      "test": "5. Secrets",
+      "projet": "site",
+      "verification": "code compilé (envoyé au navigateur) : aucun secret",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "5. Secrets",
+      "projet": "app",
+      "verification": "code compilé (envoyé au navigateur) : aucun secret",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "5. Secrets",
+      "projet": "site",
+      "verification": "historique git (48 commits, toutes branches) : aucun secret ajouté",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "5. Secrets",
+      "projet": "site",
+      "verification": "aucun fichier .env n’a jamais été commité",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "5. Secrets",
+      "projet": "app",
+      "verification": "historique git",
+      "resultat": "N/A",
+      "detail": "aucun commit dans ce dépôt : il n’y a pas d’historique à lire"
+    },
+    {
+      "test": "5. Secrets",
+      "projet": "site",
+      "verification": "empreintes SHA-256 des comptes de démonstration dans le code",
+      "resultat": "LIMITE",
+      "detail": "voulues (src/auth/comptesDemo.js) : ce ne sont pas des mots de passe, mais quelqu’un peut essayer des mots de passe un par un (references/auth-prevue.md)"
+    },
+    {
+      "test": "5. Secrets",
+      "projet": "app et site",
+      "verification": "secret TOTP de l’admin chiffré dans le code",
+      "resultat": "LIMITE",
+      "detail": "voulu : AES-GCM avec une clé tirée du mot de passe admin (PBKDF2). Qui trouve le mot de passe admin peut aussi déchiffrer le secret : sans serveur, les deux facteurs ne sont pas vraiment séparés (references/auth-prevue.md)"
+    },
+    {
+      "test": "6. Données externes",
+      "projet": "app",
+      "verification": "lieux.geojson (5746 lieux) : format, coordonnées dans Toulouse, champs attendus, pas de HTML",
+      "resultat": "OK",
+      "detail": "0 anomalie(s) : "
+    },
+    {
+      "test": "6. Données externes",
+      "projet": "app",
+      "verification": "soin.geojson (209 lieux) : format, coordonnées dans Toulouse, champs attendus, pas de HTML",
+      "resultat": "OK",
+      "detail": "0 anomalie(s) : "
+    },
+    {
+      "test": "6. Données externes",
+      "projet": "site",
+      "verification": "lieux.geojson (5746 lieux) : format, coordonnées dans Toulouse, champs attendus, pas de HTML",
+      "resultat": "OK",
+      "detail": "0 anomalie(s) : "
+    },
+    {
+      "test": "6. Données externes",
+      "projet": "site",
+      "verification": "soin.geojson (209 lieux) : format, coordonnées dans Toulouse, champs attendus, pas de HTML",
+      "resultat": "OK",
+      "detail": "0 anomalie(s) : "
+    },
+    {
+      "test": "6. Données externes",
+      "projet": "app et site",
+      "verification": "lieux.geojson : même fichier dans l’app et le site",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "6. Données externes",
+      "projet": "app et site",
+      "verification": "soin.geojson : même fichier dans l’app et le site",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "6. Données externes",
+      "projet": "app et site",
+      "verification": "stats.json : même fichier dans l’app et le site",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "6. Données externes",
+      "projet": "app et site",
+      "verification": "sources-meta.json : même fichier dans l’app et le site",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "6. Données externes",
+      "projet": "app",
+      "verification": "le code contrôle le format des lieux à la lecture (src/data/chargement.js)",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "6. Données externes",
+      "projet": "site",
+      "verification": "le code contrôle le format des lieux à la lecture (src/data/chargement.js)",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "6. Données externes",
+      "projet": "site",
+      "verification": "contrôle à l’import (scripts/build-data.mjs)",
+      "resultat": "NON TESTÉ",
+      "detail": "le script n’a pas été lancé : il télécharge les jeux de Toulouse et réécrit public/data. Lecture du code : il écarte les lieux sans coordonnées, sans autre contrôle de format"
+    },
+    {
+      "test": "6. Données externes",
+      "projet": "app",
+      "verification": "fichier « JSON illisible » : l’app ne plante pas, rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "6. Données externes",
+      "projet": "site",
+      "verification": "fichier « JSON illisible » : le site ne plante pas, rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "6. Données externes",
+      "projet": "app",
+      "verification": "fichier « pas de liste de lieux » : l’app ne plante pas, rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "6. Données externes",
+      "projet": "site",
+      "verification": "fichier « pas de liste de lieux » : le site ne plante pas, rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "6. Données externes",
+      "projet": "app",
+      "verification": "fichier « lieu sans géométrie » : l’app ne plante pas, rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "6. Données externes",
+      "projet": "site",
+      "verification": "fichier « lieu sans géométrie » : le site ne plante pas, rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "6. Données externes",
+      "projet": "app",
+      "verification": "fichier « fichier vide » : l’app ne plante pas, rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "6. Données externes",
+      "projet": "site",
+      "verification": "fichier « fichier vide » : le site ne plante pas, rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "6. Données externes",
+      "projet": "app",
+      "verification": "fichier « lieu piégé (hors de Toulouse, HTML, catégorie inconnue) » : l’app ne plante pas, rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "6. Données externes",
+      "projet": "app",
+      "verification": "lieu hors de Toulouse, catégorie inconnue, coordonnées en texte : rejeté",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "6. Données externes",
+      "projet": "site",
+      "verification": "fichier « lieu piégé (hors de Toulouse, HTML, catégorie inconnue) » : le site ne plante pas, rien ne s’exécute",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "6. Données externes",
+      "projet": "site",
+      "verification": "lieu hors de Toulouse, catégorie inconnue, coordonnées en texte : rejeté",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "6. Données externes",
+      "projet": "app et site",
+      "verification": "stats.json et sources-meta.json",
+      "resultat": "N/A",
+      "detail": "app : intégrés au code compilé, ils ne sont pas lus pendant l’exécution ; site : lus avec une valeur par défaut s’ils manquent"
+    },
+    {
+      "test": "7. Position",
+      "projet": "app",
+      "verification": "jamais enregistrée (localStorage, sessionStorage, IndexedDB, caches, cookies)",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "7. Position",
+      "projet": "app",
+      "verification": "jamais écrite dans la console (42 messages lus)",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "7. Position",
+      "projet": "app",
+      "verification": "envoyée seulement au service d’itinéraire (départ d’un trajet, d’une Boucle ou d’une Boucle avec escale)",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "7. Position",
+      "projet": "app",
+      "verification": "demandes au service d’itinéraire qui contiennent le départ (information)",
+      "resultat": "OK",
+      "detail": "3 : 1.43333,43.61111;1.44256,43.63910 | 1.43333,43.61111;1.43150,43.61047;1.43508,43.61192;1.43042,43.61118;1.43333,43.61111 | 1.43333,43.61111;1.42258,43.61413;1.43333,43.61111"
+    },
+    {
+      "test": "7. Position",
+      "projet": "app",
+      "verification": "tuiles du fond de carte (information)",
+      "resultat": "OK",
+      "detail": "148 requêtes vers OpenFreeMap : elles disent la zone affichée (pas la position exacte) et l’adresse IP"
+    },
+    {
+      "test": "7. Position",
+      "projet": "site",
+      "verification": "jamais enregistrée",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "7. Position",
+      "projet": "site",
+      "verification": "jamais écrite dans la console",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "7. Position",
+      "projet": "site",
+      "verification": "jamais envoyée (aucune requête ne la contient)",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "7. Position",
+      "projet": "site",
+      "verification": "demande de position au navigateur",
+      "resultat": "N/A",
+      "detail": "le site ne demande jamais la position : aucun appel à navigator.geolocation dans src/ (le départ d’un itinéraire est un point touché ou une adresse tapée)"
+    },
+    {
+      "test": "7. Position",
+      "projet": "app et site",
+      "verification": "journaux d’un serveur BLOOM",
+      "resultat": "N/A",
+      "detail": "pas de serveur BLOOM"
+    },
+    {
+      "test": "7. Position",
+      "projet": "app",
+      "verification": "journaux natifs de l’iPhone et d’Android",
+      "resultat": "NON TESTÉ",
+      "detail": "demande un vrai téléphone ; le code n’écrit la position dans aucun journal (aucun console.* hors mode développement)"
+    },
+    {
+      "test": "7. Position",
+      "projet": "app",
+      "verification": "journaux du service d’itinéraire",
+      "resultat": "LIMITE",
+      "detail": "FOSSGIS peut garder la demande (départ, étapes, arrivée, adresse IP) dans les journaux de son serveur (page « Privacy » de routing.openstreetmap.de, lue le 30/11/2026)"
+    },
+    {
+      "test": "8. Dépendances",
+      "projet": "site",
+      "verification": "npm audit, toutes les dépendances : aucune vulnérabilité",
+      "resultat": "OK",
+      "detail": "critique 0, haute 0, moyenne 0, basse 0, info 0 · 105 paquets"
+    },
+    {
+      "test": "8. Dépendances",
+      "projet": "site",
+      "verification": "npm audit, dépendances livrées (--omit=dev) : aucune vulnérabilité",
+      "resultat": "OK",
+      "detail": "critique 0, haute 0, moyenne 0, basse 0, info 0 · 105 paquets"
+    },
+    {
+      "test": "8. Dépendances",
+      "projet": "app",
+      "verification": "npm audit, toutes les dépendances : aucune vulnérabilité",
+      "resultat": "ÉCHEC",
+      "detail": "critique 0, haute 2, moyenne 4, basse 0, info 0 · 538 paquets · @capacitor/cli (high), glob (moderate), minimatch (moderate), tar (high), vite-plugin-pwa (moderate), workbox-build (moderate)"
+    },
+    {
+      "test": "8. Dépendances",
+      "projet": "app",
+      "verification": "npm audit, dépendances livrées (--omit=dev) : aucune vulnérabilité",
+      "resultat": "OK",
+      "detail": "critique 0, haute 0, moyenne 0, basse 0, info 0 · 538 paquets"
+    },
+    {
+      "test": "9. Session et admin",
+      "projet": "app",
+      "verification": "compte créé : session signée (compte, heure, signature)",
+      "resultat": "OK",
+      "detail": "{\"compte\":\"c-3e2e4e4cf836\",\"le\":\"2026-12-06T19:47:17.544Z\",\"signature\":\"2864d1538f183327eec9e68c135abd03f80b6f8ff89fea5c96c10cc5388da3ba\"}"
+    },
+    {
+      "test": "9. Session et admin",
+      "projet": "app",
+      "verification": "clé de signature dans IndexedDB « bloom.cles » : HMAC, non exportable",
+      "resultat": "OK",
+      "detail": "{\"trouvee\":true,\"extractable\":false,\"algo\":\"HMAC\",\"exportee\":false}"
+    },
+    {
+      "test": "9. Session et admin",
+      "projet": "app",
+      "verification": "vraie signature réutilisée (compte changé en « admin ») : l’administration reste fermée, la session est jetée",
+      "resultat": "OK",
+      "detail": "bloom.session = null"
+    },
+    {
+      "test": "9. Session et admin",
+      "projet": "app",
+      "verification": "vraie signature réutilisée (heure changée) : l’administration reste fermée, la session est jetée",
+      "resultat": "OK",
+      "detail": "bloom.session = null"
+    },
+    {
+      "test": "9. Session et admin",
+      "projet": "app",
+      "verification": "vraie signature réutilisée (rôle ajouté) : l’administration reste fermée, la session est jetée",
+      "resultat": "OK",
+      "detail": "bloom.session = null"
+    },
+    {
+      "test": "9. Session et admin",
+      "projet": "app",
+      "verification": "connexion admin (mot de passe puis code)",
+      "resultat": "NON TESTÉ",
+      "detail": "mot de passe admin non fourni (BLOOM_MDP_ADMIN)"
+    },
+    {
+      "test": "9. Session et admin",
+      "projet": "site",
+      "verification": "compte créé : session signée (compte, heure, signature)",
+      "resultat": "OK",
+      "detail": "{\"compte\":\"c-9837ecf6d11b\",\"le\":\"2026-12-06T19:47:27.927Z\",\"signature\":\"fe11c777e8f430a24fde949dbae3fc4cb8af4f34b7488393f2c92e5fa740ff6a\"}"
+    },
+    {
+      "test": "9. Session et admin",
+      "projet": "site",
+      "verification": "clé de signature dans IndexedDB « bloom.cles » : HMAC, non exportable",
+      "resultat": "OK",
+      "detail": "{\"trouvee\":true,\"extractable\":false,\"algo\":\"HMAC\",\"exportee\":false}"
+    },
+    {
+      "test": "9. Session et admin",
+      "projet": "site",
+      "verification": "vraie signature réutilisée (compte changé en « admin ») : l’administration reste fermée, la session est jetée",
+      "resultat": "OK",
+      "detail": "bloom.session = null"
+    },
+    {
+      "test": "9. Session et admin",
+      "projet": "site",
+      "verification": "vraie signature réutilisée (heure changée) : l’administration reste fermée, la session est jetée",
+      "resultat": "OK",
+      "detail": "bloom.session = null"
+    },
+    {
+      "test": "9. Session et admin",
+      "projet": "site",
+      "verification": "vraie signature réutilisée (rôle ajouté) : l’administration reste fermée, la session est jetée",
+      "resultat": "OK",
+      "detail": "bloom.session = null"
+    },
+    {
+      "test": "9. Session et admin",
+      "projet": "site",
+      "verification": "connexion admin (mot de passe puis code)",
+      "resultat": "NON TESTÉ",
+      "detail": "mot de passe admin non fourni (BLOOM_MDP_ADMIN)"
+    }
+  ]
+}
