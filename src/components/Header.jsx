@@ -6,6 +6,7 @@ import { Wordmark } from './Logo.jsx';
 import Icone from './Icone.jsx';
 import Vague from './Vague.jsx';
 import { useReglagesEntete } from './EnteteContext.jsx';
+import { useAuth } from '../auth/useAuth.js';
 
 // En-tête V5. Desktop (W01–W24) : logo, 6 onglets, puis « Paramètres et données »
 // et « Télécharger l'app » à droite. Mobile (M00–M17) : logo (ou ←) et bouton ☰
@@ -123,6 +124,7 @@ export default function Header() {
 // Menu plein écran du web mobile (M00). ✕ referme, Échap aussi.
 function MenuMobile({ pathname, onFermer, onChoisir }) {
   const boutonFermer = useRef(null);
+  const { compte } = useAuth();
 
   useEffect(() => {
     boutonFermer.current?.focus();
@@ -179,6 +181,11 @@ function MenuMobile({ pathname, onFermer, onChoisir }) {
         <Link to="/partenaire" className="menu-mobile__lien menu-mobile__lien--petit" onClick={onChoisir}>
           Espace partenaire
         </Link>
+        {compte?.role === 'admin' ? (
+          <Link to="/admin" className="menu-mobile__lien menu-mobile__lien--petit" onClick={onChoisir}>
+            Espace admin
+          </Link>
+        ) : null}
       </nav>
     </div>
   );

@@ -15,20 +15,25 @@ import { DataProvider } from './data/DataContext.jsx';
 import { AuthProvider } from './auth/AuthContext.jsx';
 import { EnteteProvider } from './components/EnteteContext.jsx';
 import { appliquerAccessibilite, lirePreferences } from './lib/preferences.js';
+import { preparerSession } from './auth/session.js';
 
 // Réglages d'accessibilité mémorisés sur cet appareil (Paramètres et données).
 appliquerAccessibilite(lirePreferences());
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <BrowserRouter>
-      <AuthProvider>
-        <DataProvider>
-          <EnteteProvider>
-            <App />
-          </EnteteProvider>
-        </DataProvider>
-      </AuthProvider>
-    </BrowserRouter>
-  </StrictMode>,
-);
+// La signature de la session gardée est vérifiée avant d'afficher le site
+// (quelques millisecondes) : une session écrite à la main est jetée.
+preparerSession().finally(() => {
+  createRoot(document.getElementById('root')).render(
+    <StrictMode>
+      <BrowserRouter>
+        <AuthProvider>
+          <DataProvider>
+            <EnteteProvider>
+              <App />
+            </EnteteProvider>
+          </DataProvider>
+        </AuthProvider>
+      </BrowserRouter>
+    </StrictMode>,
+  );
+});

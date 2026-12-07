@@ -102,7 +102,7 @@
   .parametres__titre {
     font: var(--texte-titre-l);
   }
-  /* M08 : « Supprimer mon compte » en bas d'écran */
+  /* M08 : « Effacer mes données de cet appareil » en bas d'écran (« Supprimer mon compte » dans la maquette) */
   .parametres__supprimer-mobile {
     position: fixed;
     right: 16px;

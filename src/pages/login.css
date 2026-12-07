@@ -18,9 +18,15 @@
 .connexion__intro {
   color: var(--texte-doux);
 }
-.connexion__erreur {
+/* Message sous les champs (erreur, création de compte) ou « Tu es connecté… » */
+.connexion__message {
   font: var(--texte-petit-fort);
   color: var(--texte);
+}
+.connexion__note {
+  margin-top: -8px;
+  font: var(--texte-petit);
+  color: var(--texte-doux);
 }
 .connexion__actions {
   display: flex;

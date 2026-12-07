@@ -124,6 +124,12 @@ button {
   background: transparent;
   color: var(--texte-accent);
 }
+/* Bouton plus discret (actions des listes des espaces partenaire et admin) */
+.bouton--petit {
+  min-height: var(--cible-min);
+  padding: 8px 16px;
+  font: var(--texte-petit-fort);
+}
 .bouton:disabled {
   opacity: 0.55;
   cursor: not-allowed;
@@ -188,6 +194,12 @@ button {
   background: var(--fond-accent);
   border-color: var(--fond-accent);
   color: var(--sur-accent);
+}
+
+/* Variante sans ombre (filtres d'Activités et de l'espace admin) */
+.bulle--petite {
+  padding: 0 14px;
+  box-shadow: none;
 }
 
 /* ---------- Étiquette ---------- */
@@ -281,6 +293,21 @@ button {
 .bloc-liste .ligne {
   border-radius: 0;
   background: transparent;
+}
+
+/* ---------- Mention discrète « Exemple » ----------
+   Sur tout ce qui est inventé pour la démonstration (événements, groupes,
+   messages), jamais sur ce qu'une personne crée. */
+.mention-exemple {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-pilule);
+  font: var(--texte-libelle);
+  color: var(--texte-doux);
+  white-space: nowrap;
 }
 
 /* ---------- Carte givrée (verre dépoli) ---------- */

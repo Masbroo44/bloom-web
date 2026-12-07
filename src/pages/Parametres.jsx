@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import Icone from '../components/Icone.jsx';
 import Reglage from '../components/Reglage.jsx';
 import { useEntete } from '../components/EnteteContext.jsx';
-import { useAuth } from '../auth/AuthContext.jsx';
+import { useAuth } from '../auth/useAuth.js';
 import {
   effacerDonneesLocales,
   ecrirePreferences,
@@ -13,9 +13,10 @@ import {
 import './parametres.css';
 
 // Paramètres et données V5 : W08/M08 (accueil), W14/M14 (compte et
-// notifications), W15/M15 (mes données), W16/M16 (supprimer mon compte).
-// Interface seule : aucun compte réel, rien n'est envoyé. Les réglages sont
-// mémorisés sur cet appareil.
+// notifications), W15/M15 (mes données), W16/M16 (effacer mes données).
+// Rien n'est envoyé. Tout ce que le site garde reste dans ce navigateur :
+// réglages, session, comptes créés, inscriptions, événements, messages et
+// signalements (voir auth/comptesDemo.js et demo/serveur.js).
 
 // Réglages partagés par les pages : lus une fois, enregistrés à chaque bascule.
 function usePreferences() {
@@ -28,7 +29,7 @@ function usePreferences() {
   return [prefs, changer];
 }
 
-// Ligne de liste avec pastille d'icône (lien ou bouton).
+// Ligne de liste avec pastille d'icône (lien, bouton, ou simple information).
 function LigneIcone({ to, onClick, icone, titre, texte, chevron = true }) {
   const contenu = (
     <>
@@ -42,6 +43,7 @@ function LigneIcone({ to, onClick, icone, titre, texte, chevron = true }) {
       {chevron ? <Icone nom="chevron" className="ligne__chevron" /> : null}
     </>
   );
+  if (!to && !onClick) return <div className="ligne">{contenu}</div>;
   return to ? (
     <Link to={to} className="ligne">
       {contenu}
@@ -53,60 +55,69 @@ function LigneIcone({ to, onClick, icone, titre, texte, chevron = true }) {
   );
 }
 
-const CONSERVATION_DESKTOP =
-  'Compte inactif supprimé après 2 ans (e-mail 30 jours avant). Inscriptions effacées 3 mois après l’activité. Se soigner : rien n’est enregistré. Position : jamais envoyée.';
-const CONSERVATION_MOBILE =
-  'Compte inactif supprimé après 2 ans (e-mail 30 jours avant). Inscriptions effacées 3 mois après. Se soigner : rien n’est enregistré.';
+// Ce que le site garde vraiment, dans ce navigateur. Pas de mesure d'audience
+// (voir lib/preferences.js).
+const GARDE =
+  'Tes réglages, ta session, les comptes créés ici, tes inscriptions, les événements publiés, les messages des groupes et les signalements restent dans ce navigateur jusqu’à ce que tu les effaces.';
+const CONSERVATION_DESKTOP = `${GARDE} Aucune mesure d’audience. Se soigner : rien n’est enregistré. Position : jamais envoyée.`;
+const CONSERVATION_MOBILE = `${GARDE} Aucune mesure d’audience. Se soigner : rien n’est enregistré.`;
+const PAS_DE_COMPTE = 'Aucun compte connecté sur cet appareil';
+// « Compte de démonstration · Exemple · Camille » ou « Compte créé dans ce navigateur · Léa »
+function texteCompte(compte) {
+  if (!compte) return PAS_DE_COMPTE;
+  if (!compte.demo) return `Compte créé dans ce navigateur · ${compte.nom}`;
+  return `Compte de démonstration · ${compte.exemple ? 'Exemple · ' : ''}${compte.nom}`;
+}
+
+// L'espace d'un compte coach ou admin, s'il en a un
+const ESPACES = {
+  partenaire: { to: '/partenaire', icone: 'calendrier', titre: 'Espace partenaire', texte: 'Publier et gérer tes événements' },
+  admin: { to: '/admin', icone: 'bouclier', titre: 'Espace admin', texte: 'Événements, comptes et signalements' },
+};
 
 // ---------- W08 / M08 ----------
+// Retirés de la maquette, car faux pour le site : les statistiques Matomo et la
+// ligne « Mes avis » (on ne peut laisser aucun avis). « Supprimer mon compte »
+// devient « Effacer mes données de cet appareil ». « Se déconnecter » n'apparaît
+// qu'avec un compte de démonstration connecté.
 export default function Parametres() {
   useEntete();
   const [prefs, changer] = usePreferences();
-  const { signOut } = useAuth();
-  const navigate = useNavigate();
+  const { compte, seDeconnecter } = useAuth();
 
   return (
     <div className="page parametres">
       <div className="parametres__colonne">
         <h1 className="parametres__titre">Paramètres et données</h1>
         <ul className="bloc-liste">
+          {compte ? null : (
+            <li>
+              <LigneIcone
+                to="/connexion"
+                icone="utilisateur"
+                titre={<><span className="seulement-desktop">Se connecter ou créer un compte</span><span className="seulement-mobile">Se connecter</span></>}
+                texte="Ton compte reste dans ce navigateur"
+              />
+            </li>
+          )}
+          {ESPACES[compte?.role] ? (
+            <li>
+              <LigneIcone {...ESPACES[compte.role]} />
+            </li>
+          ) : null}
           <li>
-            <LigneIcone
-              to="/connexion"
-              icone="utilisateur"
-              titre={<><span className="seulement-desktop">Se connecter ou créer un compte</span><span className="seulement-mobile">Se connecter</span></>}
-              texte={<><span className="seulement-desktop">Pour garder tes favoris et tes préférences</span><span className="seulement-mobile">Pour garder tes favoris</span></>}
-            />
-          </li>
-          <li>
-            <LigneIcone
-              to="/parametres/compte"
-              icone="enveloppe"
-              titre="Compte"
-              texte={<><span className="seulement-desktop">E-mail, pseudo, mot de passe (chiffré Argon2id)</span><span className="seulement-mobile">E-mail, pseudo, mot de passe</span></>}
-            />
+            <LigneIcone to="/parametres/compte" icone="enveloppe" titre="Compte" texte={texteCompte(compte)} />
           </li>
           <li className="seulement-desktop">
-            <LigneIcone to="/parametres/compte" icone="cloche" titre="Notifications" texte="Désactivées par défaut" />
+            <LigneIcone to="/parametres/compte" icone="cloche" titre="Notifications" texte="Pas de notification dans cette version" />
           </li>
-          {/* Sur mobile (M08), les deux lignes « Mes données » rejoignent ce bloc */}
+          {/* Sur mobile (M08), « Exporter mes données » rejoint ce bloc */}
           <li className="seulement-mobile">
             <LigneIcone to="/parametres/donnees" icone="telecharger" titre="Exporter mes données" texte="Fichier JSON" />
-          </li>
-          <li className="seulement-mobile">
-            <LigneIcone to="/parametres/donnees" icone="avis" titre="Mes avis" texte="Signés « Un utilisateur BLOOM »" />
           </li>
         </ul>
 
         <p className="parametres__intertitre seulement-desktop">Accessibilité · enregistrée sur cet appareil uniquement</p>
-        <div className="seulement-mobile">
-          <Reglage
-            titre="Statistiques anonymes"
-            texte="Matomo. Tu peux refuser."
-            actif={prefs.statistiques}
-            onChange={changer('statistiques')}
-          />
-        </div>
         <div className="seulement-desktop">
           <Reglage titre="Réduire les animations" actif={prefs.reduireAnimations} onChange={changer('reduireAnimations')} />
         </div>
@@ -130,39 +141,27 @@ export default function Parametres() {
       <div className="parametres__colonne seulement-desktop">
         <h2 className="parametres__sous-titre">Mes données</h2>
         <LigneIcone to="/parametres/donnees" icone="telecharger" titre="Exporter mes données" texte="Fichier JSON" />
-        <Reglage
-          titre="Statistiques anonymes"
-          texte="Mesure d’audience Matomo. Tu peux refuser."
-          actif={prefs.statistiques}
-          onChange={changer('statistiques')}
-        />
-        <LigneIcone to="/parametres/donnees" icone="avis" titre="Mes avis" texte="Signés « Un utilisateur BLOOM »" />
         <div className="givree">
           <p className="givree__titre">Conservation</p>
           <p className="givree__texte">{CONSERVATION_DESKTOP}</p>
         </div>
         <div className="parametres__actions">
-          <button
-            type="button"
-            className="bouton bouton--contour"
-            onClick={() => {
-              signOut();
-              navigate('/');
-            }}
-          >
-            <Icone nom="deconnexion" />
-            Se déconnecter
-          </button>
+          {compte ? (
+            <button type="button" className="bouton bouton--contour" onClick={seDeconnecter}>
+              <Icone nom="deconnexion" />
+              Se déconnecter
+            </button>
+          ) : null}
           <Link to="/parametres/supprimer" className="bouton bouton--texte">
             <Icone nom="poubelle" />
-            Supprimer mon compte
+            Effacer mes données de cet appareil
           </Link>
         </div>
       </div>
 
       <Link to="/parametres/supprimer" className="bouton bouton--texte parametres__supprimer-mobile">
         <Icone nom="poubelle" />
-        Supprimer mon compte
+        Effacer mes données de cet appareil
       </Link>
     </div>
   );
@@ -184,63 +183,27 @@ function SousPage({ titre, titreDesktop = titre, children }) {
 }
 
 // ---------- W14 / M14 : compte et notifications ----------
+// Compte de démonstration ou compte créé dans ce navigateur (voir
+// auth/comptesDemo.js), pas de notification.
 export function ParametresCompte() {
-  const [prefs, changer] = usePreferences();
-  const { user } = useAuth();
-
+  const { compte, seDeconnecter } = useAuth();
   return (
     <SousPage titre="Compte">
-      {/* Aucun compte fictif : sans connexion, on propose de se connecter. */}
-      {user ? (
-        <ul className="bloc-liste">
-          <li className="ligne">
-            <span className="ligne__textes">
-              <span className="ligne__titre">E-mail</span>
-              <span className="ligne__sous-titre">{user.email}</span>
-            </span>
-          </li>
-          <li className="ligne">
-            <span className="ligne__textes">
-              <span className="ligne__titre">Pseudo</span>
-              <span className="ligne__sous-titre">{user.name}</span>
-            </span>
-          </li>
-          <li className="ligne">
-            <span className="ligne__textes">
-              <span className="ligne__titre">Mot de passe</span>
-              <span className="ligne__sous-titre">Modifier</span>
-            </span>
-          </li>
-        </ul>
-      ) : (
-        <LigneIcone
-          to="/connexion"
-          icone="utilisateur"
-          titre="Aucun compte connecté sur cet appareil"
-          texte="Se connecter ou créer un compte"
-        />
-      )}
-      {user ? (
+      {compte ? (
         <>
-          <p className="page-reglages__note seulement-desktop">
-            Ton mot de passe est chiffré (Argon2id) : personne ne peut le lire, même pas l’équipe BLOOM.
-          </p>
-          <p className="page-reglages__note seulement-mobile">Ton mot de passe est chiffré (Argon2id).</p>
+          <LigneIcone icone="utilisateur" titre={texteCompte(compte)} texte={compte.email} chevron={false} />
+          <div className="page-reglages__actions">
+            <button type="button" className="bouton bouton--contour" onClick={seDeconnecter}>
+              <Icone nom="deconnexion" />
+              Se déconnecter
+            </button>
+          </div>
         </>
-      ) : null}
+      ) : (
+        <LigneIcone to="/connexion" icone="utilisateur" titre={PAS_DE_COMPTE} texte="Se connecter ou créer un compte" />
+      )}
       <h2 className="parametres__sous-titre">Notifications</h2>
-      <Reglage
-        titre="Places libérées"
-        texte="E-mail quand une place se libère"
-        actif={prefs.placesLiberees}
-        onChange={changer('placesLiberees')}
-      />
-      <Reglage
-        titre="Rappel de pause"
-        texte="Désactivé par défaut"
-        actif={prefs.rappelPause}
-        onChange={changer('rappelPause')}
-      />
+      <p className="page-reglages__texte">Pas de notification dans cette version.</p>
     </SousPage>
   );
 }
@@ -256,49 +219,40 @@ export function ParametresDonnees() {
         texte={<><span className="seulement-desktop">Un fichier JSON avec tout ce qu’on garde</span><span className="seulement-mobile">Fichier JSON</span></>}
         chevron={false}
       />
-      <h2 className="parametres__sous-titre">Mes avis</h2>
-      <p className="page-reglages__texte">Tu n’as encore laissé aucun avis.</p>
       <div className="givree">
         <p className="givree__titre">Combien de temps on garde</p>
-        <p className="givree__texte seulement-desktop">
-          Compte inactif : supprimé après 2 ans, avec un e-mail 30 jours avant. Inscriptions : effacées 3 mois après
-          l’activité. Se soigner : rien n’est enregistré.
-        </p>
-        <p className="givree__texte seulement-mobile">
-          Compte inactif : supprimé après 2 ans (e-mail 30 jours avant). Inscriptions : effacées 3 mois après. Se
-          soigner : rien n’est enregistré.
+        <p className="givree__texte">
+          {GARDE} Se soigner : rien n’est enregistré.
         </p>
       </div>
     </SousPage>
   );
 }
 
-// ---------- W16 / M16 : supprimer mon compte ----------
+// ---------- W16 / M16 : effacer mes données (« Supprimer mon compte » dans la maquette) ----------
 export function ParametresSupprimer() {
-  const { signOut } = useAuth();
   const navigate = useNavigate();
 
-  function supprimer() {
-    effacerDonneesLocales();
-    signOut();
-    // Les inscriptions et alertes en mémoire repartent de zéro : rechargement.
+  async function effacer() {
+    await effacerDonneesLocales(); // attend aussi la clé de signature (IndexedDB)
     navigate('/');
-    window.location.reload();
+    window.location.reload(); // le site repart avec ses réglages par défaut
   }
 
   return (
-    <SousPage titre="Supprimer mon compte" titreDesktop="Tu veux vraiment partir ?">
-      <p className="page-reglages__question seulement-mobile">Tu veux vraiment partir ?</p>
+    <SousPage titre="Effacer mes données" titreDesktop="Tout effacer sur cet appareil ?">
+      <p className="page-reglages__question seulement-mobile">Tout effacer sur cet appareil ?</p>
       <p className="page-reglages__texte">
-        Ton compte, tes préférences, tes inscriptions et tes avis seront effacés. C’est définitif.
+        Tes réglages, ta session, les comptes créés ici, tes inscriptions, les événements publiés, les messages des
+        groupes et les signalements, gardés dans ce navigateur, seront effacés. C’est définitif.
       </p>
       <LigneIcone onClick={exporterDonnees} icone="document" titre="Exporter mes données d’abord" texte="Fichier JSON" />
       <div className="page-reglages__actions">
         <Link to="/parametres" className="bouton bouton--contour">
           Annuler
         </Link>
-        <button type="button" className="bouton bouton--primaire" onClick={supprimer}>
-          Supprimer définitivement
+        <button type="button" className="bouton bouton--primaire" onClick={effacer}>
+          Effacer définitivement
         </button>
       </div>
     </SousPage>

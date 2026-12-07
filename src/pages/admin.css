@@ -1,0 +1,49 @@
+/* Espace admin : même mise en page que l'espace partenaire (partenaire.css),
+   avec des lignes qui portent leurs actions. */
+
+.admin__filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-8);
+}
+.admin-ligne {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: var(--rayon-carte);
+  background: var(--surface);
+}
+.admin-ligne--masque {
+  background: var(--surface-givree);
+}
+.admin-ligne__haut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.admin-ligne__signalements {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: var(--texte-petit-fort);
+  color: var(--texte-accent);
+}
+.admin-ligne__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 4px;
+  margin-left: -12px;
+}
+.admin-ligne__actions .bouton--contour {
+  margin-left: 12px;
+}
+
+@media (max-width: 959px) {
+  .admin-ligne {
+    padding: 14px;
+  }
+}

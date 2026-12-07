@@ -23,6 +23,11 @@
   margin-top: -12px;
   color: var(--texte-doux);
 }
+/* « Exemple · coach partenaire » sous « Bonjour, Camille » : à sa taille, pas étirée */
+.partenaire__exemple {
+  align-self: flex-start;
+  margin-top: -8px;
+}
 .partenaire__intertitre {
   margin-top: 22px;
   font: var(--texte-corps-fort);
@@ -157,6 +162,317 @@
   gap: 8px;
 }
 
+/* Page « réservé » (sans menu) */
+.partenaire--seul {
+  grid-template-columns: minmax(0, 1fr);
+}
+.partenaire__erreur {
+  font: var(--texte-petit-fort);
+  color: var(--texte);
+}
+.partenaire__publie {
+  max-width: 620px;
+}
+.menu-partenaire__pied {
+  padding: 0 4px;
+  font: var(--texte-libelle);
+  color: var(--texte-doux);
+}
+
+/* ---------- W18 : chiffres du tableau de bord ---------- */
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  margin-top: 14px;
+}
+.chiffres--quatre {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.chiffre {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* les nombres restent alignés si un libellé passe sur deux lignes */
+  gap: 6px;
+  padding: 22px 18px;
+  border-radius: var(--rayon-bloc);
+  background: var(--surface);
+}
+.chiffre__label {
+  font: var(--texte-petit);
+  color: var(--texte-doux);
+}
+.chiffre__valeur {
+  font: var(--texte-titre-l);
+  color: var(--texte-accent);
+}
+.chiffre__precision {
+  font: var(--texte-libelle);
+  color: var(--texte-doux);
+}
+
+/* ---------- W18 / W20 : ligne d'événement avec pastille de date ---------- */
+.ligne-evenement {
+  min-height: 80px;
+  padding: 14px 16px;
+  border-radius: var(--rayon-bloc);
+}
+button.ligne {
+  width: 100%;
+  border: 0;
+  font: inherit;
+  text-align: left;
+}
+.ligne-evenement.est-actif {
+  outline: 2px solid var(--texte-accent);
+  outline-offset: -2px;
+}
+.pastille-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  padding: 6px 0;
+  border-radius: var(--rayon-petit);
+  background: var(--surface-sable);
+  color: var(--texte-accent);
+  font: var(--texte-libelle);
+  line-height: 14px;
+}
+.pastille-date strong {
+  font: var(--texte-titre-m);
+}
+.ligne-evenement__infos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 14px;
+}
+.ligne-evenement__places {
+  font: var(--texte-petit-fort);
+  color: var(--texte-accent);
+  white-space: nowrap;
+}
+.ligne-evenement__alerte {
+  font: var(--texte-libelle);
+  color: var(--texte-accent);
+}
+
+/* ---------- W20 : liste + panneau des inscrits (268) ---------- */
+.mes-evenements {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 24px;
+  align-items: start;
+}
+.mes-evenements__liste {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.inscrits {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 18px;
+  border-radius: var(--rayon-bloc);
+  background: var(--surface);
+}
+.inscrits__titre {
+  font: var(--texte-corps-fort);
+  color: var(--texte-accent);
+}
+.inscrits__note {
+  font: var(--texte-libelle);
+  color: var(--texte-doux);
+}
+.inscrits__liste {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.inscrits__personne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font: var(--texte-petit);
+}
+.inscrits__initiale {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--couleur-vert-moyen-decor);
+  color: var(--couleur-creme);
+  font: var(--texte-libelle);
+}
+.inscrits__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-left: -12px;
+}
+
+/* Action définitive : la question et les deux boutons, sur place */
+.confirmer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.confirmer__question {
+  flex-basis: 100%;
+  padding-left: 12px;
+  font: var(--texte-petit);
+  color: var(--texte);
+}
+
+/* ---------- W19 : choix du lieu parmi les données publiques ---------- */
+.choix-lieu {
+  position: relative;
+}
+.choix-lieu__liste {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  background: var(--surface);
+  list-style: none;
+  box-shadow: var(--ombre);
+}
+.choix-lieu__option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  min-height: var(--cible-min);
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  text-align: left;
+}
+.choix-lieu__option:hover,
+.choix-lieu__option:focus-visible {
+  background: var(--fond-vert-leger);
+}
+.choix-lieu__aide {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: var(--texte-petit);
+  color: var(--texte-accent);
+}
+
+/* ---------- Mes groupes et discussion ---------- */
+.groupes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 720px;
+}
+.groupe-ligne__dernier {
+  overflow: hidden;
+  font: var(--texte-petit);
+  color: var(--texte);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.discussion {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 720px;
+}
+.discussion__entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.discussion__fil {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 420px;
+  margin: 0;
+  padding: 18px;
+  overflow-y: auto;
+  border-radius: var(--rayon-bloc);
+  background: var(--surface-givree);
+  box-shadow: var(--ombre-givre);
+  list-style: none;
+}
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  max-width: 80%;
+}
+.message--moi {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+.message__auteur {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font: var(--texte-libelle);
+  color: var(--texte-doux);
+}
+.message__moment {
+  font: var(--texte-libelle);
+}
+.message__texte {
+  padding: 10px 14px;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--surface);
+  font: var(--texte-petit);
+  overflow-wrap: anywhere;
+}
+.message__proposition {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 1px solid var(--bordure);
+  border-radius: 18px 18px 18px 6px;
+  background: var(--fond-vert-leger);
+}
+.message__proposition-titre {
+  font: var(--texte-petit-fort);
+  color: var(--texte-accent);
+}
+.message--moi .message__texte {
+  border-radius: 18px 18px 6px 18px;
+  background: var(--fond-accent);
+  color: var(--sur-accent);
+}
+.discussion__envoi {
+  display: flex;
+  gap: 10px;
+}
+.discussion__champ {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 @media (max-width: 1279px) {
   .partenaire {
     grid-template-columns: 220px 1fr;
@@ -167,6 +483,15 @@
   }
   .creer {
     grid-template-columns: 1fr;
+  }
+  .chiffres {
+    gap: 16px;
+  }
+  .chiffres--quatre {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mes-evenements {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -210,5 +535,46 @@
   }
   .partenaire__entete .bouton {
     width: 100%;
+  }
+  /* M17 : trois petits chiffres côte à côte (quatre sur deux lignes pour l'admin) */
+  .chiffres {
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .chiffres--quatre {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .chiffre {
+    padding: 14px 12px;
+    border-radius: var(--rayon-carte);
+  }
+  .chiffre__label {
+    font: var(--texte-libelle);
+  }
+  .chiffre__valeur {
+    font: var(--texte-titre-m);
+  }
+  .ligne-evenement {
+    flex-wrap: wrap;
+    border-radius: var(--rayon-carte);
+  }
+  .ligne-evenement .ligne__textes {
+    flex-basis: calc(100% - 100px);
+  }
+  .ligne-evenement__infos {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    padding-left: 56px;
+  }
+  .discussion__fil {
+    height: min(60vh, 460px);
+    padding: 14px;
+  }
+  .message {
+    max-width: 92%;
+  }
+  .discussion__envoi .bouton {
+    padding-inline: 18px;
   }
 }

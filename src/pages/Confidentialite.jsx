@@ -3,7 +3,12 @@ import Icone from '../components/Icone.jsx';
 import { useEntete } from '../components/EnteteContext.jsx';
 import './informations.css';
 
-// Confidentialité V5 (Figma W23 desktop, M20 mobile), textes recopiés de Figma.
+// Confidentialité V5 (Figma W23 desktop, M20 mobile). « Ce qu'on garde » dit
+// ce que le site garde vraiment, dans ce navigateur seulement : réglages,
+// session, comptes créés (empreinte du mot de passe), inscriptions, événements,
+// messages des groupes et signalements (voir lib/preferences.js).
+// La mention « Politique de confidentialité · version 1 » est retirée : cette
+// politique décrit des comptes et Matomo, elle est à réécrire avec la cybersécurité.
 export default function Confidentialite() {
   useEntete({ retour: { to: '/infos', label: 'Retour' }, titre: 'Confidentialité' });
   return (
@@ -17,16 +22,22 @@ export default function Confidentialite() {
       <div className="givree">
         <p className="givree__titre">Ce qu’on garde</p>
         <p className="givree__texte">
-          Ton e-mail, ton pseudo, ton mot de passe chiffré, tes préférences, tes inscriptions et tes avis.
+          Dans ce navigateur seulement : tes réglages d’accessibilité, ta session (le compte connecté), les comptes
+          créés ici (e-mail, pseudo et une empreinte du mot de passe), tes inscriptions aux activités, les événements
+          publiés par un coach, les messages des groupes et les signalements. Rien n’est envoyé à BLOOM.
         </p>
       </div>
       <div className="givree">
         <p className="givree__titre">Ce qu’on ne garde jamais</p>
-        <p className="givree__texte">Ta position, tes recherches dans Se soigner, ton état de santé.</p>
+        <p className="givree__texte">
+          Ta position, ton mot de passe, tes recherches dans Se soigner. Quand tu ouvres un itinéraire sur OpenStreetMap,
+          ton point de départ lui est transmis, et son service d’itinéraire (FOSSGIS) peut garder cette demande dans ses
+          journaux.
+        </p>
       </div>
       <div className="givree">
         <p className="givree__titre">Tes droits</p>
-        <p className="givree__texte">Accès, export, correction et suppression, directement dans Paramètres.</p>
+        <p className="givree__texte">Accès, export et suppression, directement dans Paramètres.</p>
       </div>
 
       <Link to="/parametres" className="ligne">
@@ -40,7 +51,6 @@ export default function Confidentialite() {
         <Icone nom="chevron" className="ligne__chevron" />
       </Link>
 
-      <p className="page-texte__note">Politique de confidentialité · version 1</p>
     </div>
   );
 }

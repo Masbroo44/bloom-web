@@ -20,6 +20,7 @@ const CHARGEURS = {
   seSoigner: importer('seSoigner', () => import('./pages/SeSoigner.jsx')),
   donnees: importer('donnees', () => import('./pages/Dashboard.jsx')),
   activites: importer('activites', () => import('./pages/Activities.jsx')),
+  activite: importer('activite', () => import('./pages/ActiviteDetail.jsx')),
   infos: importer('infos', () => import('./pages/Informations.jsx')),
   ficheLieu: importer('ficheLieu', () => import('./pages/FicheLieu.jsx')),
   itineraire: importer('itineraire', () => import('./pages/Itineraire.jsx')),
@@ -28,6 +29,8 @@ const CHARGEURS = {
   creditsPhotos: importer('creditsPhotos', () => import('./pages/CreditsPhotos.jsx')),
   parametres: importer('parametres', () => import('./pages/Parametres.jsx')),
   partenaire: importer('partenaire', () => import('./pages/Partenaire.jsx')),
+  groupes: importer('groupes', () => import('./pages/PartenaireGroupes.jsx')),
+  admin: importer('admin', () => import('./pages/Admin.jsx')),
 };
 
 // Une page : si son module est déjà chargé, on l'affiche directement ; sinon
@@ -45,6 +48,8 @@ const Explorer = page('explorer');
 const SeSoigner = page('seSoigner');
 const Dashboard = page('donnees');
 const Activities = page('activites');
+const ActiviteDetail = page('activite');
+const ActiviteReservee = page('activite', 'ActiviteReservee');
 const Informations = page('infos');
 const FicheLieu = page('ficheLieu');
 const Itineraire = page('itineraire');
@@ -58,6 +63,11 @@ const ParametresSupprimer = page('parametres', 'ParametresSupprimer');
 const Partenaire = page('partenaire');
 const PartenaireCreer = page('partenaire', 'PartenaireCreer');
 const PartenaireEvenements = page('partenaire', 'PartenaireEvenements');
+const PartenaireGroupes = page('groupes');
+const PartenaireGroupe = page('groupes', 'PartenaireGroupe');
+const Admin = page('admin');
+const AdminEvenements = page('admin', 'AdminEvenements');
+const AdminComptes = page('admin', 'AdminComptes');
 
 // Une fois la première page affichée, on précharge toutes les autres quand le
 // navigateur n'a rien à faire : au changement de page, plus rien à télécharger,
@@ -149,8 +159,8 @@ export default function App() {
                   {/* Les crédits et sources sont regroupés dans Infos */}
                   <Route path="/credits" element={<Navigate to="/infos#sources" replace />} />
                   <Route path="/activites" element={<Activities />} />
-                  {/* Plus d'activités d'exemple : un ancien lien de détail mène à la liste */}
-                  <Route path="/activites/:id" element={<Navigate to="/activites" replace />} />
+                  <Route path="/activites/:id" element={<ActiviteDetail />} />
+                  <Route path="/activites/:id/reservee" element={<ActiviteReservee />} />
                   <Route path="/donnees" element={<Dashboard />} />
                   <Route path="/infos" element={<Informations />} />
                   <Route path="/confidentialite" element={<Confidentialite />} />
@@ -162,6 +172,11 @@ export default function App() {
                   <Route path="/partenaire" element={<Partenaire />} />
                   <Route path="/partenaire/creer" element={<PartenaireCreer />} />
                   <Route path="/partenaire/evenements" element={<PartenaireEvenements />} />
+                  <Route path="/partenaire/groupes" element={<PartenaireGroupes />} />
+                  <Route path="/partenaire/groupes/:id" element={<PartenaireGroupe />} />
+                  <Route path="/admin" element={<Admin />} />
+                  <Route path="/admin/evenements" element={<AdminEvenements />} />
+                  <Route path="/admin/comptes" element={<AdminComptes />} />
                   <Route path="/connexion" element={<Login />} />
                   {/* Redirections depuis les anciens chemins V1 */}
                   <Route path="/tableau-de-bord" element={<Navigate to="/donnees" replace />} />
