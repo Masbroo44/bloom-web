@@ -1,0 +1,275 @@
+{
+  "voix": "ElevenLabs, Eva",
+  "phrases": {
+    "intro": {
+      "fichier": "intro.m4a",
+      "duree": 3.23,
+      "texte": "Installe-toi. Tu peux fermer les yeux, si tu veux."
+    },
+    "inspire": {
+      "fichier": "inspire.m4a",
+      "duree": 1.09,
+      "texte": "Inspire…"
+    },
+    "bloque": {
+      "fichier": "bloque.m4a",
+      "duree": 1.65,
+      "texte": "Bloque…"
+    },
+    "expire": {
+      "fichier": "expire.m4a",
+      "duree": 1.04,
+      "texte": "Expire…"
+    },
+    "tres-bien": {
+      "fichier": "tres-bien.m4a",
+      "duree": 1.4,
+      "texte": "Tu fais ça très bien."
+    },
+    "garde-air": {
+      "fichier": "garde-air.m4a",
+      "duree": 2.64,
+      "texte": "Garde l'air, tout doucement."
+    },
+    "epaules": {
+      "fichier": "epaules.m4a",
+      "duree": 1.41,
+      "texte": "Relâche les épaules."
+    },
+    "fin": {
+      "fichier": "fin.m4a",
+      "duree": 3.1,
+      "texte": "C'est fini. Prends ton temps pour revenir."
+    },
+    "b-intro": {
+      "fichier": "b-intro.m4a",
+      "duree": 3.82,
+      "texte": "Lèvres fermées, inspire par le nez…"
+    },
+    "b-mmm": {
+      "fichier": "b-mmm.m4a",
+      "duree": 3.5,
+      "texte": "Puis laisse sortir un mmm, tout doucement."
+    },
+    "b-encore": {
+      "fichier": "b-encore.m4a",
+      "duree": 0.93,
+      "texte": "Encore une fois."
+    },
+    "b-dernier": {
+      "fichier": "b-dernier.m4a",
+      "duree": 0.98,
+      "texte": "Dernier souffle."
+    },
+    "b-fin": {
+      "fichier": "b-fin.m4a",
+      "duree": 2.86,
+      "texte": "Écoute le silence, un instant."
+    },
+    "v-intro": {
+      "fichier": "v-intro.m4a",
+      "duree": 5.06,
+      "texte": "Tiens ton téléphone devant toi, et regarde autour, sans te presser."
+    },
+    "v-parc": {
+      "fichier": "v-parc.m4a",
+      "duree": 4.01,
+      "texte": "Un coin de verdure. Laisse ton regard se promener."
+    },
+    "v-rue": {
+      "fichier": "v-rue.m4a",
+      "duree": 4.5,
+      "texte": "La ville bouge autour de toi. Toi, tu peux ralentir."
+    },
+    "v-tourne": {
+      "fichier": "v-tourne.m4a",
+      "duree": 3.47,
+      "texte": "Prends ton temps. Tourne-toi doucement, si tu veux."
+    },
+    "v-banc": {
+      "fichier": "v-banc.m4a",
+      "duree": 3.87,
+      "texte": "Tu vois ce banc… Si tu en as envie, tu peux t'y poser."
+    },
+    "v-arbre": {
+      "fichier": "v-arbre.m4a",
+      "duree": 3.56,
+      "texte": "Un arbre. Regarde ses branches, tout en haut."
+    },
+    "v-fleur": {
+      "fichier": "v-fleur.m4a",
+      "duree": 3.77,
+      "texte": "Une fleur. Remarque sa couleur, simplement."
+    },
+    "v-ciel": {
+      "fichier": "v-ciel.m4a",
+      "duree": 4.14,
+      "texte": "Le ciel. Laisse tes épaules descendre un peu."
+    },
+    "v-herbe": {
+      "fichier": "v-herbe.m4a",
+      "duree": 4.55,
+      "texte": "De l'herbe. Si tu veux, sens le sol sous tes pieds."
+    },
+    "v-oiseau": {
+      "fichier": "v-oiseau.m4a",
+      "duree": 2.98,
+      "texte": "Un oiseau. Écoute s'il chante."
+    },
+    "v-eau": {
+      "fichier": "v-eau.m4a",
+      "duree": 2.49,
+      "texte": "De l'eau. Écoute-la un instant."
+    },
+    "v-plante": {
+      "fichier": "v-plante.m4a",
+      "duree": 3.6,
+      "texte": "Du vert, même ici. Remarque ses feuilles."
+    },
+    "v-velo": {
+      "fichier": "v-velo.m4a",
+      "duree": 4.42,
+      "texte": "Un vélo passe. Toi, tu peux rester immobile."
+    },
+    "v-fenetre": {
+      "fichier": "v-fenetre.m4a",
+      "duree": 3.8,
+      "texte": "Une fenêtre. Remarque la lumière sur la vitre."
+    },
+    "v-lampe": {
+      "fichier": "v-lampe.m4a",
+      "duree": 3.46,
+      "texte": "Un lampadaire. Suis sa ligne jusqu'en haut."
+    },
+    "v-chien": {
+      "fichier": "v-chien.m4a",
+      "duree": 2.83,
+      "texte": "Un chien. Il prend son temps, lui aussi."
+    },
+    "v-fin": {
+      "fichier": "v-fin.m4a",
+      "duree": 1.92,
+      "texte": "Ici, maintenant."
+    },
+    "m-souffle": {
+      "fichier": "m-souffle.m4a",
+      "duree": 2.26,
+      "texte": "Laisse ton souffle trouver son rythme."
+    },
+    "m-poids": {
+      "fichier": "m-poids.m4a",
+      "duree": 2.47,
+      "texte": "Sens le poids de ton corps, posé là."
+    },
+    "m-machoire": {
+      "fichier": "m-machoire.m4a",
+      "duree": 1.93,
+      "texte": "Desserre doucement la mâchoire."
+    },
+    "m-ventre": {
+      "fichier": "m-ventre.m4a",
+      "duree": 3.7,
+      "texte": "Sens ton ventre se soulever, puis redescendre."
+    },
+    "m-mains": {
+      "fichier": "m-mains.m4a",
+      "duree": 1.92,
+      "texte": "Pose ton attention sur tes mains."
+    },
+    "m-sons": {
+      "fichier": "m-sons.m4a",
+      "duree": 4.11,
+      "texte": "Écoute les bruits autour de toi, sans chercher à les changer."
+    },
+    "m-pensees": {
+      "fichier": "m-pensees.m4a",
+      "duree": 3.31,
+      "texte": "Si une pensée passe, laisse-la passer."
+    },
+    "m-retour": {
+      "fichier": "m-retour.m4a",
+      "duree": 2.43,
+      "texte": "Reviens simplement à ta respiration."
+    },
+    "m-rien": {
+      "fichier": "m-rien.m4a",
+      "duree": 3.82,
+      "texte": "Il n'y a rien à faire. Juste être là."
+    },
+    "m-doux": {
+      "fichier": "m-doux.m4a",
+      "duree": 1.76,
+      "texte": "Sois doux avec toi-même."
+    },
+    "m-ici": {
+      "fichier": "m-ici.m4a",
+      "duree": 1.97,
+      "texte": "Ici, maintenant."
+    },
+    "m-bientot": {
+      "fichier": "m-bientot.m4a",
+      "duree": 3.24,
+      "texte": "On va bientôt revenir. Prends encore une respiration."
+    },
+    "m-fin": {
+      "fichier": "m-fin.m4a",
+      "duree": 4.0,
+      "texte": "Quand tu veux, reviens doucement. Tu peux rouvrir les yeux."
+    },
+    "d-machoire": {
+      "fichier": "d-machoire.m4a",
+      "duree": 3.46,
+      "texte": "Desserre les dents, laisse la langue posée."
+    },
+    "d-monte": {
+      "fichier": "d-monte.m4a",
+      "duree": 3.53,
+      "texte": "Monte doucement les épaules, vers les oreilles."
+    },
+    "d-lache": {
+      "fichier": "d-lache.m4a",
+      "duree": 1.19,
+      "texte": "Et laisse-les tomber."
+    },
+    "d-encore": {
+      "fichier": "d-encore.m4a",
+      "duree": 2.44,
+      "texte": "Encore une fois. Monte…"
+    },
+    "d-poings": {
+      "fichier": "d-poings.m4a",
+      "duree": 3.33,
+      "texte": "Serre doucement les poings, sous la table."
+    },
+    "d-relache": {
+      "fichier": "d-relache.m4a",
+      "duree": 1.8,
+      "texte": "Puis relâche, d'un coup."
+    },
+    "d-chaleur": {
+      "fichier": "d-chaleur.m4a",
+      "duree": 2.03,
+      "texte": "Sens la chaleur dans tes doigts."
+    },
+    "d-pieds": {
+      "fichier": "d-pieds.m4a",
+      "duree": 2.06,
+      "texte": "Appuie les deux pieds bien à plat."
+    },
+    "d-pieds-relache": {
+      "fichier": "d-pieds-relache.m4a",
+      "duree": 2.42,
+      "texte": "Puis relâche, tranquillement."
+    },
+    "d-chaise": {
+      "fichier": "d-chaise.m4a",
+      "duree": 2.39,
+      "texte": "Sens le poids de ton corps sur la chaise."
+    },
+    "d-fin": {
+      "fichier": "d-fin.m4a",
+      "duree": 2.46,
+      "texte": "Voilà. Tu peux reprendre doucement."
+    }
+  }
+}

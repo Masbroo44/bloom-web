@@ -63,6 +63,23 @@ Source : « GitHub Actions ».
 - Les tests de sécurité compilent et servent le site à la racine (`--base /`, voir
   `tests-securite/outils.mjs`).
 
+### La version web de l'app (`/bloom-web/app/`)
+
+La PWA de `bloom-app` est publiée avec le site, à l'adresse
+**https://masbroo44.github.io/bloom-web/app/**. `bloom-app` étant un dépôt privé, le workflow du
+site ne la construit pas : on la construit ici et on la copie dans `public/app/`, qui est commité.
+
+```bash
+npm run build:app   # dans bloom-web : lance « npm run build:web » dans ../bloom-app, copie dist-web dans public/app/
+```
+
+- L'app iPhone (Capacitor) ne change pas : son build reste à la racine (`npm run build` dans `bloom-app`).
+- Une page profonde de l'app rechargée (`…/app/carte`) passe par le `404.html` du site, qui la
+  renvoie à l'app (`…/app/?chemin=carte`, voir `scripts/copier-404.mjs`) ; une fois l'app visitée, son
+  service worker sert lui-même ces pages.
+- Le site et l'app sont sur la même origine (`masbroo44.github.io`) : ils partagent le stockage du
+  navigateur (`bloom.*`), donc la session et les comptes créés dans ce navigateur.
+
 ## Stack
 
 | Rôle | Choix | Pourquoi |

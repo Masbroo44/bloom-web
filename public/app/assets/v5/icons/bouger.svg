@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icone">
+<path d="M15.6 6.2C16.6493 6.2 17.5 5.34934 17.5 4.3C17.5 3.25066 16.6493 2.4 15.6 2.4C14.5507 2.4 13.7 3.25066 13.7 4.3C13.7 5.34934 14.5507 6.2 15.6 6.2Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#125B4A"/>
+<path d="M14 8.2L11.2 13.6M14 8.2L10 9.4L7.8 12.6M14 8.2L16.8 11.6L20 11.2M11.2 13.6L15.4 16L14.2 21.2M11.2 13.6L9.2 17.8L4.2 18.4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#125B4A"/>
+</g>
+</svg>

@@ -1,0 +1,158 @@
+{
+ "sons": {
+  "bulles": {
+   "fichier": "bulles.m4a",
+   "titre": "Bubble wrap",
+   "auteur": "Macif",
+   "lien": "https://freesound.org/s/214675/",
+   "licence": "CC0",
+   "pops": [
+    [
+     0.05,
+     0.061
+    ],
+    [
+     0.3,
+     0.061
+    ],
+    [
+     0.55,
+     0.061
+    ],
+    [
+     0.8,
+     0.061
+    ],
+    [
+     1.05,
+     0.061
+    ],
+    [
+     1.3,
+     0.061
+    ],
+    [
+     1.55,
+     0.061
+    ],
+    [
+     1.8,
+     0.061
+    ]
+   ],
+   "duree": 2.05
+  },
+  "nappe": {
+   "fichier": "nappe.m4a",
+   "titre": "Evolving Drone",
+   "auteur": "indigo.cloud",
+   "lien": "https://freesound.org/s/360903/",
+   "licence": "CC0",
+   "duree": 60.0
+  },
+  "kalimba-do": {
+   "fichier": "kalimba-do.m4a",
+   "titre": "Kalimba (do)",
+   "auteur": "hollandm",
+   "lien": "https://freesound.org/s/691783/",
+   "licence": "CC0",
+   "duree": 1.6
+  },
+  "kalimba-mi": {
+   "fichier": "kalimba-mi.m4a",
+   "titre": "Kalimba (mi)",
+   "auteur": "hollandm",
+   "lien": "https://freesound.org/s/691795/",
+   "licence": "CC0",
+   "duree": 1.6
+  },
+  "kalimba-sol": {
+   "fichier": "kalimba-sol.m4a",
+   "titre": "Kalimba (sol)",
+   "auteur": "hollandm",
+   "lien": "https://freesound.org/s/691805/",
+   "licence": "CC0",
+   "duree": 1.6
+  },
+  "vagues-nuit": {
+   "fichier": "vagues-nuit.m4a",
+   "titre": "Bord de mer la nuit, Almería",
+   "auteur": "foongaz",
+   "lien": "https://freesound.org/s/253287/",
+   "licence": "CC0",
+   "duree": 60.0
+  },
+  "carillon-1": {
+   "fichier": "carillon-1.m4a",
+   "titre": "Wind chimes single 01",
+   "auteur": "Anthousai",
+   "lien": "https://freesound.org/s/398494/",
+   "licence": "CC0",
+   "duree": 3.0
+  },
+  "carillon-2": {
+   "fichier": "carillon-2.m4a",
+   "titre": "Wind chimes single 02",
+   "auteur": "Anthousai",
+   "lien": "https://freesound.org/s/398493/",
+   "licence": "CC0",
+   "duree": 3.0
+  },
+  "carillon-3": {
+   "fichier": "carillon-3.m4a",
+   "titre": "Wind chimes single 03",
+   "auteur": "Anthousai",
+   "lien": "https://freesound.org/s/398492/",
+   "licence": "CC0",
+   "duree": 3.0
+  },
+  "carillon-4": {
+   "fichier": "carillon-4.m4a",
+   "titre": "Wind chimes single 04",
+   "auteur": "Anthousai",
+   "lien": "https://freesound.org/s/398496/",
+   "licence": "CC0",
+   "duree": 3.0
+  },
+  "bol-bravo": {
+   "fichier": "bol-bravo.m4a",
+   "titre": "Temple bowl",
+   "auteur": "midge-f",
+   "lien": "https://freesound.org/s/810426/",
+   "licence": "CC0",
+   "duree": 5.75
+  },
+  "bol-bourdon": {
+   "fichier": "bol-bourdon.m4a",
+   "titre": "Singing bowl, soft stick",
+   "auteur": "Rimych",
+   "lien": "https://freesound.org/s/616335/",
+   "licence": "CC0",
+   "duree": 8.0
+  },
+  "clic-bois": {
+   "fichier": "clic-bois.m4a",
+   "titre": "Wooden Click",
+   "auteur": "BenjaminNelan",
+   "lien": "https://freesound.org/s/321083/",
+   "licence": "CC0",
+   "duree": 0.08
+  },
+  "musique-piano": {
+   "fichier": "musique-piano.m4a",
+   "titre": "Wandering",
+   "auteur": "Andrewkn",
+   "lien": "https://freesound.org/s/455855/",
+   "licence": "CC0",
+   "duree": 155.85
+  },
+  "musique-guitare": {
+   "fichier": "musique-guitare.m4a",
+   "titre": "Easy Going Music Loop",
+   "auteur": "Seth_Makes_Sounds",
+   "lien": "https://freesound.org/s/691837/",
+   "licence": "CC0",
+   "duree": 188.21
+  }
+ }
+}
