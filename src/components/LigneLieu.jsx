@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import Icone from './Icone.jsx';
-import { illustrationDe, sousTitreLieu } from '../lib/categories.js';
+import { sousTitreLieu, vignetteDe } from '../lib/categories.js';
 
 // Composant Figma « Ligne de liste » appliqué à un lieu : vignette (variante
 // Photo) ou pastille d'icône (variante Icône), titre, précision et chevron.
-// Nos lieux n'ont pas de photo : la vignette est l'illustration générique du type.
+// Nos lieux n'ont pas de photo à eux : la vignette est une photo d'illustration
+// de leur catégorie (vignetteDe), bordée de la couleur de la catégorie.
 
 export default function LigneLieu({ lieu, to, sousTitre, icone = null }) {
   return (
@@ -15,8 +16,8 @@ export default function LigneLieu({ lieu, to, sousTitre, icone = null }) {
         </span>
       ) : (
         <img
-          className="ligne__photo"
-          src={illustrationDe(lieu, { vignette: true })}
+          className={`ligne__photo ligne__photo--${lieu.cat}`}
+          src={vignetteDe(lieu)}
           alt=""
           width="56"
           height="56"

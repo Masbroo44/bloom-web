@@ -28,23 +28,8 @@
   height: clamp(600px, 47vw, 680px);
   overflow: hidden;
 }
-/* Le cadre qui glisse (parallaxe, Home.jsx) ; la photo est dedans */
-.accueil-hero__fond {
-  position: absolute;
-  inset: 0;
-  will-change: transform;
-}
-/* En miroir : le grand espace passe du côté de la salade. Cadrée sur les
-   mains et la salade (et non plus sur le ventre). */
-.accueil-hero__photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 40% 74%;
-  transform: scaleX(-1);
-}
+/* La photo (en miroir, cadrée sur les mains et la salade) et sa parallaxe :
+   PhotoParallaxe.jsx, styles .photo-parallaxe dans layout.css */
 .accueil-hero__voile {
   position: absolute;
   inset: 0;
@@ -149,32 +134,10 @@
   display: none;
 }
 
-/* ---------- La bande « calme » (bleu léger, bords en vague) ----------
-   Le fond est posé sur ::before, découpé par un masque : une vague en haut, une
-   vague en bas, le plein entre les deux. Le contenu, lui, n'est pas découpé. */
+/* ---------- La bande « calme » sous le bloc app (.bande-calme, layout.css) ---------- */
 .accueil-calme {
-  --hauteur-vague: 56px;
-  position: relative;
-  isolation: isolate;
   margin-top: 64px;
   padding: calc(var(--hauteur-vague) + 72px) var(--marge-page) calc(var(--hauteur-vague) + 72px);
-}
-.accueil-calme::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--fond-section-calme);
-  --vague-haut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 32C240 4 480 2 720 26S1200 60 1440 20V60H0Z'/%3E%3C/svg%3E");
-  --vague-bas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V30C1200 58 960 58 720 34S240 4 0 36Z'/%3E%3C/svg%3E");
-  -webkit-mask:
-    var(--vague-haut) top / 100% var(--hauteur-vague) no-repeat,
-    linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--hauteur-vague) + 2px) no-repeat,
-    var(--vague-bas) bottom / 100% var(--hauteur-vague) no-repeat;
-  mask:
-    var(--vague-haut) top / 100% var(--hauteur-vague) no-repeat,
-    linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--hauteur-vague) + 2px) no-repeat,
-    var(--vague-bas) bottom / 100% var(--hauteur-vague) no-repeat;
 }
 
 /* ---------- Bloc « L'application BLOOM » (1120 de large) ----------
@@ -346,7 +309,6 @@
   }
 
   .accueil-calme {
-    --hauteur-vague: 32px;
     margin-top: 8px;
     padding: calc(var(--hauteur-vague) + 32px) 16px calc(var(--hauteur-vague) + 40px);
   }

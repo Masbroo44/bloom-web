@@ -1,16 +1,15 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion, useReducedMotionConfig, useScroll, useTransform } from 'framer-motion';
 import Apparition from '../components/Apparition.jsx';
 import BarreRecherche from '../components/BarreRecherche.jsx';
 import BadgesStores from '../components/BadgesStores.jsx';
 import Icone from '../components/Icone.jsx';
+import PhotoParallaxe from '../components/PhotoParallaxe.jsx';
 import SeparateurVague from '../components/SeparateurVague.jsx';
 import Vague from '../components/Vague.jsx';
 import { useEntete } from '../components/EnteteContext.jsx';
 import './home.css';
 import { V5 } from '../lib/fichiers.js';
-import { DISTANCES, DUREES } from '../motion.js';
 
 // Accueil V5 (Figma W01 desktop, M01 mobile) : grande photo, recherche,
 // les quatre usages, la carte « Activités de la semaine » et le bloc app.
@@ -40,12 +39,6 @@ export default function Home() {
   const navigate = useNavigate();
   const [recherche, setRecherche] = useState('');
 
-  // Parallaxe : la photo du haut descend un peu moins vite que la page.
-  const reduit = useReducedMotionConfig();
-  const { scrollY } = useScroll();
-  const decalage = useTransform(scrollY, [0, 800], [0, DISTANCES.parallaxe]);
-  // Chaque section : fondu et légère montée, une seule fois
-  const section = { distance: DISTANCES.section, duree: DUREES.section };
 
   function rechercher(texte) {
     navigate(texte ? `/explorer?q=${encodeURIComponent(texte)}` : '/explorer');
@@ -58,17 +51,8 @@ export default function Home() {
       <Vague coin="bas-gauche" className="accueil__vague-bas" />
 
       <section className="accueil-hero">
-        <motion.div className="accueil-hero__fond" style={reduit ? undefined : { y: decalage }}>
-          <img
-            className="accueil-hero__photo"
-            src={`${V5}/photos/accueil-hero.webp`}
-            alt=""
-            width="1600"
-            height="1067"
-            fetchPriority="high"
-            decoding="async"
-          />
-        </motion.div>
+        {/* En miroir, cadrée sur les mains et la salade, avec une parallaxe légère */}
+        <PhotoParallaxe src={`${V5}/photos/accueil-hero.webp`} largeur="1600" hauteur="1067" miroir cadrage="40% 74%" prioritaire />
         <div className="accueil-hero__voile" aria-hidden="true" />
         <div className="accueil-hero__contenu">
           <h1 className="accueil-hero__titre">Fais une vraie pause, près de toi.</h1>
@@ -92,7 +76,7 @@ export default function Home() {
       <SeparateurVague couleur="vert" className="accueil__separateur" />
 
       <div className="accueil-envies">
-        <Apparition as="section" rang={0} {...section} className="accueil-usages" aria-labelledby="titre-usages">
+        <Apparition as="section" rang={0} section className="accueil-usages" aria-labelledby="titre-usages">
           <h2 id="titre-usages" className="accueil-usages__titre">
             Que cherches-tu ?
           </h2>
@@ -106,7 +90,7 @@ export default function Home() {
           </div>
         </Apparition>
 
-        <Apparition rang={1} {...section}>
+        <Apparition rang={1} section>
           <Link to="/activites" className="accueil-activites">
             <img
               className="accueil-activites__photo"
@@ -129,8 +113,8 @@ export default function Home() {
       </a>
 
       {/* La bande « calme » (bleu léger, bords en vague) sous le bloc app */}
-      <div className="accueil-calme">
-        <Apparition as="section" {...section} className="accueil-app" id="application" aria-labelledby="titre-app">
+      <div className="bande-calme accueil-calme">
+        <Apparition as="section" section className="accueil-app" id="application" aria-labelledby="titre-app">
           <div className="accueil-app__visuel">
             <img
               src={`${V5}/illustrations/app-v7.webp`}

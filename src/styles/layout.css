@@ -221,15 +221,27 @@
   }
 }
 
-/* Écrans intermédiaires : on resserre sans rien masquer */
+/* Écrans intermédiaires : on resserre sans rien masquer. Le texte des onglets
+   et des liens de droite descend jusqu'à 14 px (à 960 px) ; avant le 7 décembre
+   2026, « Télécharger l'app » sortait de la page vers 1024 px. */
 @media (max-width: 1279px) {
   .entete__barre {
     grid-template-columns: auto auto 1fr;
-    gap: 24px;
+    gap: 16px;
     padding: 0 clamp(24px, 4vw, 80px);
   }
+  .entete__onglets {
+    gap: 4px;
+  }
   .entete__onglet {
-    padding-inline: 12px;
+    padding-inline: 8px;
+    font-size: clamp(14px, 1.4vw, 16px);
+  }
+  .entete__actions {
+    gap: 12px;
+  }
+  .entete__action {
+    font-size: clamp(14px, 1.4vw, 16px);
   }
 }
 
@@ -276,7 +288,8 @@
     position: absolute;
     inset: 0 0 auto;
   }
-  .entete--photo-mobile .entete__logo {
+  .entete--photo-mobile .entete__logo,
+  .entete--photo-mobile .entete__titre {
     color: var(--couleur-creme);
   }
   /* Sur mobile, la photo de l'accueil reste sous l'en-tête comme sur desktop */
@@ -446,6 +459,190 @@
 /* ------------------------------------------------------------------ *
  * Vague décorative (150 × 220, fondue aux extrémités par deux masques)
  * ------------------------------------------------------------------ */
+/* ================================================================== *
+ * Langage de l'accueil, commun à toutes les pages (7 décembre 2026)
+ * ================================================================== */
+
+/* ---------- Photo en parallaxe (PhotoParallaxe.jsx) ----------
+   Le cadre qui glisse couvre son bloc ; la photo le remplit. */
+.photo-parallaxe {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.photo-parallaxe img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Néon : halo doux autour des traits de la charte ----------
+   Vagues en coin (Vague.jsx) et séparateurs (SeparateurVague.jsx). Un peu plus
+   lumineux le soir (jetons --halo-vert et --halo-bleu). */
+.neon--vert {
+  filter: drop-shadow(0 0 6px var(--halo-vert)) drop-shadow(0 0 16px var(--halo-vert));
+}
+.neon--bleu {
+  filter: drop-shadow(0 0 6px var(--halo-bleu)) drop-shadow(0 0 16px var(--halo-bleu));
+}
+
+/* ---------- Bande « calme » (bleu léger, bords en vague) ----------
+   Le fond est posé sur ::before, découpé par un masque : une vague en haut, une
+   vague en bas, le plein entre les deux. Le contenu, lui, n'est pas découpé.
+   Chaque page règle ses marges (padding) en tenant compte de --hauteur-vague. */
+.bande-calme {
+  --hauteur-vague: 56px;
+  position: relative;
+  isolation: isolate;
+}
+.bande-calme::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(50% - 50vw); /* toute la largeur de l'écran, même dans une page centrée */
+  z-index: -1;
+  background: var(--fond-section-calme);
+  --vague-haut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 32C240 4 480 2 720 26S1200 60 1440 20V60H0Z'/%3E%3C/svg%3E");
+  --vague-bas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V30C1200 58 960 58 720 34S240 4 0 36Z'/%3E%3C/svg%3E");
+  -webkit-mask:
+    var(--vague-haut) top / 100% var(--hauteur-vague) no-repeat,
+    linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--hauteur-vague) + 2px) no-repeat,
+    var(--vague-bas) bottom / 100% var(--hauteur-vague) no-repeat;
+  mask:
+    var(--vague-haut) top / 100% var(--hauteur-vague) no-repeat,
+    linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--hauteur-vague) + 2px) no-repeat,
+    var(--vague-bas) bottom / 100% var(--hauteur-vague) no-repeat;
+}
+@media (max-width: 959px) {
+  .bande-calme {
+    --hauteur-vague: 32px;
+  }
+}
+/* Pages d'action (Explorer, Se soigner, Activités, fiches…) : la même bande, en vert tendre */
+.bande-calme--vert::before {
+  background: var(--fond-section-douce);
+}
+/* Une page entière sur une bande : la place des deux vagues en haut et en bas */
+.page.bande-calme {
+  padding-top: calc(var(--hauteur-vague) + 24px);
+  padding-bottom: calc(var(--hauteur-vague) + 56px);
+}
+
+/* ---------- Plan surélevé : un bloc posé au-dessus de la page ---------- */
+.plan {
+  border-radius: var(--rayon-bloc);
+  background: var(--surface);
+  box-shadow: var(--ombre);
+}
+/* Givré : on devine l'aurore dessous, les cartes blanches restent devant */
+.plan--givre {
+  background: var(--surface-givree);
+  backdrop-filter: var(--flou-givre);
+  -webkit-backdrop-filter: var(--flou-givre);
+}
+
+/* ---------- Bandeau d'une page (BandeauPage.jsx) ----------
+   Comme la photo de l'accueil, en moins haut : l'en-tête du site passe dessus,
+   le contenu de la page (recherche, titre…) est posé sur le voile. */
+.bandeau-page {
+  position: relative;
+  overflow: hidden;
+  color: var(--couleur-creme);
+}
+.bandeau-page__voile {
+  position: absolute;
+  inset: 0;
+}
+.bandeau-page--vert .bandeau-page__voile {
+  background: var(--voile-bandeau-vert);
+}
+.bandeau-page--bleu .bandeau-page__voile {
+  background: var(--voile-bandeau-bleu);
+}
+.bandeau-page__vague {
+  top: -40px;
+  right: -30px;
+  z-index: 2;
+}
+.bandeau-page__contenu {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: calc(var(--largeur-contenu) + 2 * var(--marge-page));
+  margin: 0 auto;
+  padding: 128px var(--marge-page) 48px; /* 88 px d'en-tête au-dessus */
+}
+.bandeau-page__separateur {
+  margin-block: 40px 16px;
+}
+/* Le titre de la page (même balise, même texte), posé sur le voile. Les
+   positions propres à chaque page (ancienne photo) ne s'appliquent plus ici. */
+.bandeau-page__contenu h1 {
+  position: static;
+  font: 800 44px/52px var(--police);
+  color: var(--couleur-creme);
+}
+.bandeau-page__contenu a {
+  color: inherit;
+}
+/* Pousse V2, en bas à droite du bandeau */
+.bandeau-page__contenu {
+  position: relative;
+}
+.bandeau-page__pousse {
+  position: absolute;
+  right: var(--marge-page);
+  bottom: 8px;
+  width: auto;
+  height: 150px;
+  filter: drop-shadow(0 0 14px var(--halo-vert));
+  pointer-events: none;
+}
+.bandeau-page__contenu p {
+  max-width: 720px;
+  margin-top: 12px;
+  font: var(--texte-corps);
+  color: var(--couleur-creme);
+}
+/* Fiches : la photo de la catégorie, petite, sert de fond flouté */
+.bandeau-page--flou .photo-parallaxe img {
+  filter: blur(14px) saturate(1.15);
+  transform: scale(1.15);
+}
+@media (max-width: 1279px) {
+  .bandeau-page__contenu {
+    padding-inline: clamp(24px, 4vw, 80px);
+  }
+}
+@media (max-width: 959px) {
+  .bandeau-page__vague {
+    top: -30px;
+    right: -60px;
+  }
+  .bandeau-page__contenu {
+    padding: 96px 16px 28px; /* 76 px d'en-tête au-dessus */
+  }
+  .bandeau-page__contenu h1 {
+    font: var(--texte-titre-xl);
+  }
+  .bandeau-page__pousse {
+    right: 16px;
+    height: 84px;
+  }
+  /* La place du Pousse : le texte du bandeau ne passe pas dessous */
+  .bandeau-page__contenu:has(.bandeau-page__pousse) {
+    padding-right: 96px;
+  }
+  .bandeau-page--sans-mobile {
+    display: none;
+  }
+  .bandeau-page__separateur {
+    height: 32px;
+    margin-block: 24px 4px;
+  }
+}
+
 /* ---------- Séparateur entre deux sections (SeparateurVague.jsx) ----------
    La vague pinceau de la charte, à l'horizontale. Les couleurs sont celles des
    vagues : vert tendre et vert moyen (nature), ou turquoise clair et bleu

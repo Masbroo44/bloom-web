@@ -1,8 +1,10 @@
 // Crédits photos V5 (Figma W24 / M21), recopiés tels quels. Les références
 // (A01, W01…) renvoient aux écrans de la maquette où chaque photo est utilisée.
+// a01 et suivantes (7 décembre 2026) : photos de l'application reprises sur le
+// site, créditées comme dans l'app (Paramètres > Sources et licences).
 
 export const INTRO_CREDITS =
-  'Toutes les photos viennent de Pexels (licence Pexels, usage gratuit, attribution faite ici). Ce sont des photos d’illustration : elles ne montrent pas les lieux réels de Toulouse.';
+  'Toutes les photos viennent de Pexels et d’Unsplash (licences Pexels et Unsplash, usage gratuit, attribution faite ici). Ce sont des photos d’illustration : elles ne montrent pas les lieux réels de Toulouse, sauf la Garonne.';
 
 export const AUTRES_CREDITS =
   'Autres crédits : logo BLOOM et mascotte Pousse (équipe BLOOM, V2) · Fond de carte © OpenFreeMap © OpenMapTiles © contributeurs OpenStreetMap · Nunito, SIL Open Font License · Données : Mairie de Toulouse, Toulouse Métropole (Licence Ouverte v2.0), FINESS (data.gouv.fr).';
@@ -56,6 +58,23 @@ p46 · W07/M07 Infos web — « Majestic Tree Canopy with Sunlight Filtering Thr
 p47 · W02 vignette marché — « Fresh Fruit and Vegetables on a Market », billow926 · pexels.com/photo/15764719/
 p48 · W02 vignette berges — « Riverside Walkway with Urban Skyline and Blooming Trees », King Ho · pexels.com/photo/36562468/
 p49 · W02 vignette parc — « Peaceful Autumn Park Scene with Wooden Bench », Kristina Mitina · pexels.com/photo/37182372/
-p50 · W01 vignette Bouger — « Man Jogging at Park », Street Photographer · pexels.com/photo/20137559/`;
+p50 · W01 vignette Bouger — « Man Jogging at Park », Street Photographer · pexels.com/photo/20137559/
+a01 · Ma Bloom (app) · bandeau d’Explorer web — Pham Ngoc Anh · pexels.com/photo/14133538/
+a02 · Carte Bouger (app) · vignettes Bouger d’Explorer web — Ketut Subiyanto · pexels.com/photo/4426462/
+a03 · Présentation, plan 2 (app) · vignettes Bouger d’Explorer web — MART PRODUCTION · pexels.com/photo/8436929/
+a04 · Carte Souffler (app) · vignettes Souffler d’Explorer web — Benjamin Child · unsplash.com/photos/rOn57CBgyMo
+a05 · Respirer (app) · vignettes Souffler d’Explorer web — Sergej ***** · unsplash.com/photos/wNqTeUJeDyY
+a06 · Tu es arrivé, Sur place, Musique (app) · vignettes Souffler d’Explorer web — Sam (@cosmvs) · unsplash.com/photos/mCAUxJJV43o
+a07 · Méditation guidée (app) · vignettes Souffler d’Explorer web — Wolf Art · pexels.com/photo/13173120/
+a08 · Carte Manger (app) · vignettes Manger d’Explorer web — Shelley Pauls · unsplash.com/photos/Zaiuy5dKeCk
+a09 · Carte Soin (app) · vignettes Soin d’Explorer web — Marc Barcelona · pexels.com/photo/40355067/
+a10 · Position désactivée (Garonne, Toulouse) (app) · bandeau de Données web — Roy Tsong · unsplash.com/photos/HP9BU1jrZCQ
+a11 · Moi (app) · bandeau de Paramètres web — Stanislav Kondratiev · pexels.com/photo/32110921/
+a12 · Ta BLOOM est prête (app) · bandeau de Connexion web — Bárbara Marques · pexels.com/photo/12735781/
+a13 · Aucun lieu (app) · bandeau de l’espace admin web — Lauma Beļska · pexels.com/photo/34168617/
+a14 · Question sur la durée (app) · bandeau de Confidentialité web — Sarah Chai · pexels.com/photo/7262900/
+a15 · Contexte « 1 sur 2 » (app) · bandeau de Crédits photos web — Anete Lusina · pexels.com/photo/4793345/
+a16 · Présentation, plan 1 (app) · bandeau de l’espace partenaire web — George Pak · pexels.com/photo/7972726/
+a17 · Présentation, plan 3 (app) · bandeau d’une activité et de sa réservation web — Antoni Shkraba · pexels.com/photo/4989364/`;
 
 export const CREDITS_PHOTOS = LISTE_BRUTE.split('\n');

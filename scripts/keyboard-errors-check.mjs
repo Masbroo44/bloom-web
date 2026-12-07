@@ -1,6 +1,9 @@
-// Vérifie : (A) la traversée clavier du parcours d'inscription, (B) la fenêtre
-// « Informations et crédits » (ouverture, Échap, retour du focus), (C) le rejeu des
-// erreurs carte/données indisponibles (via interception réseau, sans toucher au code).
+// Vérifie : (A) la traversée clavier du parcours d'inscription, (B) une fenêtre
+// (le menu mobile : ouverture, focus dedans, Échap, retour du focus), (C) le rejeu
+// des erreurs carte/données indisponibles (via interception réseau, sans toucher au code).
+// Mis à jour le 7 décembre 2026 pour le site V5 : « Je m’inscris » sur la fiche d'une
+// activité, création de compte, menu mobile (la fenêtre « Informations et crédits »
+// n'existe plus), bannière « Carte momentanément indisponible », grille d'Explorer.
 //
 // Usage : dev server lancé, puis `node scripts/keyboard-errors-check.mjs [baseURL]`
 
@@ -44,81 +47,85 @@ async function main() {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     const page = await ctx.newPage();
     await page.goto(`${BASE}/activites`, { waitUntil: 'load' });
-    await page.waitForTimeout(400);
+    await page.waitForTimeout(600);
+    const fiche = await page.locator('a[href^="/activites/"]').filter({ hasNotText: 'Complet' }).first().getAttribute('href');
+    await page.goto(`${BASE}${fiche}`, { waitUntil: 'load' });
+    // la fiche se charge un instant après la page : on attend son bouton
+    await page.getByRole('button', { name: 'Je m’inscris' }).first().waitFor({ timeout: 6000 }).catch(() => {});
     await page.locator('body').focus();
 
-    const insc = await tabUntil(page, (a) => a.text.startsWith("M'inscrire"));
-    log(!!insc, `clavier — bouton « M'inscrire » atteignable au clavier${insc ? ` (${insc.steps} tab)` : ''}`);
+    const insc = await tabUntil(page, (a) => a.text.startsWith('Je m’inscris'));
+    log(!!insc, `clavier — bouton « Je m’inscris » atteignable au clavier${insc ? ` (${insc.steps} tab)` : ''}`);
     if (insc) {
       await page.keyboard.press('Enter');
       await page.waitForURL(/\/connexion/, { timeout: 5000 }).catch(() => {});
-      log(/\/connexion/.test(page.url()), 'clavier — Entrée sur « M\'inscrire » ouvre la connexion');
+      log(/\/connexion/.test(page.url()), 'clavier — Entrée sur « Je m’inscris » ouvre la connexion');
+      await page.getByRole('button', { name: 'Créer un compte' }).first().waitFor({ timeout: 6000 }).catch(() => {});
+      await page.locator('body').focus();
     }
 
-    // Connexion au clavier : nom, majorité (Espace), envoi (Entrée)
-    const name = await tabUntil(page, (a) => a.tag === 'input' && a.type === 'text');
-    log(!!name, 'clavier — champ « Nom affiché » atteint au clavier');
-    if (name) {
-      await page.keyboard.type('Clavier Test');
-      const check = await tabUntil(page, (a) => a.tag === 'input' && a.type === 'checkbox');
-      log(!!check, 'clavier — case « majeur·e » atteinte au clavier');
-      await page.keyboard.press('Space');
-      const checked = await page.locator('.check input[type=checkbox]').isChecked();
-      log(checked, 'clavier — case cochée via Espace');
-      const submit = await tabUntil(page, (a) => a.text.includes('Entrer dans la démo'));
-      log(!!submit, 'clavier — bouton « Entrer dans la démo » atteint');
+    // Création de compte au clavier : e-mail, pseudo, mot de passe, envoi (Entrée)
+    const creer = await tabUntil(page, (a) => a.text === 'Créer un compte');
+    log(!!creer, 'clavier — bouton « Créer un compte » atteint au clavier');
+    if (creer) {
       await page.keyboard.press('Enter');
-      await page.waitForURL(/\/activites\//, { timeout: 5000 }).catch(() => {});
-      log(/\/activites\//.test(page.url()), 'clavier — envoi au clavier, retour à la fiche');
+      await page.locator('body').focus();
+      const email = await tabUntil(page, (a) => a.tag === 'input' && a.type === 'email');
+      log(!!email, 'clavier — champ « E-mail » atteint au clavier');
+      await page.keyboard.type('clavier.test@exemple.fr');
+      const pseudo = await tabUntil(page, (a) => a.tag === 'input' && a.type !== 'email' && a.type !== 'password');
+      log(!!pseudo, 'clavier — champ « Pseudo » atteint au clavier');
+      await page.keyboard.type('Clavier');
+      const secretChamp = await tabUntil(page, (a) => a.tag === 'input' && a.type === 'password');
+      log(!!secretChamp, 'clavier — champ « Mot de passe » atteint au clavier');
+      await page.keyboard.type('clavier-dix-caracteres');
+      const submit = await tabUntil(page, (a) => a.text.includes('Créer mon compte'));
+      log(!!submit, 'clavier — bouton « Créer mon compte » atteint');
+      await page.keyboard.press('Enter');
+      await page.waitForURL((u) => u.pathname === fiche, { timeout: 8000 }).catch(() => {});
+      log(new URL(page.url()).pathname === fiche, 'clavier — envoi au clavier, retour à la fiche');
     }
 
-    // Inscription au clavier sur la fiche (attendre le chargement async de la fiche)
-    await page.getByRole('button', { name: "M'inscrire" }).first().waitFor({ timeout: 4000 }).catch(() => {});
+    // Inscription au clavier sur la fiche (attendre le chargement de la fiche)
+    await page.getByRole('button', { name: 'Je m’inscris' }).first().waitFor({ timeout: 4000 }).catch(() => {});
     await page.locator('body').focus();
-    const insc2 = await tabUntil(page, (a) => a.text.startsWith("M'inscrire"));
+    const insc2 = await tabUntil(page, (a) => a.text.startsWith('Je m’inscris'));
     if (insc2) {
       await page.keyboard.press('Enter');
-      await page.waitForTimeout(300);
-      const desinsc = await page.getByRole('button', { name: 'Me désinscrire' }).first().isVisible();
-      log(desinsc, 'clavier — inscription au clavier effectuée (« Me désinscrire » visible)');
+      await page.waitForURL(/\/reservee$/, { timeout: 5000 }).catch(() => {});
+      log(/\/reservee$/.test(page.url()), 'clavier — inscription au clavier effectuée (page « Ta place est réservée »)');
     } else {
       log(false, 'clavier — bouton d\'inscription non atteint sur la fiche');
     }
     await ctx.close();
   }
 
-  // ---------- B. Fenêtre « Informations et crédits » ----------
+  // ---------- B. Une fenêtre : le menu mobile ----------
   {
-    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const page = await ctx.newPage();
     await page.goto(`${BASE}/explorer`, { waitUntil: 'load' });
     await page.waitForTimeout(1500);
     await page.locator('body').focus();
 
-    const info = await tabUntil(page, (a) => a.label === 'Informations et crédits');
-    log(!!info, 'crédits — bouton « Informations et crédits » atteint au clavier');
-    if (info) {
+    const menu = await tabUntil(page, (a) => a.label === 'Ouvrir le menu');
+    log(!!menu, 'menu — bouton « Ouvrir le menu » atteint au clavier');
+    if (menu) {
       await page.keyboard.press('Enter');
-      await page.waitForTimeout(250);
-      const open = await page.getByRole('dialog', { name: 'Informations et crédits' }).isVisible();
-      log(open, 'crédits — Entrée ouvre la fenêtre (role=dialog)');
+      await page.waitForTimeout(400);
+      const open = await page.getByRole('dialog', { name: 'Menu' }).isVisible();
+      log(open, 'menu — Entrée ouvre la fenêtre (role=dialog)');
 
-      const focusInside = await active(page);
-      log(
-        focusInside && focusInside.cls.includes('infocredits__close'),
-        'crédits — focus porté dans la fenêtre (bouton Fermer) à l\'ouverture',
-      );
+      const dedans = await page.evaluate(() => !!document.activeElement?.closest('[role="dialog"]'));
+      log(dedans, 'menu — focus porté dans la fenêtre à l\'ouverture');
 
       await page.keyboard.press('Escape');
-      await page.waitForTimeout(250);
-      const closed = !(await page.getByRole('dialog', { name: 'Informations et crédits' }).isVisible().catch(() => false));
-      log(closed, 'crédits — Échap ferme la fenêtre');
+      await page.waitForTimeout(400);
+      const closed = !(await page.getByRole('dialog', { name: 'Menu' }).isVisible().catch(() => false));
+      log(closed, 'menu — Échap ferme la fenêtre');
 
       const back = await active(page);
-      log(
-        back && back.label === 'Informations et crédits',
-        'crédits — focus rendu au bouton déclencheur après fermeture',
-      );
+      log(back && back.label === 'Ouvrir le menu', 'menu — focus rendu au bouton déclencheur après fermeture');
     }
     await ctx.close();
   }
@@ -127,13 +134,13 @@ async function main() {
   {
     // Carte indisponible : on bloque le style du fond de carte.
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-    await ctx.route('**/styles/liberty**', (r) => r.abort());
+    await ctx.route('**/styles/positron**', (r) => r.abort());
     const page = await ctx.newPage();
     await page.goto(`${BASE}/explorer`, { waitUntil: 'load' });
     await page.waitForTimeout(10000); // délai de repli (9 s) + marge
-    const banner = await page.getByText('Carte indisponible').first().isVisible().catch(() => false);
-    log(banner, 'erreur carte — bannière « Carte indisponible » affichée');
-    const listUsable = await page.locator('.results__list li').first().isVisible().catch(() => false);
+    const banner = await page.getByText('Carte momentanément indisponible').first().isVisible().catch(() => false);
+    log(banner, 'erreur carte — bannière « Carte momentanément indisponible » affichée');
+    const listUsable = await page.locator('.carte-lieu').first().isVisible().catch(() => false);
     log(listUsable, 'erreur carte — liste des lieux toujours utilisable');
     await ctx.close();
   }

@@ -1,6 +1,9 @@
 // Vérification responsive à de vraies dimensions de viewport (320 / 390 / 768 px),
 // sans modifier le CSS. Contrôle : débordement horizontal, présence de la navigation,
 // des fiches et des boutons ; puis rejoue le parcours d'inscription.
+// Mis à jour le 7 décembre 2026 pour le site V5 : en-tête (onglets ou bouton
+// « Ouvrir le menu »), inscription depuis la fiche d'une activité (« Je m’inscris »),
+// création de compte (e-mail, pseudo, mot de passe), page « Ta place est réservée ».
 //
 // Usage : dev server lancé, puis `node scripts/responsive-check.mjs [baseURL]`
 // Captures écrites dans le dossier scratchpad passé en 2e argument (ou /tmp).
@@ -16,7 +19,9 @@ const PAGES = [
   { path: '/explorer', nom: 'explorer' },
   { path: '/donnees', nom: 'donnees' },
   { path: '/activites', nom: 'activites' },
-  { path: '/activites/marche-du-midi', nom: 'fiche' },
+  { path: '/se-soigner', nom: 'se-soigner' },
+  { path: '/infos', nom: 'infos' },
+  { path: '/parametres', nom: 'parametres' },
   { path: '/connexion', nom: 'connexion' },
 ];
 
@@ -73,26 +78,20 @@ async function main() {
       }
       await page.screenshot({ path: `${OUT}/${w}-${p.nom}.png`, fullPage: true }).catch(() => {});
     }
-    // Navigation : barre présente + pastilles de taille égale + défilable si besoin
+    // Navigation : onglets sur ordinateur (dès 960 px), bouton « Ouvrir le menu » en dessous
     await page.goto(`${BASE}/`, { waitUntil: 'load' }).catch(() => {});
     const nav = await page.evaluate(() => {
-      const bar = document.querySelector('.topbar__nav');
-      if (!bar) return null;
-      const pills = [...document.querySelectorAll('.navpill')].map((el) => Math.round(el.offsetWidth));
+      const visible = (el) => !!el && el.getBoundingClientRect().width > 0 && getComputedStyle(el).display !== 'none';
+      const menu = document.querySelector('.entete__menu');
+      const r = menu?.getBoundingClientRect();
       return {
-        pills,
-        navScrollW: bar.scrollWidth,
-        navClientW: bar.clientWidth,
-        scrollable: bar.scrollWidth > bar.clientWidth,
+        onglets: visible(document.querySelector('.entete__onglets')),
+        menu: visible(menu),
+        dansLEcran: !!r && r.right <= innerWidth && r.width >= 44,
       };
     });
-    if (nav) {
-      const sizes = new Set(nav.pills);
-      log(sizes.size <= 1, `${w}px nav — pastilles de largeur égale: ${[...sizes].join('/')}px`);
-      log(true, `${w}px nav — défilable horizontalement: ${nav.scrollable} (scroll=${nav.navScrollW} client=${nav.navClientW})`);
-    } else {
-      log(false, `${w}px nav — barre .topbar__nav introuvable`);
-    }
+    if (w >= 960) log(nav.onglets, `${w}px nav — onglets de l'en-tête visibles`);
+    else log(nav.menu && nav.dansLEcran, `${w}px nav — bouton « Ouvrir le menu » visible, dans l'écran, 44 px au moins`);
     await ctx.close();
   }
 
@@ -100,35 +99,52 @@ async function main() {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 820 } });
   const page = await ctx.newPage();
   try {
+    // Une activité qui a encore des places (pas « Complet » dans la liste)
     await page.goto(`${BASE}/activites`, { waitUntil: 'load' });
-    await page.getByRole('button', { name: "M'inscrire" }).first().click();
+    await page.waitForTimeout(600);
+    const fiche = await page.locator('a[href^="/activites/"]').filter({ hasNotText: 'Complet' }).first().getAttribute('href');
+    await page.goto(`${BASE}${fiche}`, { waitUntil: 'load' });
+    await page.getByRole('button', { name: 'Je m’inscris' }).first().waitFor({ timeout: 6000 }).catch(() => {});
+    await page.getByRole('button', { name: 'Je m’inscris' }).first().click();
     await page.waitForURL(/\/connexion/, { timeout: 5000 });
-    log(true, 'flux — « M\'inscrire » non connecté redirige vers /connexion');
+    log(true, 'flux — « Je m’inscris » non connecté mène à la connexion');
 
-    await page.locator('.field input[type="text"]').fill('Test Mobile');
-    await page.locator('.check input[type="checkbox"]').check();
-    await page.getByRole('button', { name: 'Entrer dans la démo' }).click();
-    await page.waitForURL(/\/activites\//, { timeout: 5000 });
-    log(true, 'flux — connexion démo puis retour à la fiche de l\'activité');
+    await page.getByRole('button', { name: 'Créer un compte' }).first().click();
+    await page.locator('#connexion-email').fill('test.mobile@exemple.fr');
+    await page.locator('#connexion-pseudo').fill('Test Mobile');
+    await page.locator('#connexion-mdp').fill('test-mobile-dix-caracteres');
+    await page.getByRole('button', { name: 'Créer mon compte' }).click();
+    await page.waitForURL((u) => u.pathname === fiche, { timeout: 8000 });
+    log(true, 'flux — compte créé, puis retour à la fiche de l\'activité');
 
-    await page.getByRole('button', { name: "M'inscrire" }).first().click();
-    await page.waitForTimeout(400);
+    await page.getByRole('button', { name: 'Je m’inscris' }).first().click();
+    await page.waitForURL(/\/reservee$/, { timeout: 5000 });
+    const reservee = page.locator('h1', { hasText: 'Ta place est réservée' });
+    await reservee.first().waitFor({ timeout: 6000 }).catch(() => {});
+    log(await reservee.first().isVisible(), 'flux — inscription effectuée (page « Ta place est réservée »)');
+
+    await page.goto(`${BASE}${fiche}`, { waitUntil: 'load' });
+    await page.getByRole('button', { name: 'Me désinscrire' }).first().waitFor({ timeout: 6000 }).catch(() => {});
     const inscrit = await page.getByRole('button', { name: 'Me désinscrire' }).first().isVisible();
-    log(inscrit, 'flux — inscription effectuée (bouton « Me désinscrire » visible)');
-
-    const okTxt = await page.getByText('Vous êtes inscrit').first().isVisible().catch(() => false);
-    log(okTxt, 'flux — mention « Vous êtes inscrit·e » affichée');
-
+    log(inscrit, 'flux — sur la fiche, bouton « Me désinscrire » visible');
     await page.getByRole('button', { name: 'Me désinscrire' }).first().click();
-    await page.waitForTimeout(400);
-    const reDispo = await page.getByRole('button', { name: "M'inscrire" }).first().isVisible();
-    log(reDispo, 'flux — désinscription effectuée (bouton « M\'inscrire » de retour)');
+    await page.getByRole('button', { name: 'Je m’inscris' }).first().waitFor({ timeout: 6000 }).catch(() => {});
+    const reDispo = await page.getByRole('button', { name: 'Je m’inscris' }).first().isVisible();
+    log(reDispo, 'flux — désinscription effectuée (bouton « Je m’inscris » de retour)');
 
-    // État complet refuse l'inscription
-    await page.goto(`${BASE}/activites/demo-decouverte-marche`, { waitUntil: 'load' });
-    const complet = await page.getByRole('button', { name: 'Complet' }).first();
-    const disabled = await complet.isDisabled().catch(() => false);
-    log(disabled, 'flux — activité complète : bouton « Complet » désactivé');
+    // Une activité complète n'offre pas l'inscription
+    await page.goto(`${BASE}/activites`, { waitUntil: 'load' });
+    await page.waitForTimeout(600);
+    const complete = await page.locator('a[href^="/activites/"]', { hasText: 'Complet' }).first().getAttribute('href').catch(() => null);
+    if (complete) {
+      await page.goto(`${BASE}${complete}`, { waitUntil: 'load' });
+      await page.getByText('Plus de place disponible').first().waitFor({ timeout: 6000 }).catch(() => {});
+      const plusDePlace = await page.getByText('Plus de place disponible').first().isVisible().catch(() => false);
+      const sansBouton = (await page.getByRole('button', { name: 'Je m’inscris' }).count()) === 0;
+      log(plusDePlace && sansBouton, 'flux — activité complète : « Plus de place disponible », pas de bouton « Je m’inscris »');
+    } else {
+      log(true, 'flux — aucune activité complète en ce moment (contrôle sauté)');
+    }
     await page.screenshot({ path: `${OUT}/390-flux-complet.png`, fullPage: true });
   } catch (e) {
     log(false, `flux — échec: ${e.message}`);

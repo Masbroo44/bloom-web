@@ -8,6 +8,8 @@ import { estInscrit, listerEvenements, useServeur } from '../demo/serveur.js';
 import { aCommence, dansNJours, heureLisible, jourIso, jourLisible } from '../lib/dates.js';
 import './activities.css';
 import { V5 } from '../lib/fichiers.js';
+import Apparition from '../components/Apparition.jsx';
+import BandeauPage from '../components/BandeauPage.jsx';
 
 // Activités (Figma W05 / M05) : les événements de démonstration (inventés, dans
 // de vrais lieux de Toulouse, marqués « Exemple ») et ceux publiés par un coach
@@ -55,7 +57,7 @@ function LigneActivite({ evenement, inscrit }) {
 }
 
 export default function Activities() {
-  useEntete({ surPhoto: true });
+  useEntete({ surPhoto: true, surPhotoDesktop: true });
   const { compte } = useAuth();
   const [filtre, setFiltre] = useState('semaine');
   const { donnees: evenements, erreur } = useServeur(() => listerEvenements(), []);
@@ -65,89 +67,88 @@ export default function Activities() {
   const exemples = [...liste, ...plusTard].some((e) => e.exemple);
 
   return (
-    <div className="page activites">
-      <div className="activites__bandeau">
-        <img src={`${V5}/photos/activites.webp`} alt="" width="1200" height="1800" decoding="async" />
-        <span className="activites__voile" aria-hidden="true" />
+    <>
+      <BandeauPage photo={`${V5}/photos/activites.webp`} largeur="1200" hauteur="1800" cadrage="50% 45%" voile="vert" separateur="vert">
         <h1 className="activites__titre">Activités</h1>
-      </div>
-
-      <div className="activites__grille">
-        <section className="activites__liste" aria-label="Liste des activités">
-          <div className="activites__filtres" role="group" aria-label="Filtrer les activités">
-            {FILTRES.map((f) => (
-              <button
-                key={f.cle}
-                type="button"
-                className="bulle bulle--petite"
-                aria-pressed={filtre === f.cle}
-                onClick={() => setFiltre(f.cle)}
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
-
-          {erreur ? (
-            <p className="activites__note" role="alert">
-              {erreur}
-            </p>
-          ) : null}
-          {!evenements && !erreur ? (
-            <div className="activites__attente" aria-busy="true">
-              <span className="visually-hidden">Chargement…</span>
+      </BandeauPage>
+      <Apparition section className="page activites bande-calme bande-calme--vert">
+        <div className="activites__grille">
+          <section className="activites__liste" aria-label="Liste des activités">
+            <div className="activites__filtres" role="group" aria-label="Filtrer les activités">
+              {FILTRES.map((f) => (
+                <button
+                  key={f.cle}
+                  type="button"
+                  className="bulle bulle--petite"
+                  aria-pressed={filtre === f.cle}
+                  onClick={() => setFiltre(f.cle)}
+                >
+                  {f.label}
+                </button>
+              ))}
             </div>
-          ) : null}
 
-          {evenements && liste.length === 0 ? <AucuneActivite /> : null}
-          {liste.map((e) => (
-            <LigneActivite key={e.id} evenement={e} inscrit={estInscrit(compte, e.id)} />
-          ))}
+            {erreur ? (
+              <p className="activites__note" role="alert">
+                {erreur}
+              </p>
+            ) : null}
+            {!evenements && !erreur ? (
+              <div className="activites__attente" aria-busy="true">
+                <span className="visually-hidden">Chargement…</span>
+              </div>
+            ) : null}
 
-          {plusTard.length > 0 ? (
-            <>
-              <h2 className="activites__intertitre">Plus tard</h2>
-              {plusTard.map((e) => (
-                <LigneActivite key={e.id} evenement={e} inscrit={estInscrit(compte, e.id)} />
-              ))}
-            </>
-          ) : null}
+            {evenements && liste.length === 0 ? <AucuneActivite /> : null}
+            {liste.map((e) => (
+              <LigneActivite key={e.id} evenement={e} inscrit={estInscrit(compte, e.id)} />
+            ))}
 
-          {exemples ? (
-            <p className="activites__note">« Exemple » : activité inventée pour la démonstration, dans un vrai lieu de Toulouse.</p>
-          ) : null}
-        </section>
+            {plusTard.length > 0 ? (
+              <>
+                <h2 className="activites__intertitre">Plus tard</h2>
+                {plusTard.map((e) => (
+                  <LigneActivite key={e.id} evenement={e} inscrit={estInscrit(compte, e.id)} />
+                ))}
+              </>
+            ) : null}
 
-        <aside className="activites__cote">
-          <div className="givree">
-            <p className="givree__titre">S’inscrire</p>
-            <p className="givree__texte">
-              Choisis une activité, puis « Je m’inscris ». C’est gratuit. L’organisateur voit seulement ton pseudo.
-            </p>
-          </div>
-          {compte ? null : (
-            <Link to="/connexion?retour=%2Factivites" className="bouton bouton--texte activites__lien">
-              Se connecter ou créer un compte
-            </Link>
-          )}
-          {compte?.role === 'partenaire' ? (
-            <Link to="/partenaire/creer" className="bouton bouton--texte activites__lien">
-              <Icone nom="plus" />
-              Publier une activité
-            </Link>
-          ) : null}
+            {exemples ? (
+              <p className="activites__note">« Exemple » : activité inventée pour la démonstration, dans un vrai lieu de Toulouse.</p>
+            ) : null}
+          </section>
 
-          {mesActivites.length > 0 ? (
-            <>
-              <h2 className="activites__intertitre">Tes inscriptions</h2>
-              {mesActivites.map((e) => (
-                <LigneActivite key={e.id} evenement={e} inscrit />
-              ))}
-            </>
-          ) : null}
-        </aside>
-      </div>
-    </div>
+          <aside className="activites__cote">
+            <div className="givree">
+              <p className="givree__titre">S’inscrire</p>
+              <p className="givree__texte">
+                Choisis une activité, puis « Je m’inscris ». C’est gratuit. L’organisateur voit seulement ton pseudo.
+              </p>
+            </div>
+            {compte ? null : (
+              <Link to="/connexion?retour=%2Factivites" className="bouton bouton--texte activites__lien">
+                Se connecter ou créer un compte
+              </Link>
+            )}
+            {compte?.role === 'partenaire' ? (
+              <Link to="/partenaire/creer" className="bouton bouton--texte activites__lien">
+                <Icone nom="plus" />
+                Publier une activité
+              </Link>
+            ) : null}
+
+            {mesActivites.length > 0 ? (
+              <>
+                <h2 className="activites__intertitre">Tes inscriptions</h2>
+                {mesActivites.map((e) => (
+                  <LigneActivite key={e.id} evenement={e} inscrit />
+                ))}
+              </>
+            ) : null}
+          </aside>
+        </div>
+      </Apparition>
+    </>
   );
 }
 

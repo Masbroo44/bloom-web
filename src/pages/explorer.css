@@ -1,17 +1,15 @@
 /* Explorer V5 — W02 (desktop) et M02 (mobile). Le bloc carte est dans
-   components/carte.css (partagé avec Se soigner, la fiche soin, l'itinéraire). */
+   components/carte.css (partagé avec Se soigner, la fiche soin, l'itinéraire).
+   7 décembre 2026 : langage de l'accueil. Recherche et bulles sur le bandeau
+   photo (BandeauPage.jsx, styles communs dans layout.css), liste sur un plan
+   givré, carte posée à côté avec une ombre douce. */
 
-.explorer {
-  display: grid;
-  grid-template-columns: 440px 1fr;
-  column-gap: 40px;
-  align-items: start;
-}
-.explorer__colonne {
+/* ---------- Le bandeau : recherche, bulles, aide ---------- */
+.explorer__outils {
   display: flex;
   flex-direction: column;
   gap: var(--espace-16);
-  min-width: 0;
+  max-width: 560px;
 }
 .explorer__bulles {
   display: flex;
@@ -20,21 +18,52 @@
 }
 .explorer__aide {
   font: var(--texte-petit);
-  color: var(--texte-doux);
+  color: var(--couleur-creme); /* sur le voile du bandeau */
 }
-/* La carte reste visible pendant qu'on fait défiler la liste */
-.explorer__carte {
-  position: sticky;
-  top: 24px;
-  height: min(700px, calc(100vh - 48px));
+
+/* ---------- La liste et la carte ---------- */
+.explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 600px) 1fr;
+  column-gap: 32px;
+  align-items: start;
+  padding-top: 8px; /* la vague du bandeau est juste au-dessus */
 }
-.explorer__liste ul {
+.explorer__colonne {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--espace-16);
+  min-width: 0;
+  padding: 20px;
+}
+/* La carte reste collée pendant qu'on fait défiler la liste, sur toute la
+   hauteur visible de l'écran (16 px de marge en haut et en bas) */
+.explorer__carte {
+  position: sticky;
+  top: 16px;
+  height: calc(100vh - 32px);
+  border-radius: var(--rayon-bloc);
+  box-shadow: var(--ombre); /* un plan posé à côté de la liste */
+}
+/* La grille de cartes : deux colonnes sur ordinateur, une sur mobile */
+.explorer__grille {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.explorer__grille > li {
+  display: flex; /* les cartes d'une même rangée ont la même hauteur */
+}
+.explorer__plus {
+  align-self: center;
+  margin-top: 20px;
+}
+.explorer__liste {
+  display: flex;
+  flex-direction: column;
 }
 .explorer__info {
   padding: 8px 2px;
@@ -43,19 +72,18 @@
 
 @media (max-width: 1279px) {
   .explorer {
-    grid-template-columns: minmax(300px, 400px) 1fr;
+    grid-template-columns: minmax(0, 480px) 1fr;
     column-gap: 24px;
   }
 }
 
-/* ---------- Mobile (M02) : recherche, bulles, carte, puis liste ---------- */
+/* ---------- Mobile (M02) : bandeau (recherche, bulles), carte, puis liste ---------- */
 @media (max-width: 959px) {
   .explorer {
     display: flex;
     flex-direction: column;
-  }
-  .explorer__colonne {
-    display: contents; /* ses enfants se rangent autour de la carte */
+    gap: 16px;
+    padding-top: 4px;
   }
   .explorer__bulles {
     flex-wrap: nowrap;
@@ -71,16 +99,18 @@
     display: none;
   }
   .explorer__carte {
-    order: 3;
-    align-self: stretch; /* toute la largeur : sinon « align-items: start » de .explorer la réduit à 0 px */
+    order: 1;
+    align-self: stretch; /* toute la largeur */
     position: relative;
     top: 0;
     height: 340px;
-    margin-top: 10px;
-    border-radius: var(--rayon-bloc);
   }
-  .explorer__liste {
-    order: 4;
-    margin-top: 14px;
+  .explorer__colonne {
+    order: 2;
+    padding: 12px;
+  }
+  .explorer__grille {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 }

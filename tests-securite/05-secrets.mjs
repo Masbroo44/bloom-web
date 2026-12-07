@@ -26,6 +26,13 @@ const MOTIFS = [
   ['en-tête Bearer', /Bearer\s+[A-Za-z0-9._-]{20,}/],
 ];
 
+// Exception autorisée par l'équipe (7 décembre 2026) : la valeur FICTIVE
+// 'un-mot-de-passe-de-test-31' est le mot de passe d'un compte jetable que le
+// test 3 crée dans un navigateur de test (03-stockage.mjs). Elle est dans
+// l'historique git depuis que les tests sont commités, et on ne réécrit pas
+// l'historique. Seule cette valeur exacte est ignorée.
+const VALEUR_FICTIVE = "'un-mot-de-passe-de-test-31'";
+
 // Dossiers lus : tout, sauf les dépendances, git et les projets natifs générés
 const IGNORES = new Set(['node_modules', '.git', 'Pods', 'build', 'DerivedData', '.gradle', 'captures']);
 const TEXTE = /\.(m?jsx?|json|geojson|md|html|css|plist|xml|gradle|properties|swift|kt|java|ya?ml|txt|toml|env)$|^\.env|\.gitignore$/i;
@@ -119,7 +126,10 @@ export default async function secrets({ rapport, dossiers }) {
       continue;
     }
     const journal = execFileSync('git', ['log', '-p', '--all', '--no-color', '--no-ext-diff'], { cwd: racine, maxBuffer: 1024 * 1024 * 1024 }).toString();
-    const ajouts = journal.split('\n').filter((l) => l.startsWith('+') && !l.startsWith('+++')).join('\n');
+    const ajouts = journal
+      .split('\n')
+      .filter((l) => l.startsWith('+') && !l.startsWith('+++') && !l.includes(VALEUR_FICTIVE))
+      .join('\n');
     const trouves = [];
     chercher(ajouts, 'historique', trouves, extra);
     rapport.verifier(TEST, projet, `historique git (${commits} commits, toutes branches) : aucun secret ajouté`, trouves.length === 0, trouves.join(' | '));

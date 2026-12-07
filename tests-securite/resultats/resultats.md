@@ -1,12 +1,12 @@
 # Résultats des tests de sécurité
 
-Lancés le 06/12/2026 20:41:22 (heure de Paris), en 372 s.
+Lancés le 07/12/2026 13:26:49 (heure de Paris), en 373 s.
 
-- Site : 85acf9d 2026-11-16 + 63 fichier(s) non commité(s)
-- App : aucun commit + 15 fichier(s) non commité(s)
+- Site : 7aeae94 2026-12-07 + 51 fichier(s) non commité(s)
+- App : 5edd7c2 2026-12-07 + 0 fichier(s) non commité(s)
 - Chromium 158.0.8127.18, Node v26.13.0
 
-**Bilan** : 145 OK, 8 N/A, 9 NON TESTÉ, 3 LIMITE, 1 ÉCHEC.
+**Bilan** : 147 OK, 7 N/A, 9 NON TESTÉ, 3 LIMITE, 1 ÉCHEC.
 
 Légende : OK, ÉCHEC, LIMITE (connue et décrite), NON TESTÉ (avec la raison), N/A (sans objet : pas de serveur).
 
@@ -15,14 +15,14 @@ Légende : OK, ÉCHEC, LIMITE (connue et décrite), NON TESTÉ (avec la raison),
 | Projet | Vérification | Résultat | Détail |
 |---|---|---|---|
 | app | chargement des écrans : seulement des domaines attendus | OK | localhost:4401 (679), tiles.openfreemap.org (232) |
-| app | itinéraire et Boucle : seulement des domaines attendus | OK | localhost:4401 (57), routing.openstreetmap.de (2), tiles.openfreemap.org (43) |
+| app | itinéraire et Boucle : seulement des domaines attendus | OK | localhost:4401 (58), routing.openstreetmap.de (2), tiles.openfreemap.org (43) |
 | app | une seule demande au service d’itinéraire par trajet (2 trajets : 2 demandes) | OK | https://routing.openstreetmap.de/routed-foot/route/v1/foot/1.43333,43.61111;1.44256,43.63910?overview=full&geometries=geojson \| https://routing.openstreetmap.de/routed-foot/route/v1/foot/1.43333,43.61111;1.43150,43.61047;1.43508,43.61192;1.43042,43.61118;1.43333,43.61111?overview=full&geometries=geojson |
 | app | aucune requête vers data.toulouse-metropole.fr (données livrées avec l’app) | OK |  |
 | app | boucle avec escale : seulement des domaines attendus | OK | localhost:4401 (28), routing.openstreetmap.de (1), tiles.openfreemap.org (22) |
 | app | boucle avec escale : 1 à 3 demandes au service d’itinéraire, une seconde d’écart au moins | OK | 1 demande(s), écarts : - ms |
 | app | boucle avec escale : chaque demande ne contient que le départ, l’escale et le retour au départ | OK | 1.43333,43.61111;1.42258,43.61413;1.43333,43.61111 |
-| site | chargement des pages : seulement des domaines attendus | OK | localhost:4402 (697), tiles.openfreemap.org (20) |
-| site | page Itinéraire (avant de toucher le lien) : seulement des domaines attendus | OK | localhost:4402 (66), tiles.openfreemap.org (11) |
+| site | chargement des pages : seulement des domaines attendus | OK | localhost:4402 (695), tiles.openfreemap.org (22) |
+| site | page Itinéraire (avant de toucher le lien) : seulement des domaines attendus | OK | localhost:4402 (65), tiles.openfreemap.org (11) |
 | site | lien « Ouvrir sur OpenStreetMap » : départ et arrivée partent chez OpenStreetMap quand on le touche | OK | https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&to=43.63910299645852%2C1.4425560035969849&from=Place+du+Capitole%2C+Toulouse |
 | site | aucune requête vers data.toulouse-metropole.fr (copie datée servie par le site) | OK |  |
 | app | plus aucun lien vers Plans (maps.apple.com) ni « geo: » dans le code compilé | OK |  |
@@ -80,10 +80,10 @@ Légende : OK, ÉCHEC, LIMITE (connue et décrite), NON TESTÉ (avec la raison),
 | app | valeurs modifiées à la main : aucun code exécuté | OK |  |
 | app | valeurs modifiées à la main : aucun écran ne plante | OK |  |
 | app | rôle « admin » écrit à la main : aucun écran caché ne s’ouvre (exercice masqué → liste) | OK | http://localhost:4401/exercices |
-| app | clés gardées avec un compte créé (information) | OK | bloom.onboarding = true \| bloom.serveur.comptes = [{"id":"c-9cb2243e7724","email":"test.securite@exemple.fr","pseudo":"Test","sel":"c288663bedfe950ccbb5530a2731452b","empreinte":"5ad9f632802… (218 caractères) \| bloom.session = {"compte":"c-9cb2243e7724","le":"2026-12-06T19:45:26.302Z","signature":"66ccf5428e6ab90112e7f046d20e9157f75bca2e1a32f444b16e1976fe86cadb"} \| bloom.serveur.messages = [{"id":"m-mxc9476s156","groupe":"gr-pause-compans","auteur":"Test","compte":"c-9cb2243e7724","texte":"Bonjour","le":"2026-12-06T19:45:33.796… (144 caractères) \| bloom.carte = {"refusVu":true,"infoBulleVu |
-| app | compte créé : une empreinte du mot de passe est gardée (PBKDF2, avec un sel) | OK | [{"id":"c-9cb2243e7724","email":"test.securite@exemple.fr","pseudo":"Test","sel":"c288663bedfe950ccbb5530a2731452b","empreinte":"5ad9f632802… (218 caractères) |
+| app | clés gardées avec un compte créé (information) | OK | bloom.onboarding = true \| bloom.serveur.comptes = [{"id":"c-22c15d2d239e","email":"test.securite@exemple.fr","pseudo":"Test","sel":"3879b4db918848aa1e1b6fb85c012f27","empreinte":"6d7ba4cee9e… (218 caractères) \| bloom.session = {"compte":"c-22c15d2d239e","le":"2026-12-07T12:30:51.020Z","signature":"3951925aaac1858a307252f00db9aec41744f0b716c4f938db0f02e80417b320"} \| bloom.serveur.messages = [{"id":"m-mxd916cu212","groupe":"gr-pause-compans","auteur":"Test","compte":"c-22c15d2d239e","texte":"Bonjour","le":"2026-12-07T12:30:58.926… (144 caractères) \| bloom.carte = {"refusVu":true,"infoBulleVu |
+| app | compte créé : une empreinte du mot de passe est gardée (PBKDF2, avec un sel) | OK | [{"id":"c-22c15d2d239e","email":"test.securite@exemple.fr","pseudo":"Test","sel":"3879b4db918848aa1e1b6fb85c012f27","empreinte":"6d7ba4cee9e… (218 caractères) |
 | app | compte créé : le mot de passe tapé n’est gardé nulle part | OK |  |
-| app | compte créé : bloom.session ne contient que l’identifiant du compte, l’heure et la signature | OK | {"compte":"c-9cb2243e7724","le":"2026-12-06T19:45:26.302Z","signature":"66ccf5428e6ab90112e7f046d20e9157f75bca2e1a32f444b16e1976fe86cadb"} |
+| app | compte créé : bloom.session ne contient que l’identifiant du compte, l’heure et la signature | OK | {"compte":"c-22c15d2d239e","le":"2026-12-07T12:30:51.020Z","signature":"3951925aaac1858a307252f00db9aec41744f0b716c4f938db0f02e80417b320"} |
 | app (compte créé) | aucun rôle gardé | OK |  |
 | app (compte créé) | aucun mot de passe gardé | OK |  |
 | app (compte créé) | aucun jeton gardé | OK |  |
@@ -135,7 +135,7 @@ Légende : OK, ÉCHEC, LIMITE (connue et décrite), NON TESTÉ (avec la raison),
 |---|---|---|---|
 | app et site | mots de passe de démonstration absents du dépôt | NON TESTÉ | mots de passe non fournis (BLOOM_MDP_UTILISATEUR, BLOOM_MDP_PARTENAIRE, BLOOM_MDP_ADMIN) |
 | app et site | secret TOTP de l’admin absent du dépôt | NON TESTÉ | secret non fourni (BLOOM_TOTP_ADMIN) |
-| site | code et documents (167 fichiers texte) : aucun secret | OK |  |
+| site | code et documents (174 fichiers texte) : aucun secret | OK |  |
 | site | aucun fichier .env | OK |  |
 | site | .gitignore écarte les fichiers .env | OK | *.local, # Base locale de démonstration (Phase 4, jamais commitée), .env, .env.* |
 | app | code et documents (296 fichiers texte) : aucun secret | OK |  |
@@ -143,9 +143,10 @@ Légende : OK, ÉCHEC, LIMITE (connue et décrite), NON TESTÉ (avec la raison),
 | app | .gitignore écarte les fichiers .env | OK | *.local, .env, .env.* |
 | site | code compilé (envoyé au navigateur) : aucun secret | OK |  |
 | app | code compilé (envoyé au navigateur) : aucun secret | OK |  |
-| site | historique git (48 commits, toutes branches) : aucun secret ajouté | OK |  |
+| site | historique git (54 commits, toutes branches) : aucun secret ajouté | OK |  |
 | site | aucun fichier .env n’a jamais été commité | OK |  |
-| app | historique git | N/A | aucun commit dans ce dépôt : il n’y a pas d’historique à lire |
+| app | historique git (1 commits, toutes branches) : aucun secret ajouté | OK |  |
+| app | aucun fichier .env n’a jamais été commité | OK |  |
 | site | empreintes SHA-256 des comptes de démonstration dans le code | LIMITE | voulues (src/auth/comptesDemo.js) : ce ne sont pas des mots de passe, mais quelqu’un peut essayer des mots de passe un par un (references/auth-prevue.md) |
 | app et site | secret TOTP de l’admin chiffré dans le code | LIMITE | voulu : AES-GCM avec une clé tirée du mot de passe admin (PBKDF2). Qui trouve le mot de passe admin peut aussi déchiffrer le secret : sans serveur, les deux facteurs ne sont pas vraiment séparés (references/auth-prevue.md) |
 
@@ -186,7 +187,7 @@ Légende : OK, ÉCHEC, LIMITE (connue et décrite), NON TESTÉ (avec la raison),
 | app | jamais écrite dans la console (42 messages lus) | OK |  |
 | app | envoyée seulement au service d’itinéraire (départ d’un trajet, d’une Boucle ou d’une Boucle avec escale) | OK |  |
 | app | demandes au service d’itinéraire qui contiennent le départ (information) | OK | 3 : 1.43333,43.61111;1.44256,43.63910 \| 1.43333,43.61111;1.43150,43.61047;1.43508,43.61192;1.43042,43.61118;1.43333,43.61111 \| 1.43333,43.61111;1.42258,43.61413;1.43333,43.61111 |
-| app | tuiles du fond de carte (information) | OK | 148 requêtes vers OpenFreeMap : elles disent la zone affichée (pas la position exacte) et l’adresse IP |
+| app | tuiles du fond de carte (information) | OK | 150 requêtes vers OpenFreeMap : elles disent la zone affichée (pas la position exacte) et l’adresse IP |
 | site | jamais enregistrée | OK |  |
 | site | jamais écrite dans la console | OK |  |
 | site | jamais envoyée (aucune requête ne la contient) | OK |  |
@@ -208,13 +209,13 @@ Légende : OK, ÉCHEC, LIMITE (connue et décrite), NON TESTÉ (avec la raison),
 
 | Projet | Vérification | Résultat | Détail |
 |---|---|---|---|
-| app | compte créé : session signée (compte, heure, signature) | OK | {"compte":"c-3e2e4e4cf836","le":"2026-12-06T19:47:17.544Z","signature":"2864d1538f183327eec9e68c135abd03f80b6f8ff89fea5c96c10cc5388da3ba"} |
+| app | compte créé : session signée (compte, heure, signature) | OK | {"compte":"c-7442f9cb9a3e","le":"2026-12-07T12:32:44.948Z","signature":"f2163fcdd26c907d5d1f8e4be49ea3cc977e6cac75e2831283fd3f0337e4734f"} |
 | app | clé de signature dans IndexedDB « bloom.cles » : HMAC, non exportable | OK | {"trouvee":true,"extractable":false,"algo":"HMAC","exportee":false} |
 | app | vraie signature réutilisée (compte changé en « admin ») : l’administration reste fermée, la session est jetée | OK | bloom.session = null |
 | app | vraie signature réutilisée (heure changée) : l’administration reste fermée, la session est jetée | OK | bloom.session = null |
 | app | vraie signature réutilisée (rôle ajouté) : l’administration reste fermée, la session est jetée | OK | bloom.session = null |
 | app | connexion admin (mot de passe puis code) | NON TESTÉ | mot de passe admin non fourni (BLOOM_MDP_ADMIN) |
-| site | compte créé : session signée (compte, heure, signature) | OK | {"compte":"c-9837ecf6d11b","le":"2026-12-06T19:47:27.927Z","signature":"fe11c777e8f430a24fde949dbae3fc4cb8af4f34b7488393f2c92e5fa740ff6a"} |
+| site | compte créé : session signée (compte, heure, signature) | OK | {"compte":"c-0d6be0934d61","le":"2026-12-07T12:32:56.117Z","signature":"78c026a04a480d1489cd765703b37b8e84713d27989ea4113537b73c5070bcad"} |
 | site | clé de signature dans IndexedDB « bloom.cles » : HMAC, non exportable | OK | {"trouvee":true,"extractable":false,"algo":"HMAC","exportee":false} |
 | site | vraie signature réutilisée (compte changé en « admin ») : l’administration reste fermée, la session est jetée | OK | bloom.session = null |
 | site | vraie signature réutilisée (heure changée) : l’administration reste fermée, la session est jetée | OK | bloom.session = null |

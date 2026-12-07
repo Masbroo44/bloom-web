@@ -9,6 +9,9 @@ import { envoyerMessage, lireGroupe, mesGroupes, messagesDe, reponseDuCoach, use
 import { momentLisible } from '../lib/dates.js';
 import { ReservePartenaire } from './Partenaire.jsx';
 import './partenaire.css';
+import Apparition from '../components/Apparition.jsx';
+import BandeauPage from '../components/BandeauPage.jsx';
+import { V5 } from '../lib/fichiers.js';
 
 // Espace partenaire : « Mes groupes » (pas de maquette web, même mise en page
 // que W18–W20). La liste des groupes du coach, puis une discussion par groupe.
@@ -21,42 +24,45 @@ const DELAI_REPONSE_MS = 2500; // la réponse écrite à l'avance du coach ficti
 
 // ---------- La liste des groupes ----------
 export default function PartenaireGroupes() {
-  useEntete({ retour: RETOUR_ESPACE, titre: 'Mes groupes' });
+  useEntete({ surPhoto: true, surPhotoDesktop: true, retour: RETOUR_ESPACE, titre: 'Mes groupes' });
   const { compte } = useAuth();
   const { donnees: groupes } = useServeur(() => mesGroupes(compte), [compte?.id]);
   if (compte?.role !== 'partenaire') return <ReservePartenaire retour="/partenaire/groupes" />;
 
   return (
-    <div className="page partenaire">
-      <MenuPartenaire compte={compte} />
-      <div className="partenaire__contenu">
-        <h1 className="partenaire__titre seulement-desktop">Mes groupes</h1>
-        <p className="partenaire__intro">Les groupes que tu animes. Écris aux membres ici.</p>
-        {groupes && groupes.length === 0 ? (
-          <div className="givree partenaire__vide">
-            <p className="givree__titre">Aucun groupe pour l’instant</p>
-          </div>
-        ) : null}
-        <div className="groupes">
-          {(groupes ?? []).map((g) => (
-            <Link key={g.id} to={`/partenaire/groupes/${g.id}`} className="ligne groupe-ligne">
-              <span className="ligne__pastille">
-                <Icone nom="avis" />
-              </span>
-              <span className="ligne__textes">
-                <span className="ligne__titre">{g.nom}</span>
-                <span className="ligne__sous-titre">
-                  {g.membres} membres · {g.prive ? 'sur invitation' : 'ouvert à tous'}
+    <>
+      <BandeauPage photo={`${V5}/photos/presentation-1.webp`} largeur="1046" hauteur="1688" cadrage="50% 45%" voile="vert" separateur="vert" className="bandeau-page--court" />
+      <Apparition section className="page partenaire bande-calme bande-calme--vert">
+        <MenuPartenaire compte={compte} />
+        <div className="partenaire__contenu">
+          <h1 className="partenaire__titre seulement-desktop">Mes groupes</h1>
+          <p className="partenaire__intro">Les groupes que tu animes. Écris aux membres ici.</p>
+          {groupes && groupes.length === 0 ? (
+            <div className="givree partenaire__vide">
+              <p className="givree__titre">Aucun groupe pour l’instant</p>
+            </div>
+          ) : null}
+          <div className="groupes">
+            {(groupes ?? []).map((g) => (
+              <Link key={g.id} to={`/partenaire/groupes/${g.id}`} className="ligne groupe-ligne">
+                <span className="ligne__pastille">
+                  <Icone nom="avis" />
                 </span>
-                {g.dernier ? <span className="groupe-ligne__dernier">{g.dernier}</span> : null}
-              </span>
-              {g.exemple ? <MentionExemple /> : null}
-              <Icone nom="chevron" className="ligne__chevron" />
-            </Link>
-          ))}
+                <span className="ligne__textes">
+                  <span className="ligne__titre">{g.nom}</span>
+                  <span className="ligne__sous-titre">
+                    {g.membres} membres · {g.prive ? 'sur invitation' : 'ouvert à tous'}
+                  </span>
+                  {g.dernier ? <span className="groupe-ligne__dernier">{g.dernier}</span> : null}
+                </span>
+                {g.exemple ? <MentionExemple /> : null}
+                <Icone nom="chevron" className="ligne__chevron" />
+              </Link>
+            ))}
+          </div>
         </div>
-      </div>
-    </div>
+      </Apparition>
+    </>
   );
 }
 
@@ -65,26 +71,29 @@ export function PartenaireGroupe() {
   const { id } = useParams();
   const { compte } = useAuth();
   const { donnees: groupe, pret } = useServeur(() => lireGroupe(compte, id), [compte?.id, id]);
-  useEntete({ retour: { to: '/partenaire/groupes', label: 'Retour à mes groupes' }, titre: groupe?.nom ?? 'Groupe' });
+  useEntete({ surPhoto: true, surPhotoDesktop: true, retour: { to: '/partenaire/groupes', label: 'Retour à mes groupes' }, titre: groupe?.nom ?? 'Groupe' });
   if (compte?.role !== 'partenaire') return <ReservePartenaire retour={`/partenaire/groupes/${id}`} />;
 
   return (
-    <div className="page partenaire">
-      <MenuPartenaire compte={compte} />
-      <div className="partenaire__contenu">
-        <Link to="/partenaire/groupes" className="bouton bouton--texte fiche__retour seulement-desktop">
-          <Icone nom="retour" />
-          Retour à mes groupes
-        </Link>
-        {pret && !groupe ? (
-          <div className="givree partenaire__vide">
-            <p className="givree__titre">Groupe introuvable</p>
-            <p className="givree__texte">Ce groupe n’existe pas, ou tu n’en fais pas partie.</p>
-          </div>
-        ) : null}
-        {groupe ? <Discussion groupe={groupe} compte={compte} /> : null}
-      </div>
-    </div>
+    <>
+      <BandeauPage photo={`${V5}/photos/presentation-1.webp`} largeur="1046" hauteur="1688" cadrage="50% 45%" voile="vert" separateur="vert" className="bandeau-page--court" />
+      <Apparition section className="page partenaire bande-calme bande-calme--vert">
+        <MenuPartenaire compte={compte} />
+        <div className="partenaire__contenu">
+          <Link to="/partenaire/groupes" className="bouton bouton--texte fiche__retour seulement-desktop">
+            <Icone nom="retour" />
+            Retour à mes groupes
+          </Link>
+          {pret && !groupe ? (
+            <div className="givree partenaire__vide">
+              <p className="givree__titre">Groupe introuvable</p>
+              <p className="givree__texte">Ce groupe n’existe pas, ou tu n’en fais pas partie.</p>
+            </div>
+          ) : null}
+          {groupe ? <Discussion groupe={groupe} compte={compte} /> : null}
+        </div>
+      </Apparition>
+    </>
   );
 }
 

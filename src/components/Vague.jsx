@@ -3,7 +3,8 @@ import { V5 } from '../lib/fichiers.js';
 // Décor « Vague pinceau · fondu aux extrémités » (Figma, composant « Décor /
 // Vague pinceau »). Trait discret posé dans un coin de la page (vert en haut,
 // bleu « eau » en bas : fichiers « -bleu »), jamais sur une zone d'exercice.
-// Purement décoratif : invisible pour les lecteurs d'écran.
+// Purement décoratif : invisible pour les lecteurs d'écran. Halo « néon »
+// doux de sa couleur (vert en haut, bleu en bas), voir .neon dans layout.css.
 // La position exacte de chaque vague est réglée dans la feuille de style de la
 // page (classe passée en `className`).
 
@@ -25,7 +26,7 @@ export default function Vague({ coin, className = '' }) {
   const masque = masques.map((m) => `url(${DOSSIER}/${m}.svg)`).join(', ');
   return (
     <div
-      className={`vague vague--${coin} ${className}`}
+      className={`vague vague--${coin} neon neon--${coin.startsWith('bas') ? 'bleu' : 'vert'} ${className}`}
       aria-hidden="true"
       style={{ maskImage: masque, WebkitMaskImage: masque }}
     >

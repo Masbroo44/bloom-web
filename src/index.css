@@ -196,6 +196,12 @@ button {
   color: var(--sur-accent);
 }
 
+/* Étiquette « Souffler » (fiche lieu) : turquoise clair, texte bleu nuit (4,9 pour 1) */
+.etiquette--calme {
+  background: var(--couleur-turquoise-clair);
+  color: var(--couleur-bleu-nuit);
+}
+
 /* « Souffler » : la bulle du calme, en bleu (texte et bord). Le fond reste
    celui des autres bulles : ce n'est pas un bouton principal. */
 .bulle--calme {
@@ -248,8 +254,69 @@ button {
   padding: 12px 14px;
   border-radius: var(--rayon-ligne);
   background: var(--surface);
+  box-shadow: var(--ombre-legere); /* un plan posé sur la page */
   color: var(--texte);
   text-decoration: none;
+  transition: box-shadow var(--duree-survol) var(--courbe-douce);
+}
+/* ---------- Carte d'un lieu (grille d'Explorer, CarteLieu.jsx) ----------
+   Photo en haut, nom et précision dessous. Liseré de la catégorie (vert ; bleu
+   pour Souffler) ; au survol, un halo doux de la même couleur. */
+.carte-lieu {
+  --lisere: var(--couleur-vert-tendre);
+  --halo: var(--halo-vert);
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--rayon-carte);
+  background: var(--surface);
+  box-shadow: 0 0 0 2px var(--lisere), var(--ombre-legere);
+  color: var(--texte);
+  text-decoration: none;
+  transition:
+    box-shadow var(--duree-survol) var(--courbe-douce),
+    transform var(--duree-survol) var(--courbe-douce);
+}
+.carte-lieu--souffler {
+  --lisere: var(--couleur-turquoise-clair);
+  --halo: var(--halo-bleu);
+}
+.carte-lieu:hover {
+  box-shadow: 0 0 0 2px var(--lisere), var(--ombre-legere), 0 0 26px 4px var(--halo);
+  transform: translateY(-2px);
+}
+.carte-lieu__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.carte-lieu__textes {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 40px 14px 14px;
+}
+.carte-lieu__titre {
+  font: var(--texte-corps-fort);
+}
+.carte-lieu__sous-titre {
+  font: var(--texte-petit);
+  color: var(--texte-doux);
+}
+.carte-lieu__chevron {
+  position: absolute;
+  right: 12px;
+  bottom: 16px;
+  color: var(--texte-accent);
+}
+
+/* Survol : un halo doux vert, comme les traits néon de la charte */
+.ligne:hover {
+  box-shadow: var(--ombre-legere), 0 0 18px 2px var(--halo-vert);
 }
 .ligne__pastille {
   display: inline-flex;
@@ -268,6 +335,16 @@ button {
   height: 56px;
   border-radius: var(--rayon-petit);
   object-fit: cover;
+}
+/* Liseré de la catégorie autour de la vignette : vert (nature, action), bleu
+   pour Souffler (le souffle, le calme) */
+.ligne__photo--bouger,
+.ligne__photo--manger,
+.ligne__photo--soin {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--couleur-vert-tendre);
+}
+.ligne__photo--souffler {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--couleur-turquoise-clair);
 }
 .ligne__textes {
   display: flex;
@@ -290,6 +367,7 @@ button {
 
 /* Bloc blanc arrondi qui regroupe plusieurs lignes sans fond propre */
 .bloc-liste {
+  box-shadow: var(--ombre-legere); /* un plan posé sur la page */
   overflow: hidden;
   margin: 0;
   padding: 0;

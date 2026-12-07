@@ -23,6 +23,8 @@ import {
 import { aCommence, dureeLisible, heureLisible, jourIso, jourLisible } from '../lib/dates.js';
 import './partenaire.css';
 import { V5 } from '../lib/fichiers.js';
+import Apparition from '../components/Apparition.jsx';
+import BandeauPage from '../components/BandeauPage.jsx';
 
 // Espace partenaire V5 : W18 (tableau de bord) / M17, W19 (créer un événement),
 // W20 (mes événements). Le coach publie des activités gratuites, ouvertes à
@@ -75,54 +77,57 @@ const somme = (evenements, champ) => evenements.reduce((total, e) => total + e[c
 
 // ---------- W18 / M17 : tableau de bord ----------
 export default function Partenaire() {
-  useEntete();
+  useEntete({ surPhoto: true, surPhotoDesktop: true });
   const { compte } = useAuth();
   const { donnees: evenements } = useServeur(() => evenementsDe(compte), [compte?.id]);
   if (compte?.role !== 'partenaire') return <ReservePartenaire />;
 
   const prochains = aVenir(evenements);
   return (
-    <div className="page partenaire">
-      <MenuPartenaire compte={compte} />
-      <div className="partenaire__contenu">
-        <h1 className="partenaire__titre">Bonjour, {compte.nom}</h1>
-        {compte.exemple ? (
-          <p className="partenaire__exemple">
-            <MentionExemple texte="coach partenaire" />
-          </p>
-        ) : null}
-        <p className="partenaire__intro">Tes activités gratuites, publiées pour tous les utilisateurs Bloom.</p>
+    <>
+      <BandeauPage photo={`${V5}/photos/presentation-1.webp`} largeur="1046" hauteur="1688" cadrage="50% 45%" voile="vert" separateur="vert" className="bandeau-page--court" />
+      <Apparition section className="page partenaire bande-calme bande-calme--vert">
+        <MenuPartenaire compte={compte} />
+        <div className="partenaire__contenu">
+          <h1 className="partenaire__titre">Bonjour, {compte.nom}</h1>
+          {compte.exemple ? (
+            <p className="partenaire__exemple">
+              <MentionExemple texte="coach partenaire" />
+            </p>
+          ) : null}
+          <p className="partenaire__intro">Tes activités gratuites, publiées pour tous les utilisateurs Bloom.</p>
 
-        <div className="chiffres" aria-busy={!evenements}>
-          <Chiffre label="Événements publiés" valeur={evenements ? evenements.length : '–'} />
-          <Chiffre label="Inscriptions à venir" valeur={evenements ? somme(prochains, 'inscrits') : '–'} />
-          <Chiffre label="Places restantes" valeur={evenements ? somme(prochains, 'restantes') : '–'} />
+          <div className="chiffres" aria-busy={!evenements}>
+            <Chiffre label="Événements publiés" valeur={evenements ? evenements.length : '–'} />
+            <Chiffre label="Inscriptions à venir" valeur={evenements ? somme(prochains, 'inscrits') : '–'} />
+            <Chiffre label="Places restantes" valeur={evenements ? somme(prochains, 'restantes') : '–'} />
+          </div>
+
+          <div className="partenaire__actions">
+            <Link to="/partenaire/creer" className="bouton bouton--primaire">
+              <Icone nom="plus" />
+              Créer un événement
+            </Link>
+            <Link to="/partenaire/evenements" className="bouton bouton--contour">
+              Voir mes événements
+            </Link>
+            <Link to="/partenaire/groupes" className="bouton bouton--contour seulement-mobile">
+              <Icone nom="avis" />
+              Mes groupes
+            </Link>
+          </div>
+
+          <h2 className="partenaire__intertitre">Prochains événements</h2>
+          {evenements && prochains.length === 0 ? <AucunEvenement /> : null}
+          {prochains.slice(0, 3).map((e) => (
+            <LigneEvenement key={e.id} evenement={e} to={`/partenaire/evenements?ev=${e.id}`}>
+              {e.masque ? <span className="ligne-evenement__alerte">Masqué par l’équipe BLOOM</span> : null}
+            </LigneEvenement>
+          ))}
+          <Regles mobile />
         </div>
-
-        <div className="partenaire__actions">
-          <Link to="/partenaire/creer" className="bouton bouton--primaire">
-            <Icone nom="plus" />
-            Créer un événement
-          </Link>
-          <Link to="/partenaire/evenements" className="bouton bouton--contour">
-            Voir mes événements
-          </Link>
-          <Link to="/partenaire/groupes" className="bouton bouton--contour seulement-mobile">
-            <Icone nom="avis" />
-            Mes groupes
-          </Link>
-        </div>
-
-        <h2 className="partenaire__intertitre">Prochains événements</h2>
-        {evenements && prochains.length === 0 ? <AucunEvenement /> : null}
-        {prochains.slice(0, 3).map((e) => (
-          <LigneEvenement key={e.id} evenement={e} to={`/partenaire/evenements?ev=${e.id}`}>
-            {e.masque ? <span className="ligne-evenement__alerte">Masqué par l’équipe BLOOM</span> : null}
-          </LigneEvenement>
-        ))}
-        <Regles mobile />
-      </div>
-    </div>
+      </Apparition>
+    </>
   );
 }
 
@@ -130,7 +135,7 @@ export default function Partenaire() {
 const VIDE = { titre: '', date: '', heure: '', minutes: '30', places: '', niveau: NIVEAUX[0], rendezVous: '', description: '' };
 
 export function PartenaireCreer() {
-  useEntete({ retour: { to: '/partenaire', label: 'Retour à l’espace partenaire' }, titre: 'Créer un événement' });
+  useEntete({ surPhoto: true, surPhotoDesktop: true, retour: { to: '/partenaire', label: 'Retour à l’espace partenaire' }, titre: 'Créer un événement' });
   const { compte } = useAuth();
   const navigate = useNavigate();
   const [champs, setChamps] = useState(VIDE);
@@ -170,105 +175,108 @@ export function PartenaireCreer() {
   }
 
   return (
-    <div className="page partenaire">
-      <MenuPartenaire compte={compte} />
-      <form className="partenaire__contenu" onSubmit={publier} noValidate>
-        <h1 className="partenaire__titre seulement-desktop">Créer un événement</h1>
-        <p className="partenaire__intro">Gratuit, ouvert à tous les utilisateurs Bloom. Publié directement.</p>
+    <>
+      <BandeauPage photo={`${V5}/photos/presentation-1.webp`} largeur="1046" hauteur="1688" cadrage="50% 45%" voile="vert" separateur="vert" className="bandeau-page--court" />
+      <Apparition section className="page partenaire bande-calme bande-calme--vert">
+        <MenuPartenaire compte={compte} />
+        <form className="partenaire__contenu" onSubmit={publier} noValidate>
+          <h1 className="partenaire__titre seulement-desktop">Créer un événement</h1>
+          <p className="partenaire__intro">Gratuit, ouvert à tous les utilisateurs Bloom. Publié directement.</p>
 
-        <div className="creer">
-          <div className="formulaire">
-            <Champ id="ev-titre" label="Titre" placeholder="Ex. Yoga doux du midi" maxLength={60} valeur={champs.titre} onChange={maj('titre')} />
-            <ChoixLieu
-              lieu={lieu}
-              onChoisir={(choisi) => {
-                setLieu(choisi);
-                setErreur('');
-              }}
-            />
-            <Champ
-              id="ev-rdv"
-              label="Point de rendez-vous (facultatif)"
-              placeholder="Ex. À l’entrée principale du jardin"
-              maxLength={80}
-              valeur={champs.rendezVous}
-              onChange={maj('rendezVous')}
-            />
-            <div className="formulaire__duo">
-              <Champ id="ev-date" label="Date" type="date" min={jourIso()} valeur={champs.date} onChange={maj('date')} />
-              <Champ id="ev-heure" label="Heure" type="time" valeur={champs.heure} onChange={maj('heure')} />
-            </div>
-            <div className="formulaire__duo">
-              <Choix id="ev-duree" label="Durée" valeur={champs.minutes} onChange={maj('minutes')}>
-                {DUREES.map((d) => (
-                  <option key={d} value={d}>
-                    {dureeLisible(d)}
-                  </option>
-                ))}
-              </Choix>
-              <Choix id="ev-niveau" label="Niveau" valeur={champs.niveau} onChange={maj('niveau')}>
-                {NIVEAUX.map((n) => (
-                  <option key={n}>{n}</option>
-                ))}
-              </Choix>
-            </div>
-            <div className="formulaire__duo">
-              <Champ id="ev-places" label="Nombre de places" type="number" min="1" max="100" placeholder="Ex. 15" valeur={champs.places} onChange={maj('places')} />
+          <div className="creer">
+            <div className="formulaire">
+              <Champ id="ev-titre" label="Titre" placeholder="Ex. Yoga doux du midi" maxLength={60} valeur={champs.titre} onChange={maj('titre')} />
+              <ChoixLieu
+                lieu={lieu}
+                onChoisir={(choisi) => {
+                  setLieu(choisi);
+                  setErreur('');
+                }}
+              />
+              <Champ
+                id="ev-rdv"
+                label="Point de rendez-vous (facultatif)"
+                placeholder="Ex. À l’entrée principale du jardin"
+                maxLength={80}
+                valeur={champs.rendezVous}
+                onChange={maj('rendezVous')}
+              />
+              <div className="formulaire__duo">
+                <Champ id="ev-date" label="Date" type="date" min={jourIso()} valeur={champs.date} onChange={maj('date')} />
+                <Champ id="ev-heure" label="Heure" type="time" valeur={champs.heure} onChange={maj('heure')} />
+              </div>
+              <div className="formulaire__duo">
+                <Choix id="ev-duree" label="Durée" valeur={champs.minutes} onChange={maj('minutes')}>
+                  {DUREES.map((d) => (
+                    <option key={d} value={d}>
+                      {dureeLisible(d)}
+                    </option>
+                  ))}
+                </Choix>
+                <Choix id="ev-niveau" label="Niveau" valeur={champs.niveau} onChange={maj('niveau')}>
+                  {NIVEAUX.map((n) => (
+                    <option key={n}>{n}</option>
+                  ))}
+                </Choix>
+              </div>
+              <div className="formulaire__duo">
+                <Champ id="ev-places" label="Nombre de places" type="number" min="1" max="100" placeholder="Ex. 15" valeur={champs.places} onChange={maj('places')} />
+                <div className="champ">
+                  <span className="champ__label">Prix</span>
+                  <span className="champ__gratuit">
+                    <Icone nom="coche" />
+                    Gratuit · seule option
+                  </span>
+                </div>
+              </div>
               <div className="champ">
-                <span className="champ__label">Prix</span>
-                <span className="champ__gratuit">
-                  <Icone nom="coche" />
-                  Gratuit · seule option
-                </span>
+                <label className="champ__label" htmlFor="ev-description">
+                  Description
+                </label>
+                <textarea
+                  id="ev-description"
+                  className="champ__saisie champ__saisie--longue"
+                  placeholder="Ce que vous ferez ensemble, matériel conseillé…"
+                  maxLength={280}
+                  value={champs.description}
+                  onChange={maj('description')}
+                />
               </div>
             </div>
-            <div className="champ">
-              <label className="champ__label" htmlFor="ev-description">
-                Description
-              </label>
-              <textarea
-                id="ev-description"
-                className="champ__saisie champ__saisie--longue"
-                placeholder="Ce que vous ferez ensemble, matériel conseillé…"
-                maxLength={280}
-                value={champs.description}
-                onChange={maj('description')}
-              />
-            </div>
-          </div>
 
-          <div className="apercu">
-            <p className="apercu__titre">Aperçu dans l’app</p>
-            <div className="apercu__carte">
-              <img src={`${V5}/photos/partenaire-apercu.webp`} alt="" width="480" height="320" loading="lazy" decoding="async" />
-              <div className="apercu__texte">
-                <p className="ligne__titre">{champs.titre || 'Titre de l’événement'}</p>
-                <p className="ligne__sous-titre">{infosApercu}</p>
-                <div className="apercu__etiquettes">
-                  <span className="etiquette etiquette--clair">Gratuit</span>
-                  {champs.places ? <span className="etiquette etiquette--clair">{champs.places} places</span> : null}
+            <div className="apercu">
+              <p className="apercu__titre">Aperçu dans l’app</p>
+              <div className="apercu__carte">
+                <img src={`${V5}/photos/partenaire-apercu.webp`} alt="" width="480" height="320" loading="lazy" decoding="async" />
+                <div className="apercu__texte">
+                  <p className="ligne__titre">{champs.titre || 'Titre de l’événement'}</p>
+                  <p className="ligne__sous-titre">{infosApercu}</p>
+                  <div className="apercu__etiquettes">
+                    <span className="etiquette etiquette--clair">Gratuit</span>
+                    {champs.places ? <span className="etiquette etiquette--clair">{champs.places} places</span> : null}
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        {erreur ? (
-          <p className="partenaire__erreur" role="alert">
-            {erreur}
-          </p>
-        ) : null}
-        <div className="partenaire__actions">
-          <button type="submit" className="bouton bouton--primaire" disabled={attente}>
-            Publier l’événement
-          </button>
-          <Link to="/partenaire" className="bouton bouton--texte">
-            Annuler
-          </Link>
-        </div>
-        <p className="partenaire__note">Publication immédiate. L’équipe Bloom n’intervient qu’en cas de signalement.</p>
-      </form>
-    </div>
+          {erreur ? (
+            <p className="partenaire__erreur" role="alert">
+              {erreur}
+            </p>
+          ) : null}
+          <div className="partenaire__actions">
+            <button type="submit" className="bouton bouton--primaire" disabled={attente}>
+              Publier l’événement
+            </button>
+            <Link to="/partenaire" className="bouton bouton--texte">
+              Annuler
+            </Link>
+          </div>
+          <p className="partenaire__note">Publication immédiate. L’équipe Bloom n’intervient qu’en cas de signalement.</p>
+        </form>
+      </Apparition>
+    </>
   );
 }
 
@@ -298,7 +306,7 @@ function Choix({ id, label, valeur, onChange, children }) {
 
 // ---------- W20 : mes événements, avec la liste des inscrits ----------
 export function PartenaireEvenements() {
-  useEntete({ retour: { to: '/partenaire', label: 'Retour à l’espace partenaire' }, titre: 'Mes événements' });
+  useEntete({ surPhoto: true, surPhotoDesktop: true, retour: { to: '/partenaire', label: 'Retour à l’espace partenaire' }, titre: 'Mes événements' });
   const { compte } = useAuth();
   const [parametres, setParametres] = useSearchParams();
   const { donnees: evenements, recharger } = useServeur(() => evenementsDe(compte), [compte?.id]);
@@ -314,46 +322,49 @@ export function PartenaireEvenements() {
   }
 
   return (
-    <div className="page partenaire">
-      <MenuPartenaire compte={compte} />
-      <div className="partenaire__contenu">
-        <div className="partenaire__entete">
-          <h1 className="partenaire__titre seulement-desktop">Mes événements</h1>
-          <Link to="/partenaire/creer" className="bouton bouton--primaire">
-            <Icone nom="plus" />
-            Créer un événement
-          </Link>
-        </div>
-
-        {publie ? (
-          <div className="givree partenaire__publie" role="status">
-            <p className="givree__titre">Ton événement est publié</p>
-            <p className="givree__texte">Il est déjà visible dans Activités.</p>
+    <>
+      <BandeauPage photo={`${V5}/photos/presentation-1.webp`} largeur="1046" hauteur="1688" cadrage="50% 45%" voile="vert" separateur="vert" className="bandeau-page--court" />
+      <Apparition section className="page partenaire bande-calme bande-calme--vert">
+        <MenuPartenaire compte={compte} />
+        <div className="partenaire__contenu">
+          <div className="partenaire__entete">
+            <h1 className="partenaire__titre seulement-desktop">Mes événements</h1>
+            <Link to="/partenaire/creer" className="bouton bouton--primaire">
+              <Icone nom="plus" />
+              Créer un événement
+            </Link>
           </div>
-        ) : null}
 
-        {evenements && evenements.length === 0 ? <AucunEvenement /> : null}
-        {evenements && evenements.length > 0 ? (
-          <div className="mes-evenements">
-            <div className="mes-evenements__liste">
-              {evenements.map((e) => (
-                <LigneEvenement
-                  key={e.id}
-                  evenement={e}
-                  actif={e.id === choisi?.id}
-                  onClick={() => setParametres({ ev: e.id }, { replace: true })}
-                >
-                  {e.date < jourIso() ? <span className="ligne-evenement__alerte">Passé</span> : null}
-                  {e.masque ? <span className="ligne-evenement__alerte">Masqué par l’équipe BLOOM</span> : null}
-                </LigneEvenement>
-              ))}
+          {publie ? (
+            <div className="givree partenaire__publie" role="status">
+              <p className="givree__titre">Ton événement est publié</p>
+              <p className="givree__texte">Il est déjà visible dans Activités.</p>
             </div>
-            {choisi ? <Inscrits key={choisi.id} evenement={choisi} onSupprimer={() => supprimer(choisi.id)} /> : null}
-          </div>
-        ) : null}
-        <Regles mobile />
-      </div>
-    </div>
+          ) : null}
+
+          {evenements && evenements.length === 0 ? <AucunEvenement /> : null}
+          {evenements && evenements.length > 0 ? (
+            <div className="mes-evenements">
+              <div className="mes-evenements__liste">
+                {evenements.map((e) => (
+                  <LigneEvenement
+                    key={e.id}
+                    evenement={e}
+                    actif={e.id === choisi?.id}
+                    onClick={() => setParametres({ ev: e.id }, { replace: true })}
+                  >
+                    {e.date < jourIso() ? <span className="ligne-evenement__alerte">Passé</span> : null}
+                    {e.masque ? <span className="ligne-evenement__alerte">Masqué par l’équipe BLOOM</span> : null}
+                  </LigneEvenement>
+                ))}
+              </div>
+              {choisi ? <Inscrits key={choisi.id} evenement={choisi} onSupprimer={() => supprimer(choisi.id)} /> : null}
+            </div>
+          ) : null}
+          <Regles mobile />
+        </div>
+      </Apparition>
+    </>
   );
 }
 

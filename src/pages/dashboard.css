@@ -33,7 +33,7 @@
 }
 .chiffre-cle__valeur {
   font: var(--texte-titre-xl);
-  color: var(--texte-accent);
+  color: var(--chiffre-calme); /* les données : en bleu, comme l'eau et le calme */
 }
 .chiffre-cle__libelle {
   color: var(--texte-doux);

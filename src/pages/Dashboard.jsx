@@ -6,6 +6,8 @@ import { COURBE, DUREES } from '../motion.js';
 import { useData } from '../data/DataContext.jsx';
 import { useEntete } from '../components/EnteteContext.jsx';
 import './dashboard.css';
+import BandeauPage from '../components/BandeauPage.jsx';
+import { V5 } from '../lib/fichiers.js';
 
 // Données de la ville V5 (Figma W21 desktop, M18 mobile). Les chiffres viennent
 // de public/data/stats.json, calculé par le pipeline à partir des jeux ouverts
@@ -73,7 +75,7 @@ function BarreHorizontale({ libelle, valeur, part, libelleMobile }) {
 }
 
 export default function Dashboard() {
-  useEntete({ titre: 'Données de la ville', retour: { to: '/infos', label: 'Retour aux infos' } });
+  useEntete({ surPhoto: true, surPhotoDesktop: true, titre: 'Données de la ville', retour: { to: '/infos', label: 'Retour aux infos' } });
   const { status, stats } = useData();
 
   if (status !== 'ready' || !stats) {
@@ -94,118 +96,119 @@ export default function Dashboard() {
   const maxMarche = Math.max(...marches.values);
 
   return (
-    <div className="page donnees">
-      <header className="donnees__entete">
+    <>
+      <BandeauPage photo={`${V5}/photos/position-refusee.webp`} largeur="1046" hauteur="1688" cadrage="50% 62%" voile="bleu" separateur="bleu">
         <h1 className="donnees__titre seulement-desktop">Données de la ville</h1>
         <p className="donnees__intro">
           Les données publiques de Toulouse qui font tourner BLOOM. Chaque chiffre vient d’un jeu ouvert, cité dans{' '}
           <Link to="/infos#sources">Infos</Link>.
         </p>
-      </header>
+      </BandeauPage>
+      <Apparition section className="page donnees bande-calme">
+        <div className="donnees__chiffres">
+          {[
+            [totaux.bouger, 'équipements sportifs'],
+            [totaux.souffler, 'espaces verts recensés'],
+            [totaux.manger, 'marchés alimentaires'],
+          ].map(([valeur, libelle], i) => (
+            <Apparition key={libelle} rang={i} className="chiffre-cle">
+              <p className="chiffre-cle__valeur">
+                <Compteur valeur={valeur} />
+              </p>
+              <p className="chiffre-cle__libelle">{libelle}</p>
+            </Apparition>
+          ))}
+        </div>
 
-      <div className="donnees__chiffres">
-        {[
-          [totaux.bouger, 'équipements sportifs'],
-          [totaux.souffler, 'espaces verts recensés'],
-          [totaux.manger, 'marchés alimentaires'],
-        ].map(([valeur, libelle], i) => (
-          <Apparition key={libelle} rang={i} className="chiffre-cle">
-            <p className="chiffre-cle__valeur">
-              <Compteur valeur={valeur} />
-            </p>
-            <p className="chiffre-cle__libelle">{libelle}</p>
-          </Apparition>
-        ))}
-      </div>
-
-      <div className="donnees__grille">
-        <Apparition as="section" rang={0} className="donnees__carte" aria-labelledby="titre-equipements">
-          <h2 id="titre-equipements" className="donnees__carte-titre">
-            Quels équipements sportifs ?
-          </h2>
-          <div className="donnees__barres">
-            {familles.labels.slice(0, 5).map((l, i) => (
-              <BarreHorizontale
-                key={l}
-                libelle={FAMILLES[l] ?? l}
-                valeur={fmt(familles.values[i])}
-                part={familles.values[i] / maxFamille}
-              />
-            ))}
-          </div>
-          <p className="donnees__note">
-            Top 5 des familles sur {fmt(totaux.bouger)} équipements (un site peut en regrouper plusieurs).
-          </p>
-        </Apparition>
-
-        <Apparition as="section" rang={1} className="donnees__carte donnees__carte--calme" aria-labelledby="titre-verts">
-          <h2 id="titre-verts" className="donnees__carte-titre">
-            Où respirer ?
-          </h2>
-          <div className="donnees__barres">
-            {verts.labels.slice(0, 5).map((l, i) => (
-              <BarreHorizontale
-                key={l}
-                libelle={`Secteur ${l}`}
-                valeur={fmt(verts.values[i])}
-                part={verts.values[i] / maxVert}
-              />
-            ))}
-          </div>
-          <p className="donnees__note">
-            Espaces verts par quartier (codes de secteur), top 5 sur {fmt(totaux.souffler)}.
-          </p>
-        </Apparition>
-
-        <Apparition as="section" rang={2} className="donnees__carte" aria-labelledby="titre-marches">
-          <h2 id="titre-marches" className="donnees__carte-titre">
-            Quel jour pour un marché ?
-          </h2>
-          <ul className="jours">
-            {marches.labels.map((jour, i) => (
-              <li key={jour} className="jour">
-                <span className="jour__colonne">
-                  <span className="jour__valeur">{marches.values[i]}</span>
-                  <span className="jour__barre" style={{ height: `${(marches.values[i] / maxMarche) * 100}%` }} />
-                </span>
-                <span className="jour__nom" aria-label={jour}>
-                  {JOURS[jour]}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="donnees__note">
-            {fmt(totaux.manger)} marchés alimentaires. Nombre de marchés tenus chaque jour de la semaine.
-          </p>
-        </Apparition>
-
-        <Apparition as="section" rang={3} className="donnees__carte" aria-labelledby="titre-acces">
-          <h2 id="titre-acces" className="donnees__carte-titre">
-            Accès aux équipements
-          </h2>
-          <div className="acces">
-            <p className="acces__pct">{pct(libre.libre, libre.total)} %</p>
-            <BarreHorizontale
-              libelle="En accès libre"
-              valeur={`${fmt(libre.libre)} sur ${fmt(libre.total)}`}
-              part={libre.libre / libre.total}
-            />
-            <p className="donnees__note">« Accès libre » est un champ de la source : ni gratuit, ni sans réservation.</p>
-          </div>
-          <div className="acces">
-            <p className="acces__pct">{pct(psh.oui, psh.total)} %</p>
-            <BarreHorizontale
-              libelle="Signalés accessibles (mobilité réduite)"
-              libelleMobile="Mobilité réduite"
-              valeur={`${fmt(psh.oui)} sur ${fmt(psh.total)}`}
-              part={psh.oui / psh.total}
-            />
+        <div className="donnees__grille">
+          <Apparition as="section" rang={0} className="donnees__carte" aria-labelledby="titre-equipements">
+            <h2 id="titre-equipements" className="donnees__carte-titre">
+              Quels équipements sportifs ?
+            </h2>
+            <div className="donnees__barres">
+              {familles.labels.slice(0, 5).map((l, i) => (
+                <BarreHorizontale
+                  key={l}
+                  libelle={FAMILLES[l] ?? l}
+                  valeur={fmt(familles.values[i])}
+                  part={familles.values[i] / maxFamille}
+                />
+              ))}
+            </div>
             <p className="donnees__note">
-              Pour les autres, la source ne dit rien : ce n’est pas une inaccessibilité avérée.
+              Top 5 des familles sur {fmt(totaux.bouger)} équipements (un site peut en regrouper plusieurs).
             </p>
-          </div>
-        </Apparition>
-      </div>
-    </div>
+          </Apparition>
+
+          <Apparition as="section" rang={1} className="donnees__carte donnees__carte--calme" aria-labelledby="titre-verts">
+            <h2 id="titre-verts" className="donnees__carte-titre">
+              Où respirer ?
+            </h2>
+            <div className="donnees__barres">
+              {verts.labels.slice(0, 5).map((l, i) => (
+                <BarreHorizontale
+                  key={l}
+                  libelle={`Secteur ${l}`}
+                  valeur={fmt(verts.values[i])}
+                  part={verts.values[i] / maxVert}
+                />
+              ))}
+            </div>
+            <p className="donnees__note">
+              Espaces verts par quartier (codes de secteur), top 5 sur {fmt(totaux.souffler)}.
+            </p>
+          </Apparition>
+
+          <Apparition as="section" rang={2} className="donnees__carte" aria-labelledby="titre-marches">
+            <h2 id="titre-marches" className="donnees__carte-titre">
+              Quel jour pour un marché ?
+            </h2>
+            <ul className="jours">
+              {marches.labels.map((jour, i) => (
+                <li key={jour} className="jour">
+                  <span className="jour__colonne">
+                    <span className="jour__valeur">{marches.values[i]}</span>
+                    <span className="jour__barre" style={{ height: `${(marches.values[i] / maxMarche) * 100}%` }} />
+                  </span>
+                  <span className="jour__nom" aria-label={jour}>
+                    {JOURS[jour]}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="donnees__note">
+              {fmt(totaux.manger)} marchés alimentaires. Nombre de marchés tenus chaque jour de la semaine.
+            </p>
+          </Apparition>
+
+          <Apparition as="section" rang={3} className="donnees__carte" aria-labelledby="titre-acces">
+            <h2 id="titre-acces" className="donnees__carte-titre">
+              Accès aux équipements
+            </h2>
+            <div className="acces">
+              <p className="acces__pct">{pct(libre.libre, libre.total)} %</p>
+              <BarreHorizontale
+                libelle="En accès libre"
+                valeur={`${fmt(libre.libre)} sur ${fmt(libre.total)}`}
+                part={libre.libre / libre.total}
+              />
+              <p className="donnees__note">« Accès libre » est un champ de la source : ni gratuit, ni sans réservation.</p>
+            </div>
+            <div className="acces">
+              <p className="acces__pct">{pct(psh.oui, psh.total)} %</p>
+              <BarreHorizontale
+                libelle="Signalés accessibles (mobilité réduite)"
+                libelleMobile="Mobilité réduite"
+                valeur={`${fmt(psh.oui)} sur ${fmt(psh.total)}`}
+                part={psh.oui / psh.total}
+              />
+              <p className="donnees__note">
+                Pour les autres, la source ne dit rien : ce n’est pas une inaccessibilité avérée.
+              </p>
+            </div>
+          </Apparition>
+        </div>
+      </Apparition>
+    </>
   );
 }

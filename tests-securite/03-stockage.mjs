@@ -190,6 +190,8 @@ export default async function stockage({ navigateur, rapport, resume }) {
   // ---------- App : compte créé sur le téléphone, inscription, message ----------
   {
     const page = await ouvrirPage(navigateur, { avantChargement: appDejaOuverte });
+    // Mot de passe FICTIF d'un compte jetable, créé puis oublié par ce test dans
+    // un navigateur de test : ce n'est pas un secret.
     const MDP = 'un-mot-de-passe-de-test-31';
     await aller(page, URL_APP + '/compte', 1200);
     await toucher(page, 'Créer un compte');

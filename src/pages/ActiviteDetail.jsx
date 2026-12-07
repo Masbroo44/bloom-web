@@ -21,6 +21,8 @@ import {
 import './fiche.css';
 import './activities.css';
 import { V5 } from '../lib/fichiers.js';
+import Apparition from '../components/Apparition.jsx';
+import BandeauPage from '../components/BandeauPage.jsx';
 
 // Détail d'une activité (Figma W11 / M11) et « Ta place est réservée » (W12 / M12).
 // Un événement inventé porte la mention « Exemple » (étiquettes et organisateur).
@@ -34,7 +36,7 @@ export default function ActiviteDetail() {
   const { places } = useData();
   const [erreurCarte, setErreurCarte] = useState(null);
   const { donnees: evenement, pret, recharger } = useServeur(() => lireEvenement(id), [id]);
-  useEntete({ retour: RETOUR });
+  useEntete({ surPhoto: true, surPhotoDesktop: true, retour: RETOUR });
 
   if (!pret) return <div className="route-loading" aria-busy="true" />;
   if (!evenement || (evenement.masque && compte?.role !== 'admin')) return <ActiviteIntrouvable />;
@@ -44,84 +46,87 @@ export default function ActiviteDetail() {
   const restantes = evenement.restantes > 0 ? `${evenement.restantes} place${evenement.restantes > 1 ? 's' : ''} restante${evenement.restantes > 1 ? 's' : ''}` : 'Complet';
 
   return (
-    <div className="page activite">
-      <div className="activite__contenu">
-        <Link to="/activites" className="bouton bouton--texte fiche__retour">
-          <Icone nom="retour" />
-          Retour aux activités
-        </Link>
+    <>
+      <BandeauPage photo={`${V5}/photos/presentation-3.webp`} largeur="1046" hauteur="1688" cadrage="50% 55%" voile="vert" separateur="vert" className="bandeau-page--court" />
+      <Apparition section className="page activite bande-calme bande-calme--vert">
+        <div className="activite__contenu">
+          <Link to="/activites" className="bouton bouton--texte fiche__retour">
+            <Icone nom="retour" />
+            Retour aux activités
+          </Link>
 
-        <div className="fiche__titres">
-          <h1 className="fiche__titre">{evenement.titre}</h1>
-          <p className="fiche__sous-titre">
-            {jourLisible(evenement.date)} · {heureLisible(evenement.heure)} · {dureeLisible(evenement.minutes)}
-          </p>
-        </div>
+          <div className="fiche__titres">
+            <h1 className="fiche__titre">{evenement.titre}</h1>
+            <p className="fiche__sous-titre">
+              {jourLisible(evenement.date)} · {heureLisible(evenement.heure)} · {dureeLisible(evenement.minutes)}
+            </p>
+          </div>
 
-        <div className="fiche__etiquettes">
-          <span className="etiquette etiquette--vert">{categorie?.label ?? 'Bouger'}</span>
-          <span className="etiquette etiquette--clair">{evenement.niveau}</span>
-          <span className="etiquette etiquette--clair">{restantes}</span>
-          {evenement.exemple ? <MentionExemple /> : null}
-        </div>
+          <div className="fiche__etiquettes">
+            <span className="etiquette etiquette--vert">{categorie?.label ?? 'Bouger'}</span>
+            <span className="etiquette etiquette--clair">{evenement.niveau}</span>
+            <span className="etiquette etiquette--clair">{restantes}</span>
+            {evenement.exemple ? <MentionExemple /> : null}
+          </div>
 
-        {evenement.masque ? (
-          <p className="activite__message" role="status">
-            Masquée par l’équipe BLOOM : les autres ne la voient plus.
-          </p>
-        ) : null}
+          {evenement.masque ? (
+            <p className="activite__message" role="status">
+              Masquée par l’équipe BLOOM : les autres ne la voient plus.
+            </p>
+          ) : null}
 
-        <div className="givree">
-          <p className="givree__titre">Ce que tu vas faire</p>
-          <p className="givree__texte">{evenement.description}</p>
-        </div>
+          <div className="givree">
+            <p className="givree__titre">Ce que tu vas faire</p>
+            <p className="givree__texte">{evenement.description}</p>
+          </div>
 
-        <ul className="bloc-liste">
-          <li>
-            <Link to={`/lieu/${evenement.lieu}`} className="ligne">
+          <ul className="bloc-liste">
+            <li>
+              <Link to={`/lieu/${evenement.lieu}`} className="ligne">
+                <span className="ligne__pastille">
+                  <Icone nom="itineraire" />
+                </span>
+                <span className="ligne__textes">
+                  <span className="ligne__titre">{evenement.lieuNom}</span>
+                  <span className="ligne__sous-titre">{evenement.rendezVous || 'Voir la fiche du lieu'}</span>
+                </span>
+                <Icone nom="chevron" className="ligne__chevron" />
+              </Link>
+            </li>
+            <li className="activite__organisateur">
               <span className="ligne__pastille">
-                <Icone nom="itineraire" />
+                <Icone nom={categorie?.icone ?? 'bouger'} />
               </span>
               <span className="ligne__textes">
-                <span className="ligne__titre">{evenement.lieuNom}</span>
-                <span className="ligne__sous-titre">{evenement.rendezVous || 'Voir la fiche du lieu'}</span>
+                <span className="ligne__titre">Organisé par {evenement.organisateurNom}</span>
+                <span className="ligne__sous-titre">
+                  {evenement.exemple ? 'Exemple · coach partenaire' : 'Coach partenaire'} · {evenement.places} personnes
+                  maximum
+                </span>
               </span>
-              <Icone nom="chevron" className="ligne__chevron" />
-            </Link>
-          </li>
-          <li className="activite__organisateur">
-            <span className="ligne__pastille">
-              <Icone nom={categorie?.icone ?? 'bouger'} />
-            </span>
-            <span className="ligne__textes">
-              <span className="ligne__titre">Organisé par {evenement.organisateurNom}</span>
-              <span className="ligne__sous-titre">
-                {evenement.exemple ? 'Exemple · coach partenaire' : 'Coach partenaire'} · {evenement.places} personnes
-                maximum
-              </span>
-            </span>
-          </li>
-        </ul>
+            </li>
+          </ul>
 
-        <Actions evenement={evenement} compte={compte} recharger={recharger} />
-        <Signaler id={evenement.id} />
-      </div>
+          <Actions evenement={evenement} compte={compte} recharger={recharger} />
+          <Signaler id={evenement.id} />
+        </div>
 
-      {lieu ? (
-        <CarteBloc
-          className="activite__carte"
-          label={`Carte : ${evenement.lieuNom}`}
-          erreur={erreurCarte}
-          onErreur={setErreurCarte}
-          lieux={[lieu]}
-          selectionId={lieu.id}
-          centre={{ lon: lieu.lon, lat: lieu.lat }}
-          zoom={15}
-        />
-      ) : (
-        <div className="carte-bloc activite__carte" aria-hidden="true" />
-      )}
-    </div>
+        {lieu ? (
+          <CarteBloc
+            className="activite__carte"
+            label={`Carte : ${evenement.lieuNom}`}
+            erreur={erreurCarte}
+            onErreur={setErreurCarte}
+            lieux={[lieu]}
+            selectionId={lieu.id}
+            centre={{ lon: lieu.lon, lat: lieu.lat }}
+            zoom={15}
+          />
+        ) : (
+          <div className="carte-bloc activite__carte" aria-hidden="true" />
+        )}
+      </Apparition>
+    </>
   );
 }
 
@@ -278,7 +283,7 @@ export function ActiviteReservee() {
   const { id } = useParams();
   const { compte } = useAuth();
   const { donnees: evenement, pret } = useServeur(() => lireEvenement(id), [id]);
-  useEntete({ retour: RETOUR });
+  useEntete({ surPhoto: true, surPhotoDesktop: true, retour: RETOUR });
 
   if (!pret) return <div className="route-loading" aria-busy="true" />;
   // Pas (ou plus) inscrit : retour à la fiche de l'activité
@@ -286,30 +291,33 @@ export function ActiviteReservee() {
 
   const quand = `${jourLisible(evenement.date).toLowerCase()} à ${heureLisible(evenement.heure)}`;
   return (
-    <div className="page reservee">
-      <div className="reservee__carte">
-        <span className="reservee__pousse">
-          <img src={`${V5}/mascotte/pousse-bravo.webp`} alt="" width="40" height="46" decoding="async" />
-        </span>
-        <h1 className="reservee__titre">Ta place est réservée</h1>
-        <p className="reservee__infos">
-          {evenement.titre} · {quand} · {evenement.lieuNom}
-        </p>
-        <div className="reservee__savoir">
-          <p className="givree__titre">Bon à savoir</p>
-          <p className="givree__texte">
-            Arrive 5 minutes avant. Tu peux annuler jusqu’au début, depuis la page de l’activité.
+    <>
+      <BandeauPage photo={`${V5}/photos/presentation-3.webp`} largeur="1046" hauteur="1688" cadrage="50% 55%" voile="vert" separateur="vert" className="bandeau-page--court" />
+      <Apparition section className="page reservee bande-calme bande-calme--vert">
+        <div className="reservee__carte">
+          <span className="reservee__pousse">
+            <img src={`${V5}/mascotte/pousse-bravo.webp`} alt="" width="40" height="46" decoding="async" />
+          </span>
+          <h1 className="reservee__titre">Ta place est réservée</h1>
+          <p className="reservee__infos">
+            {evenement.titre} · {quand} · {evenement.lieuNom}
           </p>
+          <div className="reservee__savoir">
+            <p className="givree__titre">Bon à savoir</p>
+            <p className="givree__texte">
+              Arrive 5 minutes avant. Tu peux annuler jusqu’au début, depuis la page de l’activité.
+            </p>
+          </div>
+          <div className="reservee__actions">
+            <Link to="/activites" className="bouton bouton--contour-clair">
+              Retour aux activités
+            </Link>
+            <Link to={`/explorer?lieu=${evenement.lieu}`} className="bouton bouton--clair">
+              Voir le lieu sur la carte
+            </Link>
+          </div>
         </div>
-        <div className="reservee__actions">
-          <Link to="/activites" className="bouton bouton--contour-clair">
-            Retour aux activités
-          </Link>
-          <Link to={`/explorer?lieu=${evenement.lieu}`} className="bouton bouton--clair">
-            Voir le lieu sur la carte
-          </Link>
-        </div>
-      </div>
-    </div>
+      </Apparition>
+    </>
   );
 }

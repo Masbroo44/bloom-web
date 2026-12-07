@@ -60,6 +60,23 @@
     rgba(18, 91, 74, 0.88) 100%
   );
   --voile-haut-photo: linear-gradient(180deg, rgba(17, 17, 17, 0.63) 0%, rgba(17, 17, 17, 0) 100%);
+  /* Bandeaux des pages (BandeauPage.jsx) : sombre en haut (l'en-tête est posé
+     dessus), puis vert (nature, action) ou bleu nuit (souffle, eau, calme). */
+  --voile-bandeau-vert: linear-gradient(
+    180deg,
+    rgba(17, 17, 17, 0.72) 0%,
+    rgba(17, 17, 17, 0.38) 40%,
+    rgba(18, 91, 74, 0.86) 100%
+  );
+  --voile-bandeau-bleu: linear-gradient(
+    180deg,
+    rgba(17, 17, 17, 0.72) 0%,
+    rgba(17, 17, 17, 0.34) 40%,
+    rgba(27, 85, 87, 0.88) 100%
+  );
+  /* Halo « néon » des traits de la charte (vagues, séparateurs) */
+  --halo-vert: rgba(193, 228, 160, 0.45);
+  --halo-bleu: rgba(157, 207, 204, 0.5);
 
   /* ---- Rayons (variables « rayon/… ») ---- */
   --rayon-pilule: 999px;
@@ -137,8 +154,11 @@
      que 1,7 pour 1. Le bleu ne remplace jamais un bouton vert. */
   --fond-calme: #238485;
   --fond-section-calme: rgba(157, 207, 204, 0.24); /* bande « calme » (accueil) : turquoise clair très léger */
+  --fond-section-douce: rgba(193, 228, 160, 0.2); /* bande des pages d'action : vert tendre très léger */
+  --ombre-legere: 0 4px 14px rgba(18, 91, 74, 0.1); /* lignes de liste, petits blocs */
   --texte-calme: var(--couleur-bleu-nuit); /* « Souffler » : 8,5 pour 1 sur blanc */
   --bord-calme: var(--couleur-turquoise-clair);
+  --chiffre-calme: var(--couleur-bleu-canard); /* chiffres clés de Données (gros chiffres : 4,5 pour 1 sur blanc) */
   --sur-accent: var(--couleur-creme);
   --bordure: var(--couleur-ligne);
   --filet: var(--couleur-separateur);
@@ -175,8 +195,13 @@
     --ombre: var(--ombre-givre);
     --focus: 3px solid var(--couleur-vert-tendre);
     --fond-section-calme: rgba(27, 85, 87, 0.42); /* bleu nuit, par-dessus l'aurore du soir */
+    --fond-section-douce: rgba(18, 91, 74, 0.32);
+    --ombre-legere: 0 4px 14px rgba(0, 0, 0, 0.22);
+    --halo-vert: rgba(193, 228, 160, 0.7); /* le soir, les traits s'allument un peu plus */
+    --halo-bleu: rgba(98, 184, 186, 0.75);
     --texte-calme: var(--couleur-turquoise-clair); /* environ 10 pour 1 sur le verre sombre */
     --bord-calme: var(--couleur-turquoise);
+    --chiffre-calme: var(--couleur-turquoise-clair);
 
     /* Carte de nuit (relevé sur map-sombre, section 06) */
     --carte-fond: #101c18;

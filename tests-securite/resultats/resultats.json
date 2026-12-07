@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-06T19:41:22.072Z",
-  "duree_s": 372,
+  "date": "2026-12-07T12:26:49.403Z",
+  "duree_s": 373,
   "versions": {
-    "site": "85acf9d 2026-11-16 + 63 fichier(s) non commité(s)",
-    "app": "aucun commit + 15 fichier(s) non commité(s)",
+    "site": "7aeae94 2026-12-07 + 51 fichier(s) non commité(s)",
+    "app": "5edd7c2 2026-12-07 + 0 fichier(s) non commité(s)",
     "navigateur": "Chromium 158.0.8127.18",
     "node": "v26.13.0"
   },
   "compte": {
-    "OK": 145,
-    "N/A": 8,
+    "OK": 147,
+    "N/A": 7,
     "NON TESTÉ": 9,
     "LIMITE": 3,
     "ÉCHEC": 1
@@ -22,7 +22,7 @@
         "tiles.openfreemap.org": 232
       },
       "appItineraire": {
-        "localhost:4401": 57,
+        "localhost:4401": 58,
         "routing.openstreetmap.de": 2,
         "tiles.openfreemap.org": 43
       },
@@ -32,11 +32,11 @@
         "tiles.openfreemap.org": 22
       },
       "webChargement": {
-        "localhost:4402": 697,
-        "tiles.openfreemap.org": 20
+        "localhost:4402": 695,
+        "tiles.openfreemap.org": 22
       },
       "webItineraire": {
-        "localhost:4402": 66,
+        "localhost:4402": 65,
         "tiles.openfreemap.org": 11
       }
     },
@@ -91,7 +91,7 @@
     },
     "positionApp": {
       "versItineraire": 3,
-      "tuiles": 148
+      "tuiles": 150
     },
     "audit": {
       "site": {
@@ -145,7 +145,7 @@
       "projet": "app",
       "verification": "itinéraire et Boucle : seulement des domaines attendus",
       "resultat": "OK",
-      "detail": "localhost:4401 (57), routing.openstreetmap.de (2), tiles.openfreemap.org (43)"
+      "detail": "localhost:4401 (58), routing.openstreetmap.de (2), tiles.openfreemap.org (43)"
     },
     {
       "test": "1. Réseau",
@@ -187,14 +187,14 @@
       "projet": "site",
       "verification": "chargement des pages : seulement des domaines attendus",
       "resultat": "OK",
-      "detail": "localhost:4402 (697), tiles.openfreemap.org (20)"
+      "detail": "localhost:4402 (695), tiles.openfreemap.org (22)"
     },
     {
       "test": "1. Réseau",
       "projet": "site",
       "verification": "page Itinéraire (avant de toucher le lien) : seulement des domaines attendus",
       "resultat": "OK",
-      "detail": "localhost:4402 (66), tiles.openfreemap.org (11)"
+      "detail": "localhost:4402 (65), tiles.openfreemap.org (11)"
     },
     {
       "test": "1. Réseau",
@@ -530,14 +530,14 @@
       "projet": "app",
       "verification": "clés gardées avec un compte créé (information)",
       "resultat": "OK",
-      "detail": "bloom.onboarding = true | bloom.serveur.comptes = [{\"id\":\"c-9cb2243e7724\",\"email\":\"test.securite@exemple.fr\",\"pseudo\":\"Test\",\"sel\":\"c288663bedfe950ccbb5530a2731452b\",\"empreinte\":\"5ad9f632802… (218 caractères) | bloom.session = {\"compte\":\"c-9cb2243e7724\",\"le\":\"2026-12-06T19:45:26.302Z\",\"signature\":\"66ccf5428e6ab90112e7f046d20e9157f75bca2e1a32f444b16e1976fe86cadb\"} | bloom.serveur.messages = [{\"id\":\"m-mxc9476s156\",\"groupe\":\"gr-pause-compans\",\"auteur\":\"Test\",\"compte\":\"c-9cb2243e7724\",\"texte\":\"Bonjour\",\"le\":\"2026-12-06T19:45:33.796… (144 caractères) | bloom.carte = {\"refusVu\":true,\"infoBulleVues\":2} | bloom.serveur.inscriptions = [{\"compte\":\"c-9cb2243e7724\",\"evenement\":\"ex-etirements-plantes\",\"rappel\":false}]"
+      "detail": "bloom.onboarding = true | bloom.serveur.comptes = [{\"id\":\"c-22c15d2d239e\",\"email\":\"test.securite@exemple.fr\",\"pseudo\":\"Test\",\"sel\":\"3879b4db918848aa1e1b6fb85c012f27\",\"empreinte\":\"6d7ba4cee9e… (218 caractères) | bloom.session = {\"compte\":\"c-22c15d2d239e\",\"le\":\"2026-12-07T12:30:51.020Z\",\"signature\":\"3951925aaac1858a307252f00db9aec41744f0b716c4f938db0f02e80417b320\"} | bloom.serveur.messages = [{\"id\":\"m-mxd916cu212\",\"groupe\":\"gr-pause-compans\",\"auteur\":\"Test\",\"compte\":\"c-22c15d2d239e\",\"texte\":\"Bonjour\",\"le\":\"2026-12-07T12:30:58.926… (144 caractères) | bloom.carte = {\"refusVu\":true,\"infoBulleVues\":2} | bloom.serveur.inscriptions = [{\"compte\":\"c-22c15d2d239e\",\"evenement\":\"ex-etirements-plantes\",\"rappel\":false}]"
     },
     {
       "test": "3. Stockage local",
       "projet": "app",
       "verification": "compte créé : une empreinte du mot de passe est gardée (PBKDF2, avec un sel)",
       "resultat": "OK",
-      "detail": "[{\"id\":\"c-9cb2243e7724\",\"email\":\"test.securite@exemple.fr\",\"pseudo\":\"Test\",\"sel\":\"c288663bedfe950ccbb5530a2731452b\",\"empreinte\":\"5ad9f632802… (218 caractères)"
+      "detail": "[{\"id\":\"c-22c15d2d239e\",\"email\":\"test.securite@exemple.fr\",\"pseudo\":\"Test\",\"sel\":\"3879b4db918848aa1e1b6fb85c012f27\",\"empreinte\":\"6d7ba4cee9e… (218 caractères)"
     },
     {
       "test": "3. Stockage local",
@@ -551,7 +551,7 @@
       "projet": "app",
       "verification": "compte créé : bloom.session ne contient que l’identifiant du compte, l’heure et la signature",
       "resultat": "OK",
-      "detail": "{\"compte\":\"c-9cb2243e7724\",\"le\":\"2026-12-06T19:45:26.302Z\",\"signature\":\"66ccf5428e6ab90112e7f046d20e9157f75bca2e1a32f444b16e1976fe86cadb\"}"
+      "detail": "{\"compte\":\"c-22c15d2d239e\",\"le\":\"2026-12-07T12:30:51.020Z\",\"signature\":\"3951925aaac1858a307252f00db9aec41744f0b716c4f938db0f02e80417b320\"}"
     },
     {
       "test": "3. Stockage local",
@@ -843,7 +843,7 @@
     {
       "test": "5. Secrets",
       "projet": "site",
-      "verification": "code et documents (167 fichiers texte) : aucun secret",
+      "verification": "code et documents (174 fichiers texte) : aucun secret",
       "resultat": "OK",
       "detail": ""
     },
@@ -899,7 +899,7 @@
     {
       "test": "5. Secrets",
       "projet": "site",
-      "verification": "historique git (48 commits, toutes branches) : aucun secret ajouté",
+      "verification": "historique git (54 commits, toutes branches) : aucun secret ajouté",
       "resultat": "OK",
       "detail": ""
     },
@@ -913,9 +913,16 @@
     {
       "test": "5. Secrets",
       "projet": "app",
-      "verification": "historique git",
-      "resultat": "N/A",
-      "detail": "aucun commit dans ce dépôt : il n’y a pas d’historique à lire"
+      "verification": "historique git (1 commits, toutes branches) : aucun secret ajouté",
+      "resultat": "OK",
+      "detail": ""
+    },
+    {
+      "test": "5. Secrets",
+      "projet": "app",
+      "verification": "aucun fichier .env n’a jamais été commité",
+      "resultat": "OK",
+      "detail": ""
     },
     {
       "test": "5. Secrets",
@@ -1132,7 +1139,7 @@
       "projet": "app",
       "verification": "tuiles du fond de carte (information)",
       "resultat": "OK",
-      "detail": "148 requêtes vers OpenFreeMap : elles disent la zone affichée (pas la position exacte) et l’adresse IP"
+      "detail": "150 requêtes vers OpenFreeMap : elles disent la zone affichée (pas la position exacte) et l’adresse IP"
     },
     {
       "test": "7. Position",
@@ -1216,7 +1223,7 @@
       "projet": "app",
       "verification": "compte créé : session signée (compte, heure, signature)",
       "resultat": "OK",
-      "detail": "{\"compte\":\"c-3e2e4e4cf836\",\"le\":\"2026-12-06T19:47:17.544Z\",\"signature\":\"2864d1538f183327eec9e68c135abd03f80b6f8ff89fea5c96c10cc5388da3ba\"}"
+      "detail": "{\"compte\":\"c-7442f9cb9a3e\",\"le\":\"2026-12-07T12:32:44.948Z\",\"signature\":\"f2163fcdd26c907d5d1f8e4be49ea3cc977e6cac75e2831283fd3f0337e4734f\"}"
     },
     {
       "test": "9. Session et admin",
@@ -1258,7 +1265,7 @@
       "projet": "site",
       "verification": "compte créé : session signée (compte, heure, signature)",
       "resultat": "OK",
-      "detail": "{\"compte\":\"c-9837ecf6d11b\",\"le\":\"2026-12-06T19:47:27.927Z\",\"signature\":\"fe11c777e8f430a24fde949dbae3fc4cb8af4f34b7488393f2c92e5fa740ff6a\"}"
+      "detail": "{\"compte\":\"c-0d6be0934d61\",\"le\":\"2026-12-07T12:32:56.117Z\",\"signature\":\"78c026a04a480d1489cd765703b37b8e84713d27989ea4113537b73c5070bcad\"}"
     },
     {
       "test": "9. Session et admin",

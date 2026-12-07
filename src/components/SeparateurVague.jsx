@@ -4,6 +4,7 @@ import { useId } from 'react';
 // Vague pinceau, voir Vague.jsx) posée à l'horizontale. Même dessin : un trait
 // épais clair et un trait fin plus soutenu, bouts arrondis, extrémités en fondu.
 // `couleur` : « vert » (nature, action) ou « bleu » (souffle, eau, calme).
+// Halo « néon » doux de la même couleur (voir .neon dans layout.css).
 // Purement décoratif : invisible pour les lecteurs d'écran.
 
 const TRACE = 'M20 34 C 220 8, 420 10, 600 30 S 980 54, 1180 24';
@@ -16,7 +17,7 @@ export default function SeparateurVague({ couleur = 'vert', className = '' }) {
     { cle: 'fin', largeur: 3, opacite: 0.35 },
   ];
   return (
-    <div className={`separateur-vague separateur-vague--${couleur} ${className}`} aria-hidden="true">
+    <div className={`separateur-vague separateur-vague--${couleur} neon neon--${couleur} ${className}`} aria-hidden="true">
       <svg viewBox="0 0 1200 60" preserveAspectRatio="none" focusable="false">
         <defs>
           {traits.map((t) => (

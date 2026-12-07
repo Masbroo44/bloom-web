@@ -3,9 +3,8 @@
 /* ---------- Infos (W07) : photo 420 + contenu 800 ---------- */
 .infos {
   display: grid;
-  grid-template-columns: 420fr 800fr;
-  column-gap: 60px;
-  align-items: stretch; /* la photo prend la hauteur du contenu d'à côté */
+  grid-template-columns: minmax(0, 880px); /* depuis le 7 décembre 2026, la photo est dans le bandeau */
+  justify-content: center;
 }
 .infos__visuel {
   position: relative;

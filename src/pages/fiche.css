@@ -251,3 +251,47 @@
     width: 100%;
   }
 }
+
+/* ---------- 7 décembre 2026 : la fiche posée sur son bandeau ----------
+   Le bandeau (photo floutée de la catégorie, BandeauPage) passe sous la fiche :
+   l'illustration et la feuille remontent dessus, comme deux plans surélevés. */
+.bandeau-page--fiche .bandeau-page__contenu {
+  min-height: 300px;
+}
+.page.fiche--sur-bandeau {
+  position: relative;
+  z-index: 4;
+  margin-top: -170px;
+}
+.fiche--sur-bandeau .fiche__visuel {
+  box-shadow: var(--ombre);
+}
+.fiche--sur-bandeau .fiche__feuille {
+  padding: 28px 32px;
+  border-radius: var(--rayon-bloc);
+  background: var(--surface-givree);
+  box-shadow: var(--ombre);
+  backdrop-filter: var(--flou-givre);
+  -webkit-backdrop-filter: var(--flou-givre);
+}
+@media (max-width: 959px) {
+  .page.fiche--sur-bandeau {
+    margin-top: 0;
+  }
+  /* Fiche lieu sur mobile : comme avant (l'illustration sous l'en-tête, la feuille qui remonte) */
+  .page.fiche--sur-bandeau:not(.fiche--soin) {
+    padding: 0;
+  }
+  .fiche--sur-bandeau:not(.fiche--soin)::before {
+    display: none;
+  }
+  .fiche--sur-bandeau .fiche__feuille {
+    border-radius: var(--rayon-photo) var(--rayon-photo) 0 0;
+    background: var(--fond-feuille);
+    box-shadow: none;
+  }
+  .fiche--sur-bandeau.fiche--soin .fiche__feuille {
+    padding: 20px 16px;
+    border-radius: var(--rayon-bloc);
+  }
+}

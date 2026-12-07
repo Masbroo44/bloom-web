@@ -6,6 +6,9 @@ import { useEntete } from '../components/EnteteContext.jsx';
 import { MOT_DE_PASSE_MINIMUM, connexionPossible } from '../auth/comptesDemo.js';
 import { useAuth } from '../auth/useAuth.js';
 import './login.css';
+import Apparition from '../components/Apparition.jsx';
+import BandeauPage from '../components/BandeauPage.jsx';
+import { V5 } from '../lib/fichiers.js';
 
 // Connexion V5 (Figma W22 desktop, M19 mobile) et création de compte.
 // Le mot de passe est comparé dans le navigateur à une empreinte : il n'est ni
@@ -26,7 +29,7 @@ export default function Login() {
   const retour = pageDeRetour(parametres.get('retour'));
   const [mode, setMode] = useState('connexion'); // 'connexion' ou 'creation'
   const creation = mode === 'creation';
-  useEntete({ retour: { to: retour ?? '/parametres', label: 'Retour' }, titre: creation ? 'Créer un compte' : 'Connexion' });
+  useEntete({ surPhoto: true, surPhotoDesktop: true, retour: { to: retour ?? '/parametres', label: 'Retour' }, titre: creation ? 'Créer un compte' : 'Connexion' });
   const { compte, seConnecter, validerCode, annulerCode, creerCompte, seDeconnecter } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
@@ -78,91 +81,95 @@ export default function Login() {
   }
 
   return (
-    <form className="page connexion" onSubmit={envoyer} noValidate>
-      <Link to={retour ?? '/parametres'} className="bouton bouton--texte fiche__retour seulement-desktop">
-        <Icone nom="retour" />
-        Retour
-      </Link>
-      <h1 className="connexion__titre seulement-desktop">{creation ? 'Créer un compte' : 'Connexion'}</h1>
-      <p className="connexion__intro">
-        {creation ? 'Un compte gratuit pour t’inscrire aux activités.' : 'Connecte-toi pour t’inscrire aux activités.'}
-      </p>
-
-      <div className="givree">
-        <p className="givree__titre">Ton compte reste dans ce navigateur</p>
-        <p className="givree__texte">Rien n’est envoyé. Ton mot de passe n’est jamais gardé, seulement son empreinte.</p>
-      </div>
-
-      {compte ? (
-        <Connecte compte={compte} onDeconnecter={seDeconnecter} />
-      ) : codeDemande ? (
-        <>
-          <p className="connexion__note">Compte administrateur : ouvre ton application d’authentification et tape le code à 6 chiffres.</p>
-          <Champ
-            id="connexion-code"
-            label="Code à 6 chiffres"
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            maxLength={6}
-            placeholder="123456"
-            valeur={code}
-            onChange={(texte) => setCode(texte.replace(/\D/g, ''))}
-          />
-          {message ? (
-            <p className="connexion__message" role="alert">
-              {message}
-            </p>
-          ) : null}
-          <div className="connexion__actions">
-            <button type="submit" className="bouton bouton--primaire" disabled={attente}>
-              Valider le code
-            </button>
-            <button type="button" className="bouton bouton--contour" onClick={annuler}>
-              Annuler
-            </button>
-          </div>
-        </>
-      ) : (
-        <>
-          <Champ id="connexion-email" label="E-mail" type="email" autoComplete="username" placeholder="ton.adresse@exemple.fr" valeur={email} onChange={setEmail} />
-          {creation ? (
-            <Champ id="connexion-pseudo" label="Pseudo" autoComplete="nickname" placeholder="Ton prénom ou un surnom" valeur={pseudo} onChange={setPseudo} maxLength={30} />
-          ) : null}
-          <Champ
-            id="connexion-mdp"
-            label="Mot de passe"
-            type="password"
-            autoComplete={creation ? 'new-password' : 'current-password'}
-            placeholder={creation ? `${MOT_DE_PASSE_MINIMUM} caractères minimum` : 'Ton mot de passe'}
-            valeur={motDePasse}
-            onChange={setMotDePasse}
-          />
-          {creation ? <p className="connexion__note">Seul ton pseudo est visible par l’organisateur d’une activité.</p> : null}
-
-          {message ? (
-            <p className="connexion__message" role="alert">
-              {message}
-            </p>
-          ) : null}
-
-          <div className="connexion__actions">
-            <button type="submit" className="bouton bouton--primaire" disabled={attente}>
-              {creation ? 'Créer mon compte' : 'Se connecter'}
-            </button>
-            <button type="button" className="bouton bouton--contour" onClick={() => changerMode(creation ? 'connexion' : 'creation')}>
-              {creation ? 'J’ai déjà un compte' : 'Créer un compte'}
-            </button>
-          </div>
-        </>
-      )}
-
-      <div className="connexion__sans-compte">
-        <Link to="/" className="bouton bouton--texte">
-          Continuer sans compte
+    <>
+      <BandeauPage photo={`${V5}/photos/pret.webp`} largeur="1046" hauteur="1688" cadrage="50% 50%" voile="vert" separateur="vert">
+        <h1 className="connexion__titre seulement-desktop">{creation ? 'Créer un compte' : 'Connexion'}</h1>
+      </BandeauPage>
+      <Apparition as="form" section className="page connexion bande-calme bande-calme--vert" onSubmit={envoyer} noValidate>
+        <Link to={retour ?? '/parametres'} className="bouton bouton--texte fiche__retour seulement-desktop">
+          <Icone nom="retour" />
+          Retour
         </Link>
-        <p>La carte, la recherche et les données restent accessibles sans compte.</p>
-      </div>
-    </form>
+        <p className="connexion__intro">
+          {creation ? 'Un compte gratuit pour t’inscrire aux activités.' : 'Connecte-toi pour t’inscrire aux activités.'}
+        </p>
+
+        <div className="givree">
+          <p className="givree__titre">Ton compte reste dans ce navigateur</p>
+          <p className="givree__texte">Rien n’est envoyé. Ton mot de passe n’est jamais gardé, seulement son empreinte.</p>
+        </div>
+
+        {compte ? (
+          <Connecte compte={compte} onDeconnecter={seDeconnecter} />
+        ) : codeDemande ? (
+          <>
+            <p className="connexion__note">Compte administrateur : ouvre ton application d’authentification et tape le code à 6 chiffres.</p>
+            <Champ
+              id="connexion-code"
+              label="Code à 6 chiffres"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              maxLength={6}
+              placeholder="123456"
+              valeur={code}
+              onChange={(texte) => setCode(texte.replace(/\D/g, ''))}
+            />
+            {message ? (
+              <p className="connexion__message" role="alert">
+                {message}
+              </p>
+            ) : null}
+            <div className="connexion__actions">
+              <button type="submit" className="bouton bouton--primaire" disabled={attente}>
+                Valider le code
+              </button>
+              <button type="button" className="bouton bouton--contour" onClick={annuler}>
+                Annuler
+              </button>
+            </div>
+          </>
+        ) : (
+          <>
+            <Champ id="connexion-email" label="E-mail" type="email" autoComplete="username" placeholder="ton.adresse@exemple.fr" valeur={email} onChange={setEmail} />
+            {creation ? (
+              <Champ id="connexion-pseudo" label="Pseudo" autoComplete="nickname" placeholder="Ton prénom ou un surnom" valeur={pseudo} onChange={setPseudo} maxLength={30} />
+            ) : null}
+            <Champ
+              id="connexion-mdp"
+              label="Mot de passe"
+              type="password"
+              autoComplete={creation ? 'new-password' : 'current-password'}
+              placeholder={creation ? `${MOT_DE_PASSE_MINIMUM} caractères minimum` : 'Ton mot de passe'}
+              valeur={motDePasse}
+              onChange={setMotDePasse}
+            />
+            {creation ? <p className="connexion__note">Seul ton pseudo est visible par l’organisateur d’une activité.</p> : null}
+
+            {message ? (
+              <p className="connexion__message" role="alert">
+                {message}
+              </p>
+            ) : null}
+
+            <div className="connexion__actions">
+              <button type="submit" className="bouton bouton--primaire" disabled={attente}>
+                {creation ? 'Créer mon compte' : 'Se connecter'}
+              </button>
+              <button type="button" className="bouton bouton--contour" onClick={() => changerMode(creation ? 'connexion' : 'creation')}>
+                {creation ? 'J’ai déjà un compte' : 'Créer un compte'}
+              </button>
+            </div>
+          </>
+        )}
+
+        <div className="connexion__sans-compte">
+          <Link to="/" className="bouton bouton--texte">
+            Continuer sans compte
+          </Link>
+          <p>La carte, la recherche et les données restent accessibles sans compte.</p>
+        </div>
+      </Apparition>
+    </>
   );
 }
 

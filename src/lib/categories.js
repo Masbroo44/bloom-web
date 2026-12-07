@@ -31,6 +31,32 @@ export function illustrationDe(lieu, { vignette = false } = {}) {
   return `${V5}/illustrations/${nom}${vignette ? '-vignette' : ''}.webp`;
 }
 
+// Photo d'un lieu dans les listes (7 décembre 2026) : une vraie photo de sa
+// catégorie, deux à quatre par catégorie, toujours la même pour un lieu donné.
+// Ce sont des photos d'illustration (Crédits photos), pas les lieux eux-mêmes.
+// Copies recadrées dans public/assets/v5/photos : vignettes/ (112 × 112, lignes
+// de liste) et cartes/ (480 × 300, grille d'Explorer).
+const VIGNETTES = {
+  bouger: ['carte-bouger', 'presentation-2', 'accueil-activites'],
+  souffler: ['carte-souffler', 'respiration', 'arrivee', 'meditation'],
+  manger: ['carte-manger', 'accueil-hero'],
+  soin: ['carte-soin', 'se-soigner'],
+};
+
+// Un nombre tiré de l'identifiant du lieu : la même vignette à chaque visite
+function numeroDe(texte) {
+  let n = 0;
+  for (const lettre of String(texte)) n = (n * 31 + lettre.charCodeAt(0)) >>> 0;
+  return n;
+}
+
+function photoDe(lieu, dossier) {
+  const liste = VIGNETTES[lieu.cat] ?? VIGNETTES.souffler;
+  return `${V5}/photos/${dossier}/${liste[numeroDe(lieu.id) % liste.length]}.webp`;
+}
+export const vignetteDe = (lieu) => photoDe(lieu, 'vignettes');
+export const photoCarteDe = (lieu) => photoDe(lieu, 'cartes');
+
 // Sous-titre d'une ligne de liste, au format Figma « Bouger · agrès de fitness ».
 export function sousTitreLieu(lieu) {
   const label = categoryOf(lieu.cat)?.label ?? '';

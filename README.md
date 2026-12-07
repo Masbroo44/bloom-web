@@ -150,7 +150,8 @@ serveur » plus bas). Chaque action répond après un petit délai, comme un vra
 - **Carte et hébergement** : MapLibre dessine la carte dans un worker livré à part
   (`dist/assets/maplibre-gl-worker-….mjs`, adresse donnée dans `MapView.jsx`). L'hébergeur
   doit servir les fichiers `.mjs` en `text/javascript`, sinon la carte reste blanche
-  (`vite preview` le fait). À vérifier sur GitHub Pages après la première mise en ligne.
+  (`vite preview` le fait). Vérifié en ligne le 7 décembre 2026 : GitHub Pages le sert en
+  `text/javascript`, et la carte s'affiche sur https://masbroo44.github.io/bloom-web/.
 - **Carte = flux réseau** : demander la carte à un fournisseur tiers implique que la
   zone consultée transite par ce service. Rien n'est stocké côté Bloom, mais ce n'est pas
   « aucune donnée ne quitte le navigateur ».
