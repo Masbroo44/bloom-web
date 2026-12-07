@@ -101,6 +101,10 @@
   border-radius: 6px;
   background: var(--fond-accent);
 }
+/* « Où respirer ? » : des barres bleues (l'air, le calme). Les autres graphiques restent verts. */
+.donnees__carte--calme .barre-h__barre {
+  background: var(--fond-calme);
+}
 
 /* Composant « Donnée · Barre jour » (barres verticales, hauteur 200) */
 .jours {

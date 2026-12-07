@@ -11,6 +11,43 @@
   background: var(--fond-aurore) center top / cover no-repeat, var(--fond-page);
 }
 
+/* Le soir, le fond aurore respire entre le vert et le bleu : une couche bleue
+   (même image tirée vers le bleu canard) apparaît puis s'efface par-dessus
+   l'image verte, en une minute. C'est trop lent pour se voir bouger : on le
+   remarque seulement après coup. Elle reste sous le contenu (z-index -1 dans
+   le bloc isolé) et ne prend aucun clic. */
+@media (prefers-color-scheme: dark) {
+  .app-shell {
+    isolation: isolate;
+  }
+  .app-shell::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--fond-aurore-bleu) center top / cover no-repeat;
+    opacity: 0;
+    pointer-events: none;
+    will-change: opacity;
+    animation: aurore-respire 60s ease-in-out infinite;
+  }
+}
+@keyframes aurore-respire {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+/* Mouvement réduit : pas d'animation, la couche bleue reste invisible (fond vert) */
+@media (prefers-reduced-motion: reduce) {
+  .app-shell::before {
+    animation: none;
+  }
+}
+
 .app-main {
   position: relative;
   z-index: 1;
@@ -171,6 +208,17 @@
 .entete__onglet:hover:not([aria-current='page']) .entete__onglet-texte,
 .entete__action:hover {
   text-decoration: underline;
+}
+
+/* De 1280 à 1439 px : la colonne du logo (340 px dans la maquette 1440) peut
+   rétrécir, et un écart de 24 px sépare logo, onglets et liens de droite.
+   Marges et onglets restent ceux de la maquette : rien n'est coupé à droite
+   (avant ce réglage, « Télécharger l'app » dépassait de la page à 1280 px). */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .entete__barre {
+    grid-template-columns: minmax(auto, 340px) auto 1fr;
+    column-gap: 24px;
+  }
 }
 
 /* Écrans intermédiaires : on resserre sans rien masquer */
@@ -491,5 +539,8 @@
 @media (max-width: 959px) {
   .app-shell {
     background-image: var(--fond-aurore-mobile);
+  }
+  .app-shell::before {
+    background-image: var(--fond-aurore-bleu-mobile); /* sans effet de jour : la couche n'existe que le soir */
   }
 }

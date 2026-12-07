@@ -19,6 +19,7 @@ export function recolorerFond(map) {
     route: jeton('--carte-route'),
     route2: jeton('--carte-route-secondaire'),
     texte: jeton('--carte-texte'),
+    texteEau: jeton('--carte-texte-eau'),
   };
   for (const calque of map.getStyle().layers) {
     const { id, type } = calque;
@@ -27,7 +28,8 @@ export function recolorerFond(map) {
 
     if (type === 'background') peindre('background-color', c.fond);
     else if (type === 'symbol') {
-      peindre('text-color', c.texte);
+      // Les noms posés sur l'eau (Seine, canaux) ont leur propre couleur, lisible sur l'eau.
+      peindre('text-color', couche === 'waterway' || couche === 'water_name' ? c.texteEau : c.texte);
       peindre('text-halo-color', c.fond);
     } else if (couche === 'water' || couche === 'waterway') {
       peindre(type === 'fill' ? 'fill-color' : 'line-color', c.eau);

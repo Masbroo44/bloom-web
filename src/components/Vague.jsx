@@ -1,6 +1,7 @@
 // Décor « Vague pinceau · fondu aux extrémités » (Figma, composant « Décor /
-// Vague pinceau »). Trait vert discret posé dans un coin de la page, jamais sur
-// une zone d'exercice. Purement décoratif : invisible pour les lecteurs d'écran.
+// Vague pinceau »). Trait discret posé dans un coin de la page (vert en haut,
+// bleu « eau » en bas : fichiers « -bleu »), jamais sur une zone d'exercice.
+// Purement décoratif : invisible pour les lecteurs d'écran.
 // La position exacte de chaque vague est réglée dans la feuille de style de la
 // page (classe passée en `className`).
 
@@ -26,7 +27,7 @@ export default function Vague({ coin, className = '' }) {
       aria-hidden="true"
       style={{ maskImage: masque, WebkitMaskImage: masque }}
     >
-      <img src={`${DOSSIER}/${vague}.svg`} alt="" />
+      <img src={`${DOSSIER}/${vague}${coin.startsWith('bas') ? '-bleu' : ''}.svg`} alt="" />
     </div>
   );
 }

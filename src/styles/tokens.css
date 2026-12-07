@@ -35,15 +35,15 @@
     180deg,
     rgba(17, 17, 17, 0.753) 0%,
     rgba(17, 17, 17, 0.251) 30%,
-    rgba(18, 91, 74, 0.502) 65%,
+    rgba(25, 101, 102, 0.62) 65%,
     rgba(17, 17, 17, 0.941) 100%
-  );
+  ); /* le vert du milieu tiré vers le bleu canard */
   --voile-accueil-mobile: linear-gradient(
     180deg,
     rgba(17, 17, 17, 0.69) 0%,
     rgba(17, 17, 17, 0.19) 35%,
-    rgba(18, 91, 74, 0.94) 100%
-  );
+    rgba(20, 90, 92, 0.94) 100%
+  ); /* bas tiré vers le bleu canard */
   --voile-carte-photo: linear-gradient(180deg, rgba(17, 17, 17, 0.06) 0%, rgba(17, 17, 17, 0.82) 100%);
   --voile-activites: linear-gradient(
     180deg,
@@ -95,12 +95,13 @@
   /* ---- Fond de carte « crème et sauge » (relevé sur map-clair, section 06) ---- */
   --carte-fond: #f0ece4;
   --carte-parc: #dce4c8;
-  --carte-eau: #b4c8c4;
+  --carte-eau: #9dcfcc; /* l'eau en turquoise clair */
   --carte-batiment: #e8e0d4;
   --carte-bordure: #d4c8bc;
   --carte-route: #f8f4ec;
   --carte-route-secondaire: #ece4d8;
   --carte-texte: #7a7266;
+  --carte-texte-eau: #1f5b5c; /* noms posés sur l'eau (Seine, canaux) : contraste 4,5 sur l'eau */
   --carte-voile: rgba(251, 243, 232, 0.2); /* calque « Voile crème » */
   --carte-bouton: var(--couleur-creme); /* bouton ⓘ d'attribution */
   --carte-bouton-ombre: 0 2px 6px rgba(0, 0, 0, 0.12);
@@ -123,6 +124,10 @@
   --texte-doux: var(--couleur-texte-secondaire);
   --texte-accent: var(--couleur-vert-bloom); /* liens, libellés verts */
   --fond-accent: var(--couleur-vert-bloom); /* boutons pleins, onglet actif */
+  /* Bleu canard des graphiques « calme » (barres « Où respirer ? »), le même de
+     jour et de nuit : la piste reste claire en sombre, le turquoise n'y ferait
+     que 1,7 pour 1. Le bleu ne remplace jamais un bouton vert. */
+  --fond-calme: #238485;
   --sur-accent: var(--couleur-creme);
   --bordure: var(--couleur-ligne);
   --filet: var(--couleur-separateur);
@@ -140,6 +145,9 @@
     --fond-page: var(--couleur-noir);
     --fond-aurore: url('/assets/v5/fonds/aurore-sombre-desktop.webp');
     --fond-aurore-mobile: url('/assets/v5/fonds/aurore-sombre-mobile.webp');
+    /* Couche qui respire par-dessus, entre le vert et le bleu (layout.css, .app-shell::before) */
+    --fond-aurore-bleu: url('/assets/v5/fonds/aurore-sombre-bleu-desktop.webp');
+    --fond-aurore-bleu-mobile: url('/assets/v5/fonds/aurore-sombre-bleu-mobile.webp');
     --fond-entete: rgba(17, 17, 17, 0.32);
     --fond-pied: rgba(17, 17, 17, 0.32);
     --surface: rgba(17, 17, 17, 0.32);
@@ -159,12 +167,13 @@
     /* Carte de nuit (relevé sur map-sombre, section 06) */
     --carte-fond: #101c18;
     --carte-parc: #143024;
-    --carte-eau: #183438;
+    --carte-eau: #1b5557;
     --carte-batiment: #1c2824;
     --carte-bordure: #2c3430;
     --carte-route: #5c645c;
     --carte-route-secondaire: #404840;
     --carte-texte: #a3aba5;
+    --carte-texte-eau: #cfe9e7; /* noms posés sur l'eau, la nuit */
     --carte-voile: rgba(7, 12, 10, 0.22); /* calque « Voile sombre » (A11n) */
     --carte-bouton: rgba(17, 17, 17, 0.35);
     --carte-trace: var(--couleur-vert-tendre);
