@@ -17,6 +17,11 @@ import { EnteteProvider } from './components/EnteteContext.jsx';
 import { appliquerAccessibilite, lirePreferences } from './lib/preferences.js';
 import { preparerSession } from './auth/session.js';
 
+// Le site est servi sous « /bloom-web/ » sur GitHub Pages et à la racine en
+// local (vite.config.js) : le routeur part de cette adresse, sans le « / » final
+// (sinon « …/bloom-web » sans barre ne serait reconnu par aucune page).
+const BASE_ROUTEUR = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+
 // Réglages d'accessibilité mémorisés sur cet appareil (Paramètres et données).
 appliquerAccessibilite(lirePreferences());
 
@@ -25,7 +30,7 @@ appliquerAccessibilite(lirePreferences());
 preparerSession().finally(() => {
   createRoot(document.getElementById('root')).render(
     <StrictMode>
-      <BrowserRouter>
+      <BrowserRouter basename={BASE_ROUTEUR}>
         <AuthProvider>
           <DataProvider>
             <EnteteProvider>

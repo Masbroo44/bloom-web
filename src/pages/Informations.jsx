@@ -4,6 +4,7 @@ import Icone from '../components/Icone.jsx';
 import { useEntete } from '../components/EnteteContext.jsx';
 import { useData } from '../data/DataContext.jsx';
 import './informations.css';
+import { V5 } from '../lib/fichiers.js';
 
 // Infos V5 (Figma W07 desktop, M07 mobile). Toutes les sources du site sont
 // regroupées ici (ancre #sources) : les autres pages n'en affichent plus.
@@ -41,7 +42,7 @@ export default function Informations() {
   return (
     <div className="page infos">
       <div className="infos__visuel">
-        <img src="/assets/v5/photos/infos.webp" alt="" width="840" height="1260" decoding="async" />
+        <img src={`${V5}/photos/infos.webp`} alt="" width="840" height="1260" decoding="async" />
         <span className="infos__voile" aria-hidden="true" />
       </div>
 

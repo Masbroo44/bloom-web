@@ -20,6 +20,7 @@ import {
 } from '../demo/serveur.js';
 import './fiche.css';
 import './activities.css';
+import { V5 } from '../lib/fichiers.js';
 
 // Détail d'une activité (Figma W11 / M11) et « Ta place est réservée » (W12 / M12).
 // Un événement inventé porte la mention « Exemple » (étiquettes et organisateur).
@@ -288,7 +289,7 @@ export function ActiviteReservee() {
     <div className="page reservee">
       <div className="reservee__carte">
         <span className="reservee__pousse">
-          <img src="/assets/v5/mascotte/pousse-bravo.webp" alt="" width="40" height="46" decoding="async" />
+          <img src={`${V5}/mascotte/pousse-bravo.webp`} alt="" width="40" height="46" decoding="async" />
         </span>
         <h1 className="reservee__titre">Ta place est réservée</h1>
         <p className="reservee__infos">

@@ -1,3 +1,5 @@
+import { V5 } from './fichiers.js';
+
 // Outils pour la carte MapLibre : couleurs du fond « crème et sauge » et images
 // des repères Figma (composant « Repère carte », variante avec halo).
 
@@ -50,7 +52,7 @@ export function recolorerFond(map) {
 
 // ---------- Repères (halo vert tendre + cœur vert + icône crème + pointe) ----------
 
-const DOSSIER = '/assets/v5';
+const DOSSIER = V5;
 const cache = new Map();
 
 async function lireSvg(chemin) {

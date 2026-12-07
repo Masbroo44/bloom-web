@@ -7,6 +7,7 @@ import { useAuth } from '../auth/useAuth.js';
 import { estInscrit, listerEvenements, useServeur } from '../demo/serveur.js';
 import { aCommence, dansNJours, heureLisible, jourIso, jourLisible } from '../lib/dates.js';
 import './activities.css';
+import { V5 } from '../lib/fichiers.js';
 
 // Activités (Figma W05 / M05) : les événements de démonstration (inventés, dans
 // de vrais lieux de Toulouse, marqués « Exemple ») et ceux publiés par un coach
@@ -66,7 +67,7 @@ export default function Activities() {
   return (
     <div className="page activites">
       <div className="activites__bandeau">
-        <img src="/assets/v5/photos/activites.webp" alt="" width="1200" height="1800" decoding="async" />
+        <img src={`${V5}/photos/activites.webp`} alt="" width="1200" height="1800" decoding="async" />
         <span className="activites__voile" aria-hidden="true" />
         <h1 className="activites__titre">Activités</h1>
       </div>

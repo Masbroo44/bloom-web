@@ -7,6 +7,7 @@ import Icone from '../components/Icone.jsx';
 import Vague from '../components/Vague.jsx';
 import { useEntete } from '../components/EnteteContext.jsx';
 import './home.css';
+import { V5 } from '../lib/fichiers.js';
 
 // Accueil V5 (Figma W01 desktop, M01 mobile) : grande photo, recherche,
 // les quatre usages, la carte « Activités de la semaine » et le bloc app.
@@ -44,7 +45,7 @@ export default function Home() {
       <section className="accueil-hero">
         <img
           className="accueil-hero__photo"
-          src="/assets/v5/photos/accueil-hero.webp"
+          src={`${V5}/photos/accueil-hero.webp`}
           alt=""
           width="1600"
           height="1067"
@@ -90,7 +91,7 @@ export default function Home() {
           <Link to="/activites" className="accueil-activites">
             <img
               className="accueil-activites__photo"
-              src="/assets/v5/photos/accueil-activites.webp"
+              src={`${V5}/photos/accueil-activites.webp`}
               alt=""
               width="800"
               height="1422"
@@ -111,7 +112,7 @@ export default function Home() {
       <Apparition as="section" className="accueil-app" id="application" aria-labelledby="titre-app">
         <div className="accueil-app__visuel">
           <img
-            src="/assets/v5/illustrations/app-v7.webp"
+            src={`${V5}/illustrations/app-v7.webp`}
             alt="Illustration : un homme marche en ville en regardant l’application BLOOM sur son téléphone"
             width="330"
             height="440"
@@ -128,7 +129,7 @@ export default function Home() {
           <ul className="accueil-app__atouts">
             {ATOUTS.map((a) => (
               <li key={a} className="accueil-app__atout">
-                <img src="/assets/v5/icons/puce.svg" alt="" width="12" height="24" />
+                <img src={`${V5}/icons/puce.svg`} alt="" width="12" height="24" />
                 <span>{a}</span>
               </li>
             ))}

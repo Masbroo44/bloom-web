@@ -1,3 +1,5 @@
+import { V5 } from '../lib/fichiers.js';
+
 // Composant Figma « Réglage » : titre, précision facultative et interrupteur.
 // L'interrupteur est un vrai bouton à bascule (role="switch") lisible au clavier.
 
@@ -16,7 +18,7 @@ export default function Reglage({ titre, texte, actif, onChange }) {
         className="interrupteur"
         onClick={() => onChange(!actif)}
       >
-        <img src={`/assets/v5/icons/interrupteur-${actif ? 'oui' : 'non'}.svg`} alt="" />
+        <img src={`${V5}/icons/interrupteur-${actif ? 'oui' : 'non'}.svg`} alt="" />
       </button>
     </div>
   );

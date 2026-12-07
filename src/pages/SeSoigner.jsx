@@ -7,6 +7,7 @@ import Urgence from '../components/Urgence.jsx';
 import { useData } from '../data/DataContext.jsx';
 import { distanceKm } from '../lib/places.js';
 import './sesoigner.css';
+import { V5 } from '../lib/fichiers.js';
 
 // Se soigner V5 (Figma W04 desktop, M04 mobile) : vraies données FINESS
 // (pharmacies, centres et maisons de santé de Toulouse), horaires « à vérifier »
@@ -36,7 +37,7 @@ export default function SeSoigner() {
       <div className="soigner__colonne">
         <img
           className="soigner__photo"
-          src="/assets/v5/photos/se-soigner.webp"
+          src={`${V5}/photos/se-soigner.webp`}
           alt=""
           width="1200"
           height="1800"

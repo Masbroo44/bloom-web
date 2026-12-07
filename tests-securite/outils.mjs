@@ -33,7 +33,9 @@ const vite = (projet) => path.join(projet, 'node_modules', 'vite', 'bin', 'vite.
 // Compile un projet dans un dossier temporaire : dist/ et ios/ ne sont pas touchés.
 export function compiler(projet) {
   const dossier = mkdtempSync(path.join(tmpdir(), `bloom-tests-${path.basename(projet)}-`));
-  execFileSync(process.execPath, [vite(projet), 'build', '--outDir', dossier, '--emptyOutDir'], {
+  // « --base / » : les tests servent le site à la racine de localhost (le site
+  // publié, lui, vit sous /bloom-web/, voir vite.config.js).
+  execFileSync(process.execPath, [vite(projet), 'build', '--base', '/', '--outDir', dossier, '--emptyOutDir'], {
     cwd: projet,
     stdio: 'pipe',
   });
@@ -42,7 +44,7 @@ export function compiler(projet) {
 
 // Lance « vite preview » sur un dossier compilé ; attend que le serveur réponde.
 export async function servir(projet, dossier, port) {
-  const serveur = spawn(process.execPath, [vite(projet), 'preview', '--outDir', dossier, '--port', String(port), '--strictPort'], {
+  const serveur = spawn(process.execPath, [vite(projet), 'preview', '--base', '/', '--outDir', dossier, '--port', String(port), '--strictPort'], {
     cwd: projet,
     stdio: 'ignore',
   });

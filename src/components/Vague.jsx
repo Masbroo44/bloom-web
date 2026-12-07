@@ -1,3 +1,5 @@
+import { V5 } from '../lib/fichiers.js';
+
 // Décor « Vague pinceau · fondu aux extrémités » (Figma, composant « Décor /
 // Vague pinceau »). Trait discret posé dans un coin de la page (vert en haut,
 // bleu « eau » en bas : fichiers « -bleu »), jamais sur une zone d'exercice.
@@ -16,7 +18,7 @@ const COINS = {
   'bas-droite': { vague: 'vague-bas-droite', masques: ['masque-bas-droite-1', 'masque-bas-droite-2'] },
 };
 
-const DOSSIER = '/assets/v5/decor';
+const DOSSIER = `${V5}/decor`;
 
 export default function Vague({ coin, className = '' }) {
   const { vague, masques } = COINS[coin];

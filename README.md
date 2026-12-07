@@ -36,14 +36,32 @@ Puis ouvrir **http://localhost:5173/**.
 Autres commandes :
 
 ```bash
-npm run build        # build de production (dossier dist/)
-npm run preview       # sert le build de production localement
+npm run build        # build de production (dossier dist/, sous /bloom-web/, avec 404.html)
+npm run preview       # sert ce build : http://localhost:4173/bloom-web/
 npm run lint          # oxlint
 ```
 
 `npm run build:data` doit être lancé au moins une fois avant `npm run dev` : il crée
 `public/data/` (servi au navigateur) à partir des jeux de données. Les fichiers sources et
 transformés sont déjà présents dans `data/` (voir plus bas).
+
+## Mise en ligne (GitHub Pages)
+
+Le site est publié sur **https://masbroo44.github.io/bloom-web/** à chaque push sur `main`
+(`.github/workflows/deploy.yml` : `npm ci`, copie de `data/processed/` dans `public/data/`,
+`npm run build`, publication de `dist/`). À activer une fois dans le dépôt : Settings > Pages >
+Source : « GitHub Actions ».
+
+- Le site construit vit sous `/bloom-web/` (`base` dans `vite.config.js`, pour `vite build` et
+  `vite preview`) ; `npm run dev` reste à la racine. Le routeur part de cette adresse
+  (`basename` dans `main.jsx`) et les fichiers de `public/` passent par `src/lib/fichiers.js`
+  (jamais de chemin en dur commençant par `/` dans le code ; dans le CSS, Vite réécrit les
+  `url('/assets/…')` au build).
+- `npm run build` copie `dist/index.html` en `dist/404.html` (`scripts/copier-404.mjs`) :
+  GitHub Pages sert ce fichier pour une page profonde rechargée (`/bloom-web/explorer`…), et le
+  routeur affiche la bonne page (la réponse garde le code 404).
+- Les tests de sécurité compilent et servent le site à la racine (`--base /`, voir
+  `tests-securite/outils.mjs`).
 
 ## Stack
 
@@ -132,7 +150,7 @@ serveur » plus bas). Chaque action répond après un petit délai, comme un vra
 - **Carte et hébergement** : MapLibre dessine la carte dans un worker livré à part
   (`dist/assets/maplibre-gl-worker-….mjs`, adresse donnée dans `MapView.jsx`). L'hébergeur
   doit servir les fichiers `.mjs` en `text/javascript`, sinon la carte reste blanche
-  (`vite preview` le fait). À vérifier une fois l'hébergeur choisi.
+  (`vite preview` le fait). À vérifier sur GitHub Pages après la première mise en ligne.
 - **Carte = flux réseau** : demander la carte à un fournisseur tiers implique que la
   zone consultée transite par ce service. Rien n'est stocké côté Bloom, mais ce n'est pas
   « aucune donnée ne quitte le navigateur ».

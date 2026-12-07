@@ -1,3 +1,5 @@
+import { V5 } from './fichiers.js';
+
 // Les quatre usages BLOOM V5 (bulles « Bouger / Souffler / Manger / Soin »).
 // - icone : nom du fichier dans public/assets/v5/icons. Les quatre pictos ont été
 //   redessinés le 30/11/2026 en contour de 2 px, comme le reste du jeu : un coureur
@@ -26,7 +28,7 @@ export function illustrationDe(lieu, { vignette = false } = {}) {
     lieu.cat === 'soin' && lieu.type === 'Pharmacie'
       ? 'generique-pharmacie'
       : (categoryOf(lieu.cat)?.illustration ?? 'generique-parc-jardin');
-  return `/assets/v5/illustrations/${nom}${vignette ? '-vignette' : ''}.webp`;
+  return `${V5}/illustrations/${nom}${vignette ? '-vignette' : ''}.webp`;
 }
 
 // Sous-titre d'une ligne de liste, au format Figma « Bouger · agrès de fitness ».
